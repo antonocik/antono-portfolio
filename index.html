@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raunak Patil · AI Engineer</title>
+  <meta name="description" content="Raunak Patil, AI Engineer in Nagpur, India, open to work: building LLM systems people can trust. RAG, LLM evaluation and AI agents, 5+ years in AI/ML.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Raunak Patil">
+  <meta property="og:title" content="Raunak Patil · AI Engineer">
+  <meta property="og:description" content="Building LLM systems people can trust: RAG, LLM evaluation and AI agents. 5+ years in AI/ML, MSc Data Science & AI. Open to work.">
+  <meta property="og:url" content="https://raunakpatil.com/">
+  <meta property="og:image" content="img/og.png">
+  
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Raunak Patil, AI Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://raunakpatil.com/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script>
+    // The arrival screen (#intro) plays on landing, not on Ronie's page (he has his own), and not for anyone who
+    // prefers reduced motion. Decided here, before the first paint, so it never flashes.
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var ronie = /^\/ronie\/?$/.test(location.pathname) || location.hash === '#assistant';
+      var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // (nor for someone sent on from one of Radar's list pages to a tool, ?open=: they go straight to it)
+      var handed = /[?&]open=/.test(location.search);
+      d.classList.add(ronie || calm || handed ? 'no-intro' : 'intro-on');
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-box">
+      <div class="intro-name"><span style="--i:0">R</span><span style="--i:1">a</span><span style="--i:2">u</span><span style="--i:3">n</span><span style="--i:4">a</span><span style="--i:5">k</span><span style="--i:6">&nbsp;</span><span style="--i:7">P</span><span style="--i:8">a</span><span style="--i:9">t</span><span style="--i:10">i</span><span style="--i:11">l</span></div>
+      <p class="intro-sub" id="intro-sub">AI Engineer &amp; Designer</p>
+      <div class="intro-meta"><i class="intro-bar"><b></b></i><span class="intro-num">000</span></div>
+    </div>
+  </div>
+  <header class="topbar">
+    <a class="brand" href="#dashboard"><span class="brand-full"></span><span class="brand-short"></span></a>
+    <nav class="tabs" aria-label="Main">
+      <span class="tabs-indicator" aria-hidden="true"></span>
+      <a href="#dashboard" data-route="dashboard">Dashboard</a>
+      <a href="#projects" data-route="projects">Projects</a>
+      <a href="#library" data-route="library">Library</a>
+      <a href="#radar" data-route="radar">Radar</a>
+    </nav>
+    <!-- links: a small pill button that grows into a row of icon links (filled in by main.js) -->
+    <div class="social" id="social">
+      <nav class="social-links" id="social-links" aria-label="Elsewhere" inert></nav>
+      <button class="social-btn" type="button" aria-expanded="false" aria-controls="social-links" aria-label="Show links">
+        <span class="social-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ DASHBOARD ============ -->
+    <section class="view" data-view="dashboard">
+      <div class="dash">
+        <article class="card card-hello" id="card-hello" data-link="#assistant" tabindex="0" role="link" aria-label="Hello Stranger: talk to Ronie, my assistant">
+          <canvas class="ascii" id="ascii" aria-hidden="true"></canvas>
+          <h1 class="hello-title" id="hello-title"></h1>
+        </article>
+
+        <article class="card card-time" id="card-time">
+          <div class="card-label">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor"/><path d="M8 8 L11 5.5" stroke="currentColor" stroke-linecap="round"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/></svg>
+            <span id="time-title"></span>
+          </div>
+          <div class="time-count">
+            <span id="time-num">0</span>
+            <small id="time-unit"></small>
+            <span class="time-today" id="time-today"></span>
+          </div>
+          <svg class="dial" viewBox="0 0 300 190" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+            <defs>
+              <linearGradient id="dial-grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ff70f3"/>
+                <stop offset=".5" stop-color="#b48cff"/>
+                <stop offset="1" stop-color="#38ffb3"/>
+              </linearGradient>
+              <filter id="dial-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+            </defs>
+            <circle class="dial-track" cx="150" cy="240" r="150"/>
+            <g class="dial-rot">
+              <path class="dial-seg dial-seg-glow" filter="url(#dial-glow)"/>
+              <path class="dial-seg"/>
+              <circle class="dial-dot" cx="150" cy="118" r="5.5"/>
+            </g>
+            <g class="dial-marker" data-side="start"><circle class="dial-hit" r="18"/><circle class="dial-mk" r="4.5"/></g>
+            <g class="dial-marker" data-side="end"><circle class="dial-hit" r="18"/><circle class="dial-mk" r="4.5"/></g>
+          </svg>
+          <div class="time-ends" id="time-ends"></div>
+        </article>
+
+        <article class="card card-skills" id="card-skills">
+          <div class="card-label">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13V8M6.5 13V4M10 13V7M13.5 13V2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span id="skills-title"></span>
+          </div>
+          <div class="skills-body">
+            <div><h2 class="col-head">Skill</h2><ul class="skill-list" id="skill-list"></ul></div>
+            <div class="tools"><h2 class="col-head">Tool</h2><ul id="tool-list"></ul></div>
+          </div>
+          <div class="skills-foot">
+            <canvas id="skill-bars" aria-hidden="true"></canvas>
+          </div>
+        </article>
+
+        <article class="card card-tunnel" id="card-tunnel" data-link="#projects" tabindex="0" role="link" aria-label="Who am I? See my projects">
+          <div class="tunnel-stage" id="tunnel-stage"><div class="tunnel" id="tunnel"></div></div>
+          <div class="tunnel-fog" id="tunnel-fog"></div>
+          <div class="chat">
+            <div class="bubble" id="chat-q"></div>
+            <div class="answer"><span id="chat-a"></span></div>
+          </div>
+          <div class="tunnel-tag" id="tunnel-tag" aria-hidden="true"></div>
+        </article>
+
+        <article class="card card-map" id="card-map" data-link="#profile" tabindex="0" role="link" aria-label="My experience: open my profile">
+          <div class="card-label">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor"/><path d="M1.5 8h13M8 1.5c2 2 2.6 4 2.6 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.4 5.5 5.4 8s.6 4.5 2.6 6.5" fill="none" stroke="currentColor"/></svg>
+            <span>My experience</span>
+          </div>
+          <canvas class="map-canvas" aria-hidden="true"></canvas>
+          <div class="map-pins"></div>
+          <div class="map-info" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="view" data-view="projects" hidden>
+      <div class="page-head">
+        <h1 class="page-title">Projects</h1>
+        <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
+        <div class="viewby">
+          <span>View by</span>
+          <button type="button" data-mode="grid" aria-pressed="true" aria-label="Grid view">
+            <svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="7" rx="1"/><rect x="9" y="2" width="5" height="4" rx="1"/><rect x="2" y="11" width="5" height="3" rx="1"/><rect x="9" y="8" width="5" height="6" rx="1"/></svg>
+          </button>
+          <button type="button" data-mode="list" aria-pressed="false" aria-label="List view">
+            <svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="1.6" rx=".8"/><rect x="2" y="7.2" width="12" height="1.6" rx=".8"/><rect x="2" y="11.4" width="12" height="1.6" rx=".8"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="pgrid" id="pgrid"></div>
+      <ol class="plist" id="plist" hidden></ol>
+      <div class="float-preview" id="float-preview" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ LIBRARY: case studies (a shelf of books) + certificates (library cards) ============ -->
+    <section class="view" data-view="library" hidden>
+      <h1 class="sr-only">Library</h1>
+      <div class="lib">
+        <section class="lib-col" aria-labelledby="lib-cases">
+          <h2 class="page-title lib-title" id="lib-cases">Case Studies</h2>
+          <div class="lib-card"><div class="shelf-wrap"><div class="shelf" id="cases"></div></div></div>
+        </section>
+        <section class="lib-col" aria-labelledby="lib-certs">
+          <h2 class="page-title lib-title" id="lib-certs">Certificates</h2>
+          <div class="lib-card"><div class="shelf-wrap"><div class="shelf shelf-certs" id="certs"></div></div></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ RADAR (raunakpatil.com/radar — radar.html sends visitors in; filled by js/radar.js) ============ -->
+    <section class="view tl" data-view="radar" hidden>
+      <div class="page-head">
+        <h1 class="page-title">Radar</h1>
+      </div>
+
+      <button type="button" class="tl-jump" id="tl-jump" tabindex="-1" aria-hidden="true">AI Tools <b>↓</b></button>
+      <div class="tl-news" id="tl-news" aria-busy="true">
+        <article class="card tl-lead" id="tl-lead" aria-label="Top stories">
+          <div class="tl-lead-pic" id="tl-lead-pic" aria-hidden="true"></div>
+          <div class="tl-lead-top">
+            <span class="tl-eyebrow">Latest in AI</span>
+            <span class="tl-lead-nav">
+              <button type="button" id="tl-lead-prev" aria-label="Previous story">‹</button>
+              <button type="button" id="tl-lead-next" aria-label="Next story">›</button>
+            </span>
+          </div>
+          <div class="tl-lead-bars" id="tl-lead-bars"></div>
+          <div class="tl-lead-story" id="tl-lead-story" aria-live="polite"><span class="tl-skel w80"></span><span class="tl-skel w60"></span></div>
+        </article>
+        <div class="tl-wire">
+          <div class="tl-wire-head">
+            <h2>Headlines</h2>
+            <div class="chips" id="tl-topics" role="group" aria-label="Filter headlines"></div>
+          </div>
+          <ol class="tl-wire-list" id="tl-wire-list"><li class="tl-skel-row"></li><li class="tl-skel-row"></li><li class="tl-skel-row"></li><li class="tl-skel-row"></li></ol>
+        </div>
+      </div>
+
+      <div class="tl-models">
+        <div class="tl-sec-head"><h2>Trending open models</h2></div>
+        <div class="tl-strip" id="tl-models"></div>
+      </div>
+
+      <div class="tl-dir">
+        <div class="tl-dir-head">
+          <h2 class="page-title">AI Tools</h2>
+          <div class="tl-views" id="tl-views" role="tablist" aria-label="Which tools">
+            <button type="button" role="tab" data-v="all" aria-selected="true"><span class="tl-view-t">Browse all tools</span><small>Search the whole directory</small></button>
+            <button type="button" role="tab" data-v="top" aria-selected="false"><span class="tl-view-t">Top 50 AI tools</span><small>What Raunak recommends right now</small></button>
+            <button type="button" role="tab" data-v="new" aria-selected="false"><span class="tl-view-t">New releases</span><small>The latest releases</small></button>
+          </div>
+          <div class="tl-bar">
+            <label class="tl-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+              <input id="tl-search" type="search" placeholder="Search AI tools, or ask Radar" aria-label="Search AI tools, or describe what you need and ask Radar" autocomplete="off" spellcheck="false">
+              <button type="button" class="tl-ask" id="tl-ask" hidden aria-label="Ask Radar" title="Ask Radar: describe what you need"><svg class="tl-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle class="in" cx="12" cy="12" r="4.6"/><path class="sweep" d="M12 12 18.4 5.6"/><circle class="blip" cx="15.6" cy="15.2" r="1.4"/></svg><span>Ask Radar</span></button>
+            </label>
+            <div class="tl-dds" id="tl-dds"></div>
+            <button type="button" class="tl-clear" id="tl-clear" hidden>Clear</button>
+          </div>
+        </div>
+        <div class="tl-answer" id="tl-answer" aria-live="polite" hidden></div>
+        <p class="tl-count" id="tl-count"></p>
+        <div class="tl-grid" id="tl-grid"></div>
+        <button type="button" class="tl-pill tl-more" id="tl-more" hidden></button>
+        <p class="tl-foot">Built with <svg class="tl-heart" viewBox="0 0 24 24" aria-label="love" role="img"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg> by Raunak Patil</p>
+      </div>
+    </section>
+
+    <!-- ============ MY PROFILE ============ -->
+    <section class="view" data-view="profile" hidden>
+      <div class="page-head"><h1 class="page-title">My Profile</h1></div>
+      <div class="profile">
+        <div class="traits" id="traits"></div>
+
+        <!-- (starts turned to the ID card — the photo, name and quote; "Flip me" shows the trait radar) -->
+        <article class="persona flipped" id="persona">
+          <div class="persona-inner">
+            <div class="persona-face persona-front card">
+              <div class="card-label">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="2.6" fill="none" stroke="currentColor"/><path d="M3 14c.6-2.8 2.6-4.3 5-4.3s4.4 1.5 5 4.3" fill="none" stroke="currentColor"/></svg>
+                <span>User persona</span>
+              </div>
+              <div class="radar-wrap"><svg class="radar" id="radar" viewBox="0 0 320 300" role="img" aria-label="Self-assessed trait radar"></svg></div>
+              <div class="persona-foot">
+                <div><h3 class="persona-h"><i></i>Goal</h3><ul id="persona-goal"></ul></div>
+                <button class="flip-btn" type="button">Flip me</button>
+              </div>
+            </div>
+            <div class="persona-face persona-back">
+              <div class="card-label dark">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="2.6" fill="none" stroke="currentColor"/><path d="M3 14c.6-2.8 2.6-4.3 5-4.3s4.4 1.5 5 4.3" fill="none" stroke="currentColor"/></svg>
+                <span>User persona</span>
+              </div>
+              <div class="id-card">
+                <div class="id-photo"><img id="persona-photo" alt="" crossorigin="anonymous"></div>
+                <h3 id="persona-name"></h3>
+                <p class="id-role" id="persona-role"></p>
+                <p class="id-quote" id="persona-quote"></p>
+              </div>
+              <div class="persona-foot">
+                <div><h3 class="persona-h"><i></i>Mindset</h3><ul id="persona-mindset"></ul></div>
+                <button class="flip-btn" type="button">Flip me</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card-map card-map-profile">
+          <div class="card-label">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor"/><path d="M1.5 8h13M8 1.5c2 2 2.6 4 2.6 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.4 5.5 5.4 8s.6 4.5 2.6 6.5" fill="none" stroke="currentColor"/></svg>
+            <span>My experience</span>
+          </div>
+          <canvas class="map-canvas" aria-hidden="true"></canvas>
+          <div class="map-pins"></div>
+          <div class="map-info" aria-live="polite"></div>
+        </article>
+
+        <section class="highlights" aria-labelledby="hl-title">
+          <h2 class="sr-only" id="hl-title"></h2>
+          <ul id="highlights"></ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ R.O.N.I.E. ("Ronie") — ASSISTANT ============ -->
+    <section class="view" data-view="assistant" hidden>
+      <div class="rai" id="rai">
+        <div class="rai-bg" id="rai-bg-wrap" aria-hidden="true">
+          <img id="rai-bg" data-src="img/ronie-bg.webp" alt="" decoding="async">
+          <img id="rai-bg-lit" data-src="img/ronie-bg-lit.webp" alt="" decoding="async">
+        </div>
+        <canvas class="rai-bgfx" id="rai-bgfx" aria-hidden="true"></canvas>
+        <canvas class="rai-canvas" id="rai-canvas" aria-hidden="true"></canvas>
+        <div class="rai-loading" id="rai-loading" aria-live="polite">
+          <!-- while he loads: his spec sheet. The boot % is live (#rai-load-pct), the rest animates in main.js -->
+          <div class="sp" id="rai-spec">
+            <header class="sp-box sp-title">
+              <h2>R.O.N.I.E. <span>// Unit 01</span></h2>
+              <p>Raunak's Own Neural Intelligence Engine</p>
+              <i class="sp-line" aria-hidden="true"><b id="sp-line"></b></i>
+            </header>
+            <section class="sp-box sp-top" aria-label="System specs">
+              <dl class="sp-kv">
+                <dt class="sp-h">System specs</dt><dd></dd>
+                <dt>Sync</dt><dd id="sp-sync">96.0%</dd>
+                <dt>Boot</dt><dd><b id="sp-boot">0%</b><b id="rai-load-pct" hidden>0%</b></dd>
+                <dt>Core</dt><dd id="sp-core" class="sp-core">▯▯▯▯▯▯▯</dd>
+                <dt>Mode</dt><dd id="sp-mode">Booting</dd>
+                <dt class="sp-cmd" id="sp-log">› initialising</dt>
+              </dl>
+              <dl class="sp-kv sp-model">
+                <dt class="sp-h">Model</dt><dd></dd>
+                <dt>R.O.N.I.E.</dt><dd>(Unit 01)</dd>
+                <dt>Type</dt><dd>: Humanoid AI</dd>
+                <dt>Height</dt><dd>: 180 cm (approx.)</dd>
+                <dt>Weight</dt><dd>: 120 kg (approx.)</dd>
+              </dl>
+              <div class="sp-id">
+                <p class="sp-owner"><i aria-hidden="true"></i>Raunak Patil</p>
+                <canvas class="sp-wave" id="sp-wave" aria-hidden="true"></canvas>
+                <p class="sp-motto">Same mind.<br>New body.<br>More possibilities.</p>
+              </div>
+            </section>
+            <section class="sp-box sp-ortho" aria-label="Orthographic views"><h3>Orthographic views</h3>
+              <div class="sp-views">
+                <span class="sp-height" aria-hidden="true"><b>180 cm</b><small>total height</small></span>
+                <figure><img data-src="img/ronie-spec/ortho-front.webp" alt="Ronie from the front" decoding="async"><span class="sp-dim">≈ 85 cm</span><figcaption>Front view</figcaption></figure>
+                <figure><img data-src="img/ronie-spec/ortho-side.webp" alt="Ronie from the side" decoding="async"><span class="sp-dim">≈ 60 cm</span><figcaption>Side view</figcaption></figure>
+                <figure><img data-src="img/ronie-spec/ortho-back.webp" alt="Ronie from the back" decoding="async"><span class="sp-dim">≈ 85 cm</span><figcaption>Back view</figcaption></figure>
+              </div>
+            </section>
+            <section class="sp-box sp-details" aria-label="Details"><h3>Details</h3><div class="sp-tiles"><figure><span class="sp-ph"><img data-src="img/ronie-spec/d-helmet.webp" alt="" decoding="async"></span><figcaption>Helmet detail<small>Visor (HUD display)<br>Neural interface</small></figcaption></figure><figure><span class="sp-ph"><img data-src="img/ronie-spec/d-chest.webp" alt="" decoding="async"></span><figcaption>Chest plate<small>Core housing<br>Cooling vents</small></figcaption></figure><figure><span class="sp-ph"><img data-src="img/ronie-spec/d-shoulder.webp" alt="" decoding="async"></span><figcaption>Shoulder armor<small>Layered plating<br>Flex joints</small></figcaption></figure><figure><span class="sp-ph"><img data-src="img/ronie-spec/d-forearm.webp" alt="" decoding="async"></span><figcaption>Forearm detail<small>Segmented armor<br>Hydraulic lines</small></figcaption></figure><figure><span class="sp-ph"><img data-src="img/ronie-spec/d-back.webp" alt="" decoding="async"></span><figcaption>Back core<small>Power unit<br>Heat dissipation</small></figcaption></figure><figure><span class="sp-ph"><img data-src="img/ronie-spec/d-boot.webp" alt="" decoding="async"></span><figcaption>Boot detail<small>Grip sole<br>Stability frame</small></figcaption></figure></div></section>
+            <section class="sp-box sp-palette" aria-label="Colour palette"><h3>Colour palette</h3>
+              <ul>
+                <li><i style="--c:#e67e22"></i><span>Orange<br><small>#E67E22 · armor</small></span></li>
+                <li><i style="--c:#1b1b1b"></i><span>Black<br><small>#1B1B1B · matte</small></span></li>
+                <li><i style="--c:#c0c6cc"></i><span>Silver<br><small>#C0C6CC · metal</small></span></li>
+                <li><i style="--c:#3a3a3a"></i><span>Dark grey<br><small>#3A3A3A · joints</small></span></li>
+              </ul>
+            </section>
+            <section class="sp-box sp-joints" aria-label="Joint layout"><h3>Joint layout</h3><svg class="sp-jsvg" viewBox="0 0 610 750" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><image data-href="img/ronie-spec/joints.webp" width="450" height="750"/><g><circle cx="324" cy="214" r="7"/><path d="M332 214 L468 214 L484 214"/><text x="492" y="210">Shoulder</text><text x="492" y="234">joint</text></g><g><circle cx="369" cy="285" r="7"/><path d="M377 285 L468 285 L484 285"/><text x="492" y="281">Elbow</text><text x="492" y="305">joint</text></g><g><circle cx="273" cy="363" r="7"/><path d="M281 363 L468 363 L484 363"/><text x="492" y="359">Hip</text><text x="492" y="383">joint</text></g><g><circle cx="305" cy="497" r="7"/><path d="M313 497 L468 497 L484 497"/><text x="492" y="493">Knee</text><text x="492" y="517">joint</text></g><g><circle cx="286" cy="646" r="7"/><path d="M294 646 L468 646 L484 646"/><text x="492" y="642">Ankle</text><text x="492" y="666">joint</text></g></svg></section>
+            <section class="sp-box sp-armor" aria-label="Armor components"><h3>Armor components</h3><div class="sp-strip"><figure><img data-src="img/ronie-spec/a-helmet.webp" alt="" decoding="async"><figcaption>Helmet</figcaption></figure><figure><img data-src="img/ronie-spec/a-shoulder.webp" alt="" decoding="async"><figcaption>Shoulder armor</figcaption></figure><figure><img data-src="img/ronie-spec/a-chest.webp" alt="" decoding="async"><figcaption>Chest plate</figcaption></figure><figure><img data-src="img/ronie-spec/a-forearm.webp" alt="" decoding="async"><figcaption>Forearm armor</figcaption></figure><figure><img data-src="img/ronie-spec/a-thigh.webp" alt="" decoding="async"><figcaption>Thigh armor</figcaption></figure><figure><img data-src="img/ronie-spec/a-knee.webp" alt="" decoding="async"><figcaption>Knee guard</figcaption></figure><figure><img data-src="img/ronie-spec/a-boot.webp" alt="" decoding="async"><figcaption>Boot</figcaption></figure></div></section>
+            <section class="sp-box sp-meas" aria-label="Key measurements">
+              <h3>Key measurements</h3>
+              <dl class="sp-kv"><dt>Total height</dt><dd>: 180 cm</dd><dt>Shoulder width</dt><dd>: 85 cm</dd><dt>Body depth</dt><dd>: 60 cm</dd><dt>Weight (approx.)</dt><dd>: 120 kg</dd></dl>
+              <h3>Materials</h3>
+              <ul class="sp-list"><li>Carbon fiber composite</li><li>Aluminium alloy</li><li>Titanium alloy</li><li>High strength polymer</li></ul>
+            </section>
+            <section class="sp-box sp-notes" aria-label="Notes">
+              <h3>Notes</h3>
+              <ul class="sp-list"><li>Compact humanoid design</li><li>Optimised for mobility &amp; stability</li><li>Modular armor plates</li><li>Advanced sensor suite</li><li>Designed for multi-environment operations</li></ul>
+              <p class="sp-sign">Built by Raunak <span>/</span> AI assistant</p>
+              <svg class="sp-globe" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><ellipse cx="32" cy="32" rx="12" ry="28"/><ellipse cx="32" cy="32" rx="22" ry="28"/><path d="M4 32h56M8 18h48M8 46h48"/></svg>
+            </section>
+            <footer class="sp-box sp-foot">
+              <span class="sp-foot-name">R.O.N.I.E. // Unit 01</span>
+              <canvas class="sp-wave" id="sp-wave2" aria-hidden="true"></canvas>
+              <span class="sp-foot-log" id="sp-foot-log">// booting<br>// 000 boot<br>// standby</span>
+              <canvas class="sp-spectrum" id="sp-spectrum" aria-hidden="true"></canvas>
+              <span class="sp-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            </footer>
+          </div>
+        </div>
+        <button class="rai-wake" id="rai-wake" type="button" hidden><span>WAKE RONIE</span></button>
+        <div class="rai-panel" id="rai-panel" hidden>
+          <div class="rai-head">
+            <span class="rai-tag" id="rai-tag"><i aria-hidden="true"></i>R.O.N.I.E <span id="rai-status">online</span></span>
+            <button class="rai-back" id="rai-back" type="button" hidden>← Back</button>
+          </div>
+          <p class="rai-say" id="rai-say" aria-live="polite"></p>
+          <form class="rai-actions" id="rai-actions" novalidate></form>
+        </div>
+        <div class="rai-progress" aria-hidden="true"><i id="rai-progress"></i></div>
+        <a class="rai-close" href="#dashboard" aria-label="Close and go back to the dashboard">&times;</a>
+        <button class="rai-sound" id="rai-sound" type="button" aria-pressed="false" aria-label="Typing sounds">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="rai-wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="rai-x" d="m16 9 6 6m0-6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="modal" id="detail" aria-labelledby="detail-title">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" aria-label="Close">&times;</button>
+      <div class="modal-media" id="detail-media"></div>
+      <div class="modal-body">
+        <div class="modal-meta" id="detail-meta"></div>
+        <h2 id="detail-title"></h2>
+        <p id="detail-desc"></p>
+        <div class="tags" id="detail-tags"></div>
+        <a class="modal-link" id="detail-link" target="_blank" rel="noopener">Visit project ↗</a>
+        <a class="modal-link alt" id="detail-demo" hidden></a>
+        <a class="modal-link" id="detail-more" target="_blank" rel="noopener" hidden></a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
