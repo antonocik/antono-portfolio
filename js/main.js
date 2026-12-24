@@ -1927,12 +1927,31 @@
   function initPointerFX() {
     if (!MOTION || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const root = document.documentElement;
+    const layer = document.createElement('div');
     const dot = document.createElement('div');
     const ring = document.createElement('div');
+    layer.className = 'ptr-layer';
+    layer.setAttribute('popover', 'manual');
+    layer.setAttribute('aria-hidden', 'true');
     dot.className = 'ptr-dot';
     ring.className = 'ptr-ring';
-    for (const el of [dot, ring]) { el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); }
+    layer.append(dot, ring);
+    document.body.appendChild(layer);
     root.classList.add('ptr-on');
+
+    const canPopover = typeof layer.showPopover === 'function';
+    const showLayer = () => {
+      if (!canPopover) return;
+      try {
+        if (layer.matches(':popover-open')) layer.hidePopover();
+        layer.showPopover();
+      } catch {}
+    };
+    showLayer();
+    document.addEventListener('toggle', (e) => {
+      if (e.target === layer) return;
+      if (e.target.open || e.target.matches?.(':popover-open')) requestAnimationFrame(showLayer);
+    }, true);
 
     const p = { x: innerWidth / 2, y: innerHeight / 2 };
     const r = { ...p };
@@ -1972,7 +1991,7 @@
       ping.className = 'ptr-ping';
       ping.style.left = `${e.clientX}px`;
       ping.style.top = `${e.clientY}px`;
-      document.body.appendChild(ping);
+      layer.appendChild(ping);
       ping.addEventListener('animationend', () => ping.remove(), { once: true });
     });
     addEventListener('pointerup', () => ring.classList.remove('is-down'));

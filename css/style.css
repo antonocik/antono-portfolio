@@ -471,6 +471,12 @@ main { padding: 0 var(--gap) var(--gap); }
 [data-link]:hover .card-go, [data-link]:focus-visible .card-go { opacity: 1; transform: none; }
 
 /* ---- Pointer light + custom cursor ---- */
+.ptr-layer {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: transparent; overflow: visible;
+  pointer-events: none; z-index: 10000;
+}
+.ptr-layer:popover-open { display: block; }
 .ptr-dot, .ptr-ring, .ptr-ping { position: fixed; left: 0; top: 0; pointer-events: none; }
 .ptr-dot {
   z-index: 10000; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
