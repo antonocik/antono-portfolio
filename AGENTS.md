@@ -11,7 +11,7 @@ node scripts/build-pages.mjs    # cv.html, projects/*, notes/*, notes.html, feed
 node scripts/pack-data.mjs      # data/catalog.json.gz
 node scripts/refresh-feed.mjs   # data/feed.json from the publishers' feeds (needs network)
 node scripts/version.mjs        # stamp index.html's css/js with the current commit
-node --test "scripts/**/*.test.mjs"  # the Markdown renderer
+node --test scripts/lib/*.test.mjs  # the Markdown renderer
 node scripts/optimise-images.mjs # re-encode heavy pictures (needs sharp)
 ```
 

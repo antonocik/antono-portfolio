@@ -149,7 +149,7 @@ node scripts/build-pages.mjs   # cv.html, projects/*, notes/*, notes.html, feed.
 node scripts/pack-data.mjs     # data/catalog.json.gz, after a catalogue refresh
 node scripts/version.mjs       # stamp index.html's css/js with the current commit
 node scripts/check.mjs         # no placeholders, every asset, sitemap and feed entry resolves
-node --test "scripts/**/*.test.mjs"  # the Markdown renderer
+node --test scripts/lib/*.test.mjs  # the Markdown renderer
 ```
 
 ### Writing a note

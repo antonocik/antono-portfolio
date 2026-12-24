@@ -18,7 +18,7 @@ jobs:
           node-version: 20
 
       - name: Markdown renderer and helpers
-        run: node --test "scripts/**/*.test.mjs"
+        run: node --test scripts/lib/*.test.mjs
 
       - name: No placeholder addresses, every asset and sitemap entry resolves
         run: node scripts/check.mjs
