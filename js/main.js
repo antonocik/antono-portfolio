@@ -1923,89 +1923,65 @@
     openMail(a.href);
   });
 
-  /* ---------- global: glowing RGB cursor trail ---------- */
-  function initCursorTrail() {
-    if (!MOTION || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const NS = 'http://www.w3.org/2000/svg';
-    const LEN = 15, FLOW = 0.5;
-    const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('class', 'cursor-trail');
-    svg.setAttribute('aria-hidden', 'true');
-    // userSpaceOnUse: a bounding-box gradient disappears when the trail is a perfectly straight line
-    svg.innerHTML = '<defs><linearGradient id="trail-grad" gradientUnits="userSpaceOnUse"><stop offset="0%"/><stop offset="50%"/><stop offset="100%"/></linearGradient></defs><path stroke="url(#trail-grad)"/>';
-    document.body.appendChild(svg);
-    const path = svg.querySelector('path');
-    const grad = svg.querySelector('linearGradient');
-    const stops = [...svg.querySelectorAll('stop')];
-    const mouse = { x: 0, y: 0 };
-    let pts = null, running = false;
+  /* ---------- global: pointer light, custom cursor and click ripple ---------- */
+  function initPointerFX() {
+    if (!MOTION) return;
+    const root = document.documentElement;
+    const dot = document.createElement('div');
+    const ring = document.createElement('div');
+    const glow = document.createElement('div');
+    dot.className = 'ptr-dot';
+    ring.className = 'ptr-ring';
+    glow.className = 'ptr-glow';
+    for (const el of [dot, ring, glow]) { el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); }
+    root.classList.add('ptr-on');
 
-    const smooth = (p) => { // Catmull-Rom → cubic Bézier, so the trail reads as one smooth stroke
-      let d = `M${p[0].x.toFixed(1)},${p[0].y.toFixed(1)}`;
-      for (let i = 0; i < p.length - 1; i++) {
-        const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
-        d += ` C${(b.x + (c.x - a.x) / 6).toFixed(1)},${(b.y + (c.y - a.y) / 6).toFixed(1)} ${(c.x - (e.x - b.x) / 6).toFixed(1)},${(c.y - (e.y - b.y) / 6).toFixed(1)} ${c.x.toFixed(1)},${c.y.toFixed(1)}`;
-      }
-      return d;
+    const p = { x: innerWidth / 2, y: innerHeight / 2 };
+    const r = { ...p }, g = { ...p };
+    let seen = false, frame = 0;
+    const draw = () => {
+      frame = 0;
+      dot.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) translate(-50%, -50%)`;
+      ring.style.left = `${r.x}px`; ring.style.top = `${r.y}px`;
+      glow.style.left = `${g.x}px`; glow.style.top = `${g.y}px`;
+      const dx = p.x - r.x, dy = p.y - r.y;
+      r.x += dx * 0.22; r.y += dy * 0.22;
+      g.x += (p.x - g.x) * 0.055; g.y += (p.y - g.y) * 0.055;
+      if (Math.abs(dx) + Math.abs(dy) > 0.2) frame = requestAnimationFrame(draw);
     };
-    function step() {
-      if (!pts) { running = false; return; } // pointer left the window since this frame was queued
-      for (let i = pts.length - 1; i > 0; i--) {
-        pts[i].x += (pts[i - 1].x - pts[i].x) * FLOW;
-        pts[i].y += (pts[i - 1].y - pts[i].y) * FLOW;
-      }
-      pts[0].x = mouse.x; pts[0].y = mouse.y;
-      const t = Date.now() / 1000;
-      stops.forEach((s, k) => s.setAttribute('stop-color', `hsl(${(t * 120 + k * 120) % 360},100%,60%)`));
-      // stretch the gradient from the trail's head to its tail
-      const tl = pts[pts.length - 1];
-      grad.setAttribute('x1', pts[0].x); grad.setAttribute('y1', pts[0].y);
-      grad.setAttribute('x2', tl.x + (Math.abs(tl.x - pts[0].x) + Math.abs(tl.y - pts[0].y) < 1 ? 1 : 0)); grad.setAttribute('y2', tl.y);
-      path.setAttribute('d', smooth(pts));
-      const tail = pts[pts.length - 1];
-      if (Math.hypot(tail.x - mouse.x, tail.y - mouse.y) < 0.5) { running = false; path.setAttribute('d', ''); return; }
-      requestAnimationFrame(step);
-    }
+    const kick = () => { if (!frame) frame = requestAnimationFrame(draw); };
+    const hide = () => { root.classList.remove('ptr-seen'); seen = false; };
+    const HOT = 'a, button, [role="button"], [data-link], input, textarea, select, summary, label, .chip, .book, .pcard-btn, .tl-tool, .tl-model';
+    dot.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) translate(-50%, -50%)`;
+    ring.style.left = glow.style.left = `${p.x}px`;
+    ring.style.top = glow.style.top = `${p.y}px`;
+
     addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse') return;
-      mouse.x = e.clientX; mouse.y = e.clientY;
-      if (!pts) pts = Array.from({ length: LEN }, () => ({ x: mouse.x, y: mouse.y }));
-      if (!running) { running = true; requestAnimationFrame(step); }
+      p.x = e.clientX; p.y = e.clientY;
+      if (!seen) {
+        r.x = g.x = p.x; r.y = g.y = p.y; seen = true; root.classList.add('ptr-seen');
+        draw();
+      }
+      kick();
     }, { passive: true });
-    document.addEventListener('pointerleave', () => { pts = null; path.setAttribute('d', ''); });
-  }
-
-  /* ---------- global: wavy burst on click ---------- */
-  function initClickWaves() {
-    if (!MOTION) return;
-    const NS = 'http://www.w3.org/2000/svg';
-    const SIZE = 65, DUR = 800, STROKE = 2;
+    document.addEventListener('pointerover', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      ring.classList.toggle('is-hot', !!e.target.closest?.(HOT));
+    });
     addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      const svg = document.createElementNS(NS, 'svg');
-      svg.setAttribute('class', 'click-wave');
-      svg.setAttribute('viewBox', `0 0 ${SIZE} ${SIZE}`);
-      svg.style.left = `${e.clientX}px`;
-      svg.style.top = `${e.clientY}px`;
-      const c = SIZE / 2, g = SIZE * 0.05;
-      svg.innerHTML = [45, 90, 135, 180].map((deg) => {
-        const r = (deg * Math.PI) / 180, n = r + Math.PI / 2;
-        const x1 = c + SIZE * 0.1 * Math.cos(r), y1 = c - SIZE * 0.1 * Math.sin(r);
-        const x2 = c + SIZE * 0.5 * Math.cos(r), y2 = c - SIZE * 0.5 * Math.sin(r);
-        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-        return `<path d="M ${x1} ${y1} Q ${mx + g * Math.cos(n)} ${my - g * Math.sin(n)} ${mx} ${my} T ${x2} ${y2}"/>`;
-      }).join('');
-      document.body.appendChild(svg);
-      svg.querySelectorAll('path').forEach((p) => {
-        const L = p.getTotalLength();
-        p.animate([
-          { strokeDasharray: `1 ${L}`, strokeDashoffset: 0, strokeWidth: STROKE },
-          { strokeDasharray: `${L * 0.6} ${L}`, strokeDashoffset: -L * 0.4, strokeWidth: STROKE, offset: 0.6 },
-          { strokeDasharray: `${L} ${L}`, strokeDashoffset: -L, strokeWidth: 0 },
-        ], { duration: DUR, easing: 'cubic-bezier(.25,.46,.45,.94)', fill: 'forwards' });
-      });
-      setTimeout(() => svg.remove(), DUR + 50);
+      ring.classList.add('is-down');
+      const ping = document.createElement('i');
+      ping.className = 'ptr-ping';
+      ping.style.left = `${e.clientX}px`;
+      ping.style.top = `${e.clientY}px`;
+      document.body.appendChild(ping);
+      ping.addEventListener('animationend', () => ping.remove(), { once: true });
     });
+    addEventListener('pointerup', () => ring.classList.remove('is-down'));
+    addEventListener('blur', hide);
+    document.addEventListener('pointerleave', hide);
   }
 
   // Dashboard cards that open another page ("Who are you?" → Projects, the map → My Profile).
@@ -2022,8 +1998,7 @@
 
   initChrome();
   initCardLinks();
-  initCursorTrail();
-  initClickWaves();
+  initPointerFX();
   initHello();
   initTime();
   initSkills();
