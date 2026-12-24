@@ -1925,42 +1925,38 @@
 
   /* ---------- global: pointer light, custom cursor and click ripple ---------- */
   function initPointerFX() {
-    if (!MOTION) return;
+    if (!MOTION || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const root = document.documentElement;
     const dot = document.createElement('div');
     const ring = document.createElement('div');
-    const glow = document.createElement('div');
     dot.className = 'ptr-dot';
     ring.className = 'ptr-ring';
-    glow.className = 'ptr-glow';
-    for (const el of [dot, ring, glow]) { el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); }
+    for (const el of [dot, ring]) { el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); }
     root.classList.add('ptr-on');
 
     const p = { x: innerWidth / 2, y: innerHeight / 2 };
-    const r = { ...p }, g = { ...p };
+    const r = { ...p };
     let seen = false, frame = 0;
     const draw = () => {
       frame = 0;
       dot.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) translate(-50%, -50%)`;
       ring.style.left = `${r.x}px`; ring.style.top = `${r.y}px`;
-      glow.style.left = `${g.x}px`; glow.style.top = `${g.y}px`;
       const dx = p.x - r.x, dy = p.y - r.y;
-      r.x += dx * 0.22; r.y += dy * 0.22;
-      g.x += (p.x - g.x) * 0.055; g.y += (p.y - g.y) * 0.055;
+      r.x += dx * 0.24; r.y += dy * 0.24;
       if (Math.abs(dx) + Math.abs(dy) > 0.2) frame = requestAnimationFrame(draw);
     };
     const kick = () => { if (!frame) frame = requestAnimationFrame(draw); };
     const hide = () => { root.classList.remove('ptr-seen'); seen = false; };
-    const HOT = 'a, button, [role="button"], [data-link], input, textarea, select, summary, label, .chip, .book, .pcard-btn, .tl-tool, .tl-model';
+    const HOT = 'a, button:not(.pcard-btn):not(.tl-model):not(.tl-tool), [role="button"], input, textarea, select, summary, label, .chip, .book';
     dot.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) translate(-50%, -50%)`;
-    ring.style.left = glow.style.left = `${p.x}px`;
-    ring.style.top = glow.style.top = `${p.y}px`;
+    ring.style.left = `${p.x}px`;
+    ring.style.top = `${p.y}px`;
 
     addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse') return;
       p.x = e.clientX; p.y = e.clientY;
       if (!seen) {
-        r.x = g.x = p.x; r.y = g.y = p.y; seen = true; root.classList.add('ptr-seen');
+        r.x = p.x; r.y = p.y; seen = true; root.classList.add('ptr-seen');
         draw();
       }
       kick();
@@ -1982,6 +1978,7 @@
     addEventListener('pointerup', () => ring.classList.remove('is-down'));
     addEventListener('blur', hide);
     document.addEventListener('pointerleave', hide);
+    addEventListener('mouseout', (e) => { if (!e.relatedTarget) hide(); });
   }
 
   // Dashboard cards that open another page ("Who are you?" → Projects, the map → My Profile).
