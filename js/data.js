@@ -265,7 +265,7 @@ window.PORTFOLIO = {
       ],
       goal: ['Builds AI people can trust', 'Finds signal in the noise', 'Ships tools that are free for everyone'],
       role: 'AI Engineer · Open to work',
-      photo: 'img/profile.webp',
+      photo: 'img/profile.webp?v=2',
       quote: 'The best AI system is one that knows what it doesn\'t know.',
       mindset: ['Learns best by building', 'Measures before guessing', 'Treats edge cases as the real test'],
     },
