@@ -14,9 +14,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const problems = [];
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 
-const htmlFiles = ['index.html', 'cv.html', 'notes.html', '404.html', ...fs.readdirSync(path.join(ROOT, 'projects')).map((f) => `projects/${f}`)].filter(
-  (f) => f.endsWith('.html'),
-);
+const listing = (dir) =>
+  fs.existsSync(path.join(ROOT, dir)) ? fs.readdirSync(path.join(ROOT, dir)).map((f) => `${dir}/${f}`).filter((f) => f.endsWith('.html')) : [];
+
+const htmlFiles = ['index.html', 'cv.html', 'notes.html', '404.html', ...listing('projects'), ...listing('notes')];
 
 const textFiles = [
   ...htmlFiles,
@@ -82,6 +83,23 @@ for (const file of htmlFiles) {
   }
 }
 
+/* ---------- 6. notes: each post has a page, a feed item and a sitemap entry ---------- */
+
+const posts = JSON.parse(read('data/posts.json')).posts || [];
+const feed = read('feed.xml');
+const sources = fs.existsSync(path.join(ROOT, 'data/notes'))
+  ? fs.readdirSync(path.join(ROOT, 'data/notes')).filter((f) => f.endsWith('.md'))
+  : [];
+
+for (const post of posts) {
+  if (!fs.existsSync(path.join(ROOT, post.url))) problems.push(`data/posts.json: ${post.title} -> ${post.url} is missing`);
+  if (!sitemap.includes(`${SITE}${post.url}`)) problems.push(`sitemap.xml: ${post.url} is not listed`);
+  if (!feed.includes(`${SITE}${post.url}`)) problems.push(`feed.xml: ${post.url} is not listed`);
+}
+if (posts.length !== sources.length) {
+  problems.push(`data/notes holds ${sources.length} post(s) but data/posts.json lists ${posts.length}: run node scripts/build-pages.mjs`);
+}
+
 /* ---------- report ---------- */
 
 if (problems.length) {
@@ -89,4 +107,6 @@ if (problems.length) {
   for (const p of problems) console.error(`  - ${p}`);
   process.exit(1);
 }
-console.log(`checked ${htmlFiles.length} pages: no placeholders, every asset and sitemap entry resolves`);
+console.log(
+  `checked ${htmlFiles.length} pages and ${posts.length} note(s): no placeholders, every asset, sitemap and feed entry resolves`,
+);

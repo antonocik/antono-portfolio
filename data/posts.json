@@ -1,4 +1,3 @@
 {
-  "_note": "One entry per post: { \"title\": \"...\", \"date\": \"2026-12-01\", \"summary\": \"...\", \"url\": \"notes/slug.html\" }. The Notes page and feed.xml are rebuilt from this by scripts/build-pages.mjs.",
   "posts": []
 }

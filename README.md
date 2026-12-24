@@ -27,7 +27,7 @@ Three pages are real files rather than hash routes, so they can be linked, share
 | --- | --- | --- |
 | CV | `cv.html` | The resume: summary, skills, experience and education, selected projects, certifications. The button prints it to PDF. |
 | Project | `projects/<slug>.html` | One page per project, built from `js/data.js`, with its own title, description and structured data. Linked from each project's popup. |
-| Notes | `notes.html` | Writing, from `data/posts.json`. Empty until a post is added. |
+| Notes | `notes.html`, `notes/<slug>.html` | Writing. Each post is one Markdown file in `data/notes/`. |
 
 A custom `404.html`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest` and the offline `sw.js` sit at the root.
 
@@ -116,7 +116,8 @@ data/
   catalog.json.gz       the same file, packed: what Radar actually downloads
   feed.json             the headlines and trending models, refreshed weekly
   excluded-tools.json   names, slugs and domains kept out of the directory
-  posts.json            the Notes list
+  notes/                one Markdown file per post: the source of the Notes pages
+  posts.json            the index of posts, written by the build
   pages.json            project title to page, written by the build
 fonts/                  Instrument Serif, Inter Tight and JetBrains Mono, self-hosted
 projects/               one page per project
@@ -141,14 +142,37 @@ const SITE = {
 
 `window.track(event, label, value, props)` is already called from the dashboard, Radar and Ronie. It forwards to whichever provider is named above, and does nothing when none is.
 
-After changing `js/data.js` or `data/posts.json`, rebuild the generated pages:
+After changing `js/data.js`, or after adding a post to `data/notes/`, rebuild the generated pages:
 
 ```bash
-node scripts/build-pages.mjs   # cv.html, projects/*, notes.html, feed.xml, sitemap.xml, data/pages.json
+node scripts/build-pages.mjs   # cv.html, projects/*, notes/*, notes.html, feed.xml, sitemap.xml, data/pages.json
 node scripts/pack-data.mjs     # data/catalog.json.gz, after a catalogue refresh
 node scripts/version.mjs       # stamp index.html's css/js with the current commit
-node scripts/check.mjs         # no placeholders, every asset and sitemap entry resolves
+node scripts/check.mjs         # no placeholders, every asset, sitemap and feed entry resolves
+node --test "scripts/**/*.test.mjs"  # the Markdown renderer
 ```
+
+### Writing a note
+
+A post is one Markdown file in `data/notes/`. The file name becomes the URL, so
+`data/notes/auditing-a-rag-system.md` becomes `notes/auditing-a-rag-system.html`.
+
+```markdown
+---
+title: The first thing I check in a RAG system
+date: 2026-12-24
+summary: One line for the list, the feed and the search result.
+tags: evaluation, retrieval
+---
+
+The body. Headings, lists, quotes, fenced code, **bold**, *italic*, `code` and
+[links](https://huggingface.co) all work.
+```
+
+Then `node scripts/build-pages.mjs`. The post gets its own page with a
+`BlogPosting` block for search engines, an entry in `notes.html`, in `feed.xml`
+and in `sitemap.xml`. `scripts/check.mjs` fails if a post is missing any of
+those, or if `data/posts.json` is stale.
 
 `scripts/refresh-feed.mjs` pulls the week's headlines and the trending open models; `.github/workflows/refresh-radar.yml` runs it every Monday and commits the result. `.github/workflows/ci.yml` runs the checks on every push.
 

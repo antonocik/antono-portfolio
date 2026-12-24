@@ -134,6 +134,20 @@ h3 { font-size: 21px; }
 .notes time { font-family: var(--mono); font-size: 11px; color: var(--ink-2); }
 .empty { margin-top: 30px; }
 
+/* ---- a note ---- */
+.post { max-width: 68ch; }
+.post h2 { font-size: 24px; margin: 36px 0 10px; }
+.post h3 { font-size: 19px; margin: 28px 0 8px; }
+.post ul, .post ol { margin: 0 0 18px; padding-left: 22px; }
+.post li { margin: 0 0 8px; }
+.post blockquote { margin: 22px 0; padding: 2px 0 2px 18px; border-left: 2px solid var(--accent); color: var(--ink-2); }
+.post blockquote p { margin: 0; }
+.post pre { margin: 0 0 18px; padding: 16px 18px; overflow-x: auto; border-radius: 12px; background: #0f1729; color: #e8eefc; font-family: var(--mono); font-size: 13px; line-height: 1.6; }
+.post code { font-family: var(--mono); font-size: .92em; background: rgba(51, 85, 255, .08); padding: 2px 6px; border-radius: 6px; }
+.post pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+.post hr { margin: 32px 0; border: 0; border-top: 1px solid var(--line); }
+.post > p:first-of-type { font-size: 18px; color: var(--ink-2); }
+
 /* ---- 404 ---- */
 .notfound { min-height: 60vh; display: grid; place-content: center; text-align: center; gap: 8px; }
 .notfound .code { font-family: var(--mono); font-size: 12px; letter-spacing: .3em; color: var(--ink-2); }

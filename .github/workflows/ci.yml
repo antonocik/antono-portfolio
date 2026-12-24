@@ -17,6 +17,9 @@ jobs:
         with:
           node-version: 20
 
+      - name: Markdown renderer and helpers
+        run: node --test "scripts/**/*.test.mjs"
+
       - name: No placeholder addresses, every asset and sitemap entry resolves
         run: node scripts/check.mjs
 
@@ -24,4 +27,4 @@ jobs:
         run: |
           node scripts/build-pages.mjs
           node scripts/pack-data.mjs
-          git diff --exit-code -- cv.html notes.html feed.xml sitemap.xml projects data/pages.json data/catalog.json.gz
+          git diff --exit-code -- cv.html notes.html feed.xml sitemap.xml projects notes data/pages.json data/posts.json data/catalog.json.gz

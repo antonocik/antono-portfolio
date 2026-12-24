@@ -1,7 +1,7 @@
 /* Builds the pages that need to exist as real files rather than hash routes:
    the CV, one page per project, Notes, the RSS feed and the sitemap.
 
-   Run it after editing data.js or data/posts.json:
+   Run it after editing data.js, or after adding a post to data/notes/:
 
        node scripts/build-pages.mjs
 
@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { render as markdown, frontMatter, readingTime } from './lib/markdown.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://antonocik.github.io/antono-portfolio/';
@@ -27,7 +28,35 @@ function loadData() {
 }
 
 const D = loadData();
-const posts = JSON.parse(fs.readFileSync(OUT('data/posts.json'), 'utf8')).posts || [];
+
+/* One Markdown file per post in data/notes/. The file name is the URL, the
+   front matter carries the title, the date and the summary, and the rest is
+   rendered by scripts/lib/markdown.mjs. */
+function loadPosts() {
+  const dir = OUT('data/notes');
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith('.md'))
+    .map((file) => {
+      const { data, body } = frontMatter(fs.readFileSync(path.join(dir, file), 'utf8'));
+      const name = file.replace(/\.md$/, '');
+      return {
+        slug: slug(data.slug || name),
+        title: clean(data.title || name.replace(/[-_]+/g, ' ')),
+        date: (data.date || '').slice(0, 10) || '1970-01-01',
+        summary: clean(data.summary || data.description || ''),
+        tags: String(data.tags || '')
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean),
+        html: markdown(body),
+        minutes: readingTime(body),
+      };
+    })
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
+}
+
 
 /* ---------- helpers ---------- */
 
@@ -50,6 +79,9 @@ const truncate = (s, n) => {
 
 const shortDate = (iso) =>
   new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+const posts = loadPosts();
+const postUrl = (p) => `notes/${p.slug}.html`;
 
 /* ---------- shell ---------- */
 
@@ -324,12 +356,10 @@ ${others}
 
 function buildNotes() {
   const list = posts
-    .slice()
-    .sort((a, b) => new Date(b.date) - new Date(a.date))
     .map(
-      (p) => `        <li><a href="${esc(p.url || `notes/${slug(p.title)}.html`)}">
+      (p) => `        <li><a href="${esc(postUrl(p))}">
           <h3>${esc(p.title)}</h3>
-          <time datetime="${esc(p.date)}">${esc(shortDate(p.date))}</time>
+          <time datetime="${esc(p.date)}">${esc(shortDate(p.date))}</time> · ${p.minutes} min read
           ${p.summary ? `<p class="muted" style="margin: 6px 0 0">${esc(p.summary)}</p>` : ''}
         </a></li>`,
     )
@@ -342,7 +372,7 @@ function buildNotes() {
       ${
         posts.length
           ? `<ul class="notes">\n${list}\n      </ul>`
-          : `      <p class="empty muted">Nothing published yet. Posts go in <code>data/posts.json</code> and appear here, and in the RSS feed, on the next build.</p>`
+          : `      <p class="empty muted">Nothing published yet. A post is one Markdown file in <code>data/notes/</code>; run <code>node scripts/build-pages.mjs</code> and it appears here and in the feed.</p>`
       }
     </main>`;
 
@@ -354,17 +384,65 @@ function buildNotes() {
   });
 }
 
+function buildPost(p, all) {
+  const others = all
+    .filter((o) => o !== p)
+    .slice(0, 3)
+    .map((o) => `          <li><a href="${esc(o.slug)}.html"><b>${esc(o.title)}</b> <span>${esc(shortDate(o.date))}</span></a></li>`)
+    .join('\n');
+
+  const body = `    <main>
+      <p class="kicker"><a href="../notes.html">Notes</a> · ${esc(shortDate(p.date))} · ${p.minutes} min read</p>
+      <h1>${esc(p.title)}</h1>
+      ${p.tags.length ? `<div class="meta-row">${p.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}
+      <article class="prose post">
+${p.html}
+      </article>
+      ${
+        others
+          ? `<section class="more-projects">
+        <h2>More notes</h2>
+        <ul>
+${others}
+        </ul>
+      </section>`
+          : ''
+      }
+    </main>`;
+
+  const jsonld = [
+    {
+      '@type': 'BlogPosting',
+      headline: p.title,
+      description: p.summary || truncate(p.html.replace(/<[^>]+>/g, ' '), 155),
+      url: `${SITE}${postUrl(p)}`,
+      datePublished: p.date,
+      dateModified: p.date,
+      author: { '@type': 'Person', name: D.name, url: SITE },
+      keywords: p.tags.join(', ') || undefined,
+    },
+  ];
+
+  return shell({
+    title: `${p.title} · ${D.name}`,
+    description: p.summary || truncate(p.html.replace(/<[^>]+>/g, ' '), 155),
+    canonical: `${SITE}${postUrl(p)}`,
+    jsonld,
+    base: '../',
+    body,
+  });
+}
+
 function buildFeed() {
   const items = posts
-    .slice()
-    .sort((a, b) => new Date(b.date) - new Date(a.date))
     .map(
       (p) => `    <item>
       <title>${esc(p.title)}</title>
-      <link>${esc(p.url ? (p.url.startsWith('http') ? p.url : SITE + p.url) : SITE + `notes/${slug(p.title)}.html`)}</link>
-      <guid isPermaLink="false">${esc(slug(p.title))}</guid>
+      <link>${esc(SITE + postUrl(p))}</link>
+      <guid isPermaLink="true">${esc(SITE + postUrl(p))}</guid>
       <pubDate>${new Date(p.date).toUTCString()}</pubDate>
       ${p.summary ? `<description>${esc(p.summary)}</description>` : ''}
+      ${p.tags.map((t) => `<category>${esc(t)}</category>`).join('\n      ')}
     </item>`,
     )
     .join('\n');
@@ -392,6 +470,7 @@ function buildSitemap(projectUrls) {
     ['', '1.0', 'weekly'],
     ['cv.html', '0.9', 'monthly'],
     ['notes.html', '0.7', 'weekly'],
+    ...posts.map((p) => [postUrl(p), '0.6', 'monthly']),
     ...projectUrls.map((u) => [u, '0.8', 'monthly']),
   ];
   const entries = urls
@@ -422,10 +501,25 @@ for (const p of projects) {
   pages[p.title] = url;
 }
 
+fs.mkdirSync(OUT('notes'), { recursive: true });
+for (const p of posts) fs.writeFileSync(OUT(postUrl(p)), buildPost(p, posts));
+
 fs.writeFileSync(OUT('cv.html'), buildCV());
 fs.writeFileSync(OUT('notes.html'), buildNotes());
 fs.writeFileSync(OUT('feed.xml'), buildFeed());
 fs.writeFileSync(OUT('sitemap.xml'), buildSitemap(Object.values(pages)));
 fs.writeFileSync(OUT('data/pages.json'), `${JSON.stringify(pages, null, 2)}\n`);
 
-console.log(`built ${Object.keys(pages).length} project pages, the CV, Notes, feed.xml and sitemap.xml`);
+/* the index of posts, for anything that wants the list without reading the folder */
+const index = posts.map((p) => ({
+  title: p.title,
+  date: p.date,
+  summary: p.summary,
+  tags: p.tags,
+  url: postUrl(p),
+}));
+fs.writeFileSync(OUT('data/posts.json'), `${JSON.stringify({ posts: index }, null, 2)}\n`);
+
+console.log(
+  `built ${Object.keys(pages).length} project pages, ${posts.length} notes, the CV, feed.xml and sitemap.xml`,
+);
