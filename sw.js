@@ -1,9 +1,10 @@
 /* Offline shell for the portfolio: the dashboard, the CV, the fonts and the
    images it needs to look like itself. Everything else falls through to the
-   network, and a new deploy is picked up on the next visit because the page
-   asks for versioned URLs (?v=). */
+   network, and a new deploy is picked up on the same visit because the page
+   asks for versioned URLs (?v=) — a new version is a URL the cache has never
+   seen, so it goes to the network instead of matching the previous deploy. */
 
-const CACHE = 'antono-v1';
+const CACHE = 'antono-v2';
 const SHELL = [
   './',
   'index.html',
@@ -40,6 +41,18 @@ self.addEventListener('activate', (e) => {
 });
 
 const cacheKey = (req) => req.url.split('?')[0];
+const isVersioned = (url) => /[?&]v=/.test(url);
+
+// One copy per file: a new ?v= replaces the old one instead of piling up.
+// (The bare, precached copy is left alone — it is what offline falls back to.)
+async function keep(url, res) {
+  const c = await caches.open(CACHE);
+  const base = url.split('?')[0];
+  for (const k of await c.keys()) {
+    if (k.url !== url && isVersioned(k.url) && k.url.split('?')[0] === base) await c.delete(k);
+  }
+  await c.put(url, res);
+}
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;
@@ -59,7 +72,24 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // assets: cache first, refreshed in the background
+  // a ?v= asset never changes under its own URL, so a hit is the current copy
+  if (isVersioned(req.url)) {
+    e.respondWith(
+      caches.match(req.url).then(
+        (hit) =>
+          hit ||
+          fetch(req)
+            .then((res) => {
+              if (res.ok) keep(req.url, res.clone()).catch(() => {});
+              return res;
+            })
+            .catch(() => caches.match(cacheKey(req))),
+      ),
+    );
+    return;
+  }
+
+  // unversioned assets: cache first, refreshed in the background
   e.respondWith(
     caches.match(cacheKey(req)).then((hit) => {
       const network = fetch(req)
