@@ -36,7 +36,7 @@
 
   <link rel="preload" href="fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css?v=2026-12-24c">
+  <link rel="stylesheet" href="css/fonts.css?v=2026-12-24m">
 
   <script type="application/ld+json">
   {
@@ -87,11 +87,14 @@
       var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       // (nor for someone sent on from one of Radar's list pages to a tool, ?open=: they go straight to it)
       var handed = /[?&]open=/.test(location.search);
-      d.classList.add(ronie || calm || handed ? 'no-intro' : 'intro-on');
+      // (nor a second time in the same tab: the arrival is a welcome, not a toll on every reload)
+      var seen = false;
+      try { seen = sessionStorage.getItem('arrival') === '1'; } catch (e) {}
+      d.classList.add(ronie || calm || handed || seen ? 'no-intro' : 'intro-on');
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=2026-12-24c">
-  <link rel="stylesheet" href="css/refresh.css?v=2026-12-24c">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-24m">
+  <link rel="stylesheet" href="css/refresh.css?v=2026-12-24m">
   <script type="importmap">
     { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -101,12 +104,19 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="intro" id="intro" aria-hidden="true">
+  <div class="intro" id="intro">
+    <i class="intro-curtain" aria-hidden="true"><b></b><b></b></i>
     <div class="intro-box">
-      <div class="intro-name"><span style="--i:0">A</span><span style="--i:1">n</span><span style="--i:2">t</span><span style="--i:3">o</span><span style="--i:4">n</span><span style="--i:5">o</span></div>
+      <div class="intro-name" aria-hidden="true"><span style="--i:0">A</span><span style="--i:1">n</span><span style="--i:2">t</span><span style="--i:3">o</span><span style="--i:4">n</span><span style="--i:5">o</span></div>
       <p class="intro-sub" id="intro-sub">AI Engineer &amp; Designer</p>
-      <div class="intro-meta"><i class="intro-bar"><b></b></i><span class="intro-num">000</span></div>
+      <div class="intro-meta" aria-hidden="true">
+        <span class="intro-label">boot</span>
+        <i class="intro-bar"><b></b></i>
+        <span class="intro-num">000</span>
+      </div>
+      <ul class="intro-log" id="intro-log" aria-hidden="true"></ul>
     </div>
+    <button class="intro-skip" type="button">Skip intro</button>
   </div>
   <header class="topbar">
     <a class="brand" href="#dashboard"><span class="brand-full"></span><span class="brand-short"></span></a>
@@ -509,9 +519,9 @@
     </div>
   </dialog>
 
-  <script src="js/data.js?v=2026-12-24c"></script>
-  <script src="js/site.js?v=2026-12-24c" defer></script>
-  <script src="js/main.js?v=2026-12-24c" defer></script>
-  <script src="js/ui.js?v=2026-12-24c" defer></script>
+  <script src="js/data.js?v=2026-12-24m"></script>
+  <script src="js/site.js?v=2026-12-24m" defer></script>
+  <script src="js/main.js?v=2026-12-24m" defer></script>
+  <script src="js/ui.js?v=2026-12-24m" defer></script>
 </body>
 </html>

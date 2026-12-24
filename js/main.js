@@ -143,7 +143,24 @@
     const intro = document.getElementById('intro');
     if (!intro || !HTML.classList.contains('intro-on')) { intro?.remove(); return; }
     const name = intro.querySelector('.intro-name'), bar = intro.querySelector('.intro-bar b'), num = intro.querySelector('.intro-num');
+    const log = intro.querySelector('#intro-log');
     if (D.tagline) intro.querySelector('.intro-sub').textContent = D.tagline;
+    // the boot log says what the page actually holds — the counts are the site's own, read from data.js
+    const counts = [
+      ['site', `${(D.projects || []).length} projects · ${(D.certifications || []).length} certificates`],
+      ['data', `${(D.skills?.items || []).length} skills · ${(D.experience || []).length} roles`],
+      ['type', 'inter tight · instrument serif'],
+    ];
+    if (log) {
+      log.innerHTML = counts
+        .map(([k, v], i) => `<li style="animation-delay: ${200 + i * 150}ms"><b>// ${esc(k)}</b> ${esc(v)}</li>`)
+        .join('');
+    }
+    const readyLine = () => {
+      if (!log || log.dataset.ready) return;
+      log.dataset.ready = '1';
+      log.insertAdjacentHTML('beforeend', `<li style="animation-delay: 0ms"><b>// ready</b> welcome</li>`);
+    };
     const font = document.fonts?.load ? document.fonts.load('500 64px "Inter Tight"') : Promise.resolve();
     Promise.race([font, new Promise((r) => setTimeout(r, 700))]).then(() => intro.classList.add('ready'));
     const loaded = new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })));
@@ -160,12 +177,32 @@
       if (target === 100 && shown > 99.4) shown = 100;
       bar.style.transform = `scaleX(${(shown / 100).toFixed(4)})`;
       num.textContent = String(Math.round(shown)).padStart(3, '0');
-      if (shown === 100 && t >= MIN) { leaving = true; setTimeout(leave, 180); return; }
+      if (shown === 100 && t >= MIN) { readyLine(); leaving = true; setTimeout(leave, 180); return; }
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
 
+    // anyone who would rather not wait: a click, or Esc / Enter / Space, and the screen parts at once
+    const onKey = (e) => {
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        skip();
+      }
+    };
+    function skip() {
+      if (leaving) return;
+      intro.classList.add('ready');
+      bar.style.transform = 'scaleX(1)';
+      num.textContent = '100';
+      readyLine();
+      leaving = true;
+      leave();
+    }
+    intro.addEventListener('click', skip);
+    addEventListener('keydown', onKey);
+
     function leave() {
+      try { sessionStorage.setItem('arrival', '1'); } catch (e) {}
       intro.classList.add('out');
       scrollTo(0, 0);
       const full = $('.brand-full'), short = $('.brand-short');
@@ -190,7 +227,11 @@
         HTML.classList.remove('intro-on');
         setTimeout(() => HTML.classList.remove('intro-enter'), 1600);
       }, 520);
-      const end = () => { HTML.classList.remove('intro-morph'); intro.remove(); };
+      const end = () => {
+        HTML.classList.remove('intro-morph');
+        removeEventListener('keydown', onKey);
+        intro.remove();
+      };
       glide.finished.then(end, end);
     }
   })();
