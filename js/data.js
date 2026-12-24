@@ -24,7 +24,7 @@ window.PORTFOLIO = {
   timezone: 'Asia/Kolkata', // used for the live clock in the menu
   // what Ronie leads with: newer than anything else in this file, so it wins wherever they disagree
   status: "Open to work, looking for his next role. Living in Nagpur, India right now. He's no longer at Sigma AI (he was an AI Quality Engineer there from Apr 2024).",
-  bio: 'AI Quality Engineer (LLM & Generative AI), auditing RAG systems, evaluating LLMs and building RLHF quality frameworks, most recently at Sigma AI in London. Now based in Nagpur, India and open to work. MSc Data Science & AI, University of Liverpool.',
+  bio: 'AI Quality Engineer (LLM & Generative AI), auditing RAG systems, evaluating LLMs and building RLHF quality frameworks, most recently at Sigma AI in Purbalingga. Now based in Nagpur, India and open to work. MSc Data Science & AI, University of Liverpool.',
 
   links: [
     ...(SITE.email ? [{ label: 'Email', href: `mailto:${SITE.email}` }] : []),
@@ -103,19 +103,19 @@ window.PORTFOLIO = {
       'A friend to robots, a critic of their facts.',
       'A night owl with a GPU.',
       'Fluent in Python, Hindi, Marathi and English.',
-      'From Nagpur to London and back, still curious.',
+      'From Nagpur to Purbalingga and back, still curious.',
       'A student who never logged off.',
     ],
   },
 
   /* Card 5 — world map. Pins are placed by lat/lon and cycle in order.
      mapBounds picks the visible region (degrees); delete it to show the whole world. */
-  mapBounds: { w: -22, e: 100, n: 62, s: 2 },
+  mapBounds: { w: -30, e: 142, n: 64, s: -24 },
   experience: [
     { years: '2015 – 2021', org: 'BE, Electrical, Electronics & Communications Engineering', role: 'GH Raisoni University', place: 'Nagpur, IN', lat: 21.1458, lon: 79.0882 },
-    { years: 'Feb 2021 – Jan 2022', org: 'Junior Data Scientist · Zummit Infolabs', role: 'Internship: predictive maintenance ML, TensorFlow, DNNs', place: 'Bengaluru, IN', lat: 12.9716, lon: 77.5946 },
+    { years: 'Feb 2021 – Jan 2022', org: 'Junior Data Scientist · Zummit Infolabs', role: 'Internship: predictive maintenance ML, TensorFlow, DNNs', place: 'Bekasi, ID', lat: -6.2383, lon: 106.9756 },
     { years: 'Sep 2022 – Sep 2023', org: 'MSc Data Science & AI · University of Liverpool', role: 'Dissertation: Multi-Agent Reinforcement Learning (MARL)', place: 'Liverpool, UK', lat: 53.4084, lon: -2.9916 },
-    { years: 'Apr 2024 – 2026', org: 'AI Quality Engineer · Sigma AI', role: 'LLM & Generative AI: RAG auditing, RLHF, LLM QA', place: 'Hammersmith, London, UK', lat: 51.4927, lon: -0.2239 },
+    { years: 'Apr 2024 – 2026', org: 'AI Quality Engineer · Sigma AI', role: 'LLM & Generative AI: RAG auditing, RLHF, LLM QA', place: 'Purbalingga, ID', lat: -7.3881, lon: 109.3639 },
   ],
 
 
@@ -555,9 +555,9 @@ window.PORTFOLIO = {
       },
       'journey-1': { progress: 0.25, story: 'journey-2', say: ["It started in Nagpur, with a degree in Electrical, Electronics and Communications Engineering at GH Raisoni University."] },
       'journey-2': { progress: 0.4, story: 'journey-3', say: ["Signals and circuits by day… and a growing obsession with machine learning by night."] },
-      'journey-3': { progress: 0.55, story: 'journey-4', say: ["In 2021 he joined Zummit Infolabs in Bengaluru as a Junior Data Scientist. His models cut equipment downtime by 15%."] },
+      'journey-3': { progress: 0.55, story: 'journey-4', say: ["In 2021 he joined Zummit Infolabs in Bekasi as a Junior Data Scientist. His models cut equipment downtime by 15%."] },
       'journey-4': { progress: 0.7, story: 'journey-5', say: ["Then the UK: an MSc in Data Science & AI at the University of Liverpool, with a dissertation on multi-agent reinforcement learning."] },
-      'journey-5': { progress: 0.85, story: 'story-done', say: ["Most recently he was an AI Quality Engineer at Sigma AI in London, making large language models more trustworthy. Now he's back in Nagpur, and open to work."] },
+      'journey-5': { progress: 0.85, story: 'story-done', say: ["Most recently he was an AI Quality Engineer at Sigma AI in Purbalingga, making large language models more trustworthy. Now he's back in Nagpur, and open to work."] },
       'builds-1': { progress: 0.3, story: 'builds-2', say: ["He builds free tools. Like ResRescue, a desktop app that rewrites résumés to get past applicant tracking systems."] },
       'builds-2': { progress: 0.5, story: 'builds-3', say: ["And a YouTube Agentic AI Studio that researches, scripts, narrates and uploads videos on its own. 96 stars on GitHub."] },
       'builds-3': { progress: 0.7, story: 'builds-4', say: ["There's TriviaFlux, an AI trivia game, and a Titanic survival predictor that explains its own decisions with SHAP."] },

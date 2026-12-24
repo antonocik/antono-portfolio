@@ -1657,7 +1657,7 @@ function setIcon(name, holdMs = 4500) {
 const TOPIC_ICONS = [
   [/e-?mail|contact|reach (him|out)|get in touch/i, 'mail'], [/hire|hiring|job|recruit|career|work(s|ed|ing)? (at|for)|Sigma/i, 'briefcase'],
   [/MSc|degree|universit|studied|education|dissertation|graduat/i, 'cap'], [/YouTube|video|channel/i, 'play'],
-  [/project|built|builds|app\b|GitHub|open.source|tool/i, 'code'], [/London|Nagpur|Bengaluru|Liverpool|based in|lives? in/i, 'pin'],
+  [/project|built|builds|app\b|GitHub|open.source|tool/i, 'code'], [/Purbalingga|Bekasi|Nagpur|Liverpool|based in|lives? in/i, 'pin'],
   [/Hindi|Marathi|languages?|speaks/i, 'speech'], [/certif|award|DIAT|trophy/i, 'trophy'],
   [/%|accuracy|consisten|dashboard|Power BI|data/i, 'chart'], [/RAG|LLM|RLHF|model|neural|\bAI\b/i, 'chip'],
   [/don.t know|not sure|no idea/i, 'question'],
