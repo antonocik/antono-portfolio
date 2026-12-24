@@ -373,10 +373,10 @@
       ind.style.width = `${a.offsetWidth}px`;
       ind.style.transform = `translateX(${a.offsetLeft}px)`;
     };
-    // Ronie and Radar have their own addresses, antono.example.com/ronie and /radar (ronie.html and radar.html send
-    // visitors in); every other page is /#page
-    const PATHS = { assistant: '/ronie', radar: '/radar' };
-    const onPath = () => Object.keys(PATHS).find((k) => new RegExp(`^${PATHS[k]}(\\.html)?/?$`).test(location.pathname));   // (radar.html is /radar's page)
+    // radar.html and ronie.html still forward visitors to the hash routes, and the old /radar and /ronie
+    // addresses keep working (they are normalised back to /#radar and /#assistant so relative assets resolve)
+    const PATHS = { assistant: /\/ronie(?:\.html)?\/?$/, radar: /\/radar(?:\.html)?\/?$/ };
+    const onPath = () => Object.keys(PATHS).find((k) => PATHS[k].test(location.pathname));
     // old addresses that still work: the Case Study page is now the Library, and Tools is Radar
     const RENAMED = { 'case-study': 'library', tools: 'radar' };
     const go = () => {
@@ -384,8 +384,10 @@
       if (RENAMED[h]) { h = RENAMED[h]; history.replaceState(null, '', `#${h}`); }
       const here = onPath();
       const r = routes.includes(h) ? h : !h && here ? here : 'dashboard';
-      if (PATHS[r] && (h || here !== r)) history.replaceState(null, '', `${PATHS[r]}${location.search}`);   // (keeps ?room=…)
-      else if (!PATHS[r] && here) history.replaceState(null, '', `/#${r}`);
+      if (here) {
+        const base = location.pathname.replace(PATHS[here], '');
+        history.replaceState(null, '', `${base}#${h || here}${location.search}`);
+      }
       $$('.view').forEach((v) => { v.hidden = v.dataset.view !== r; });
       links.forEach((a) => {
         const on = a.dataset.route === r;

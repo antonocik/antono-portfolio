@@ -10,6 +10,8 @@ import { excludedChecker } from './excluded-tools.js';
 
 const D = window.PORTFOLIO;
 const V = new URL(import.meta.url).searchParams.get('v') || '';
+const dataURL = (file) => new URL(`../data/${file}`, import.meta.url).href + (V ? `?v=${V}` : '');
+const assetURL = (path) => new URL(`../${path}`, import.meta.url).href;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 // (the site uses no em dashes; text from outside — headlines, makers' descriptions — has them turned into commas)
@@ -40,15 +42,15 @@ async function getFeed() {
       if (r.ok) { const f = await r.json(); if (f.news?.length) return { ...f, live: true }; }
     } catch { /* falls back */ }
   }
-  const r = await fetch(`data/feed.json${V ? `?v=${V}` : ''}`);
+  const r = await fetch(dataURL('feed.json'));
   return { ...(await r.json()), live: false };
 }
-const tools = fetch(`data/tools.json${V ? `?v=${V}` : ''}`).then((r) => r.json());
+const tools = fetch(dataURL('tools.json')).then((r) => r.json());
 // names, slugs and domains that must not be listed (data/excluded-tools.json), even if a data file still has them
-const excluded = fetch(`data/excluded-tools.json${V ? `?v=${V}` : ''}`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+const excluded = fetch(dataURL('excluded-tools.json')).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
 // the long list (data/catalog.json, scripts/build-catalog.mjs, refreshed weekly) — fetched alongside, shown when in
 let startCatalog;
-const catalog = new Promise((done) => { startCatalog = () => done(fetch(`data/catalog.json${V ? `?v=${V}` : ''}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)); });
+const catalog = new Promise((done) => { startCatalog = () => done(fetch(dataURL('catalog.json')).then((r) => (r.ok ? r.json() : null)).catch(() => null)); });
 const idle = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1200 }) : setTimeout(f, 300));
 const feed = getFeed().catch(() => ({ news: [], models: [], live: false }));
 
@@ -464,7 +466,7 @@ function renderDirectory(T, catalogP, blocked = () => false) {
       return `<span class="tool-icon" data-l="${esc(t.n[0])}">${src ? `<img class="av" src="${esc(src)}" alt="" loading="lazy" width="64" height="64" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`;
     }
     // (Antono's own projects: their own artwork, edge to edge)
-    return `<span class="tool-icon" data-l="${esc(t.n[0])}">${t.icon === false ? '' : `<img${t.full ? ' class="av"' : ''} src="img/tools/${slug(t.n)}.webp" alt="" loading="lazy" width="64" height="64" onerror="this.remove()">`}</span>`;
+    return `<span class="tool-icon" data-l="${esc(t.n[0])}">${t.icon === false ? '' : `<img${t.full ? ' class="av"' : ''} src="${assetURL(`img/tools/${slug(t.n)}.webp`)}" alt="" loading="lazy" width="64" height="64" onerror="this.remove()">`}</span>`;
   };
   // each card has two sides. A tap anywhere on it turns it over (and back); only its ↗ goes to the tool's page.
   // The back only says what the front doesn't: what it does in plain words (written for each tool by Ronie's worker,
