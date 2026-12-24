@@ -241,7 +241,7 @@ main { padding: 0 var(--gap) var(--gap); }
 }
 .time-count small { display: block; margin-top: 6px; font-size: 13px; color: #c4c4c4; }
 .time-today { display: block; min-height: 1.4em; margin-top: 4px; font-family: var(--mono); font-size: 10px; color: #38ffb3; opacity: .8; }
-.card-time[data-side="start"] .time-today { color: #ff70f3; }
+.card-time[data-side="start"] .time-today { color: var(--accent-dark, #7b93ff); }
 .dial { flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; margin-top: 4px; overflow: hidden; }
 .dial-track { fill: none; stroke: #222; stroke-width: 30; }
 .dial-rot { transform-box: view-box; transform-origin: 150px 240px; transition: transform 1s cubic-bezier(.34, 1.4, .5, 1); }
@@ -255,9 +255,9 @@ main { padding: 0 var(--gap) var(--gap); }
 /* hover a city: the dial swings towards it and takes that city's colour */
 .card-time[data-side="start"] .dial-rot { transform: rotate(-52deg); }
 .card-time[data-side="end"] .dial-rot { transform: rotate(52deg); }
-.card-time[data-side="start"] .dial-seg { stroke: #ff70f3; }
+.card-time[data-side="start"] .dial-seg { stroke: var(--accent-dark, #7b93ff); }
 .card-time[data-side="end"] .dial-seg { stroke: #38ffb3; }
-.card-time[data-side="start"] .dial-marker[data-side="start"] .dial-mk { fill: #ff70f3; filter: drop-shadow(0 0 6px #ff70f3); }
+.card-time[data-side="start"] .dial-marker[data-side="start"] .dial-mk { fill: var(--accent-dark, #7b93ff); filter: drop-shadow(0 0 6px var(--accent-dark, #7b93ff)); }
 .card-time[data-side="end"] .dial-marker[data-side="end"] .dial-mk { fill: #38ffb3; filter: drop-shadow(0 0 6px #38ffb3); }
 .time-end { cursor: default; transition: opacity .3s; }
 .card-time[data-side="start"] .time-end.right, .card-time[data-side="end"] .time-end:not(.right) { opacity: .35; }
@@ -1541,7 +1541,7 @@ main { padding: 0 var(--gap) var(--gap); }
 .rai-sound { box-shadow: var(--dneu-in); }
 .rai-sound.on { box-shadow: var(--dneu-out); }
 
-/* ===================== Radar (antono.example.com/radar — js/radar.js) =====================
+/* ===================== Radar (antonocik.github.io/antono-portfolio/radar — js/radar.js) =====================
    The newest AI headlines on a dark card that turns through the top five stories (a fine bar under its title fills
    as each one's time runs), the rest as a list beside it; the open models trending this week as small dark tiles;
    then the directory of tools — searched and filtered like the projects, on light cards that lift on hover. */

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://antonocik.github.io/antono-portfolio/sitemap.xml

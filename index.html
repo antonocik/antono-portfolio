@@ -6,24 +6,77 @@
   <meta name="theme-color" content="#e9edf5">
   <title>Antono · AI Engineer</title>
   <meta name="description" content="Antono, AI Engineer in Nagpur, India, open to work: building LLM systems people can trust. RAG, LLM evaluation and AI agents, 5+ years in AI/ML.">
+  <meta name="author" content="Antono">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+  <link rel="canonical" href="https://antonocik.github.io/antono-portfolio/">
+
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Antono">
   <meta property="og:title" content="Antono · AI Engineer">
-  <meta property="og:description" content="Building LLM systems people can trust: RAG, LLM evaluation and AI agents. 5+ years in AI/ML, MSc Data Science & AI. Open to work.">
-  <meta property="og:url" content="https://antono.example.com/">
-  <meta property="og:image" content="img/og.png">
-  
+  <meta property="og:description" content="Building LLM systems people can trust: RAG, LLM evaluation and AI agents. 5+ years in AI/ML, MSc Data Science &amp; AI. Open to work.">
+  <meta property="og:url" content="https://antonocik.github.io/antono-portfolio/">
+  <meta property="og:image" content="https://antonocik.github.io/antono-portfolio/img/og.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Antono, AI Engineer">
+  <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://antono.example.com/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <meta name="twitter:title" content="Antono · AI Engineer">
+  <meta name="twitter:description" content="Building LLM systems people can trust: RAG, LLM evaluation and AI agents. 5+ years in AI/ML, MSc Data Science &amp; AI. Open to work.">
+  <meta name="twitter:image" content="https://antonocik.github.io/antono-portfolio/img/og.png">
+  <meta name="twitter:image:alt" content="Antono, AI Engineer">
+
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Antono · Notes" href="feed.xml">
+
+  <link rel="preload" href="fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css?v=2026-12-24">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://antonocik.github.io/antono-portfolio/#person",
+        "name": "Antono",
+        "url": "https://antonocik.github.io/antono-portfolio/",
+        "image": "https://antonocik.github.io/antono-portfolio/img/profile.webp",
+        "jobTitle": "AI Engineer",
+        "description": "AI engineer building LLM systems people can trust: RAG, LLM evaluation and AI agents.",
+        "knowsAbout": ["Retrieval Augmented Generation", "LLM evaluation", "AI agents", "Machine learning", "Data science", "Python"],
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Liverpool"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Nagpur",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://github.com/antonocik",
+          "https://www.linkedin.com/in/antono"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://antonocik.github.io/antono-portfolio/#website",
+        "url": "https://antonocik.github.io/antono-portfolio/",
+        "name": "Antono · AI Engineer",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://antonocik.github.io/antono-portfolio/#person" }
+      }
+    ]
+  }
+  </script>
+
   <script>
     // The arrival screen (#intro) plays on landing, not on Ronie's page (he has his own), and not for anyone who
     // prefers reduced motion. Decided here, before the first paint, so it never flashes.
@@ -37,8 +90,8 @@
       d.classList.add(ronie || calm || handed ? 'no-intro' : 'intro-on');
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=5">
-  <link rel="stylesheet" href="css/refresh.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-24">
+  <link rel="stylesheet" href="css/refresh.css?v=2026-12-24">
   <script type="importmap">
     { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -65,6 +118,7 @@
       <a href="#radar" data-route="radar">Radar</a>
     </nav>
     <div class="topbar-actions">
+      <a class="cv-btn" href="cv.html" aria-label="CV and resume">CV</a>
       <!-- links: a small pill button that grows into a row of icon links (filled in by main.js) -->
       <div class="social" id="social">
         <nav class="social-links" id="social-links" aria-label="Elsewhere" inert></nav>
@@ -91,10 +145,14 @@
         <a href="#radar" data-route="radar"><span>04</span>Radar</a>
         <a href="#profile" data-route="profile"><span>05</span>Profile</a>
         <a href="#assistant" data-route="assistant"><span>06</span>Ask Ronie</a>
+        <a href="notes.html"><span>07</span>Notes</a>
       </nav>
       <div class="nav-drawer-foot">
         <p><i aria-hidden="true"></i>Available for work</p>
-        <a href="mailto:antono@example.com">antono@example.com</a>
+        <!-- filled from data.js (site.email), so the address is set in one place -->
+        <div class="contact" data-contact></div>
+        <a class="drawer-cv" href="cv.html">CV / Resume <span aria-hidden="true">↗</span></a>
+        <button class="fx-toggle" type="button" data-fx-toggle aria-pressed="true">Pointer effects: on</button>
       </div>
     </div>
   </div>
@@ -103,10 +161,10 @@
     <!-- ============ DASHBOARD ============ -->
     <section class="view" data-view="dashboard">
       <div class="dash">
-        <article class="card card-hello" id="card-hello" data-link="#assistant" tabindex="0" role="link" aria-label="Hello Stranger: talk to Ronie, my assistant">
+        <a class="card card-hello" id="card-hello" href="#assistant" aria-label="Hello Stranger: talk to Ronie, my assistant">
           <canvas class="ascii" id="ascii" aria-hidden="true"></canvas>
           <h1 class="hello-title" id="hello-title"></h1>
-        </article>
+        </a>
 
         <article class="card card-time" id="card-time">
           <div class="card-label">
@@ -213,7 +271,7 @@
       </div>
     </section>
 
-    <!-- ============ RADAR (antono.example.com/radar — radar.html sends visitors in; filled by js/radar.js) ============ -->
+    <!-- ============ RADAR (antonocik.github.io/antono-portfolio/radar — radar.html sends visitors in; filled by js/radar.js) ============ -->
     <section class="view tl" data-view="radar" hidden>
       <div class="page-head">
         <div class="page-head-copy">
@@ -446,12 +504,14 @@
         <a class="modal-link" id="detail-link" target="_blank" rel="noopener">Visit project ↗</a>
         <a class="modal-link alt" id="detail-demo" hidden></a>
         <a class="modal-link" id="detail-more" target="_blank" rel="noopener" hidden></a>
+        <a class="modal-link" id="detail-page" hidden>Read the full page ↗</a>
       </div>
     </div>
   </dialog>
 
-  <script src="js/data.js?v=8"></script>
-  <script src="js/main.js?v=12" defer></script>
-  <script src="js/ui.js?v=2" defer></script>
+  <script src="js/data.js?v=2026-12-24"></script>
+  <script src="js/site.js?v=2026-12-24" defer></script>
+  <script src="js/main.js?v=2026-12-24" defer></script>
+  <script src="js/ui.js?v=2026-12-24" defer></script>
 </body>
 </html>

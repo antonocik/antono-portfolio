@@ -8,11 +8,12 @@
   --card: #0b1220;
   --card-line: #243149;
   --ink: #0f172a;
-  --ink-2: #5f6b85;
+  --ink-2: #525f78;
   --on-card: #eff3ff;
   --on-card-2: #95a3c0;
   --accent: #3355ff;
   --accent-ink: #ffffff;
+  --accent-dark: #7b93ff;   /* the accent as it reads on the dark cards */
   --accent-2: #7bf1c8;
   --accent-2-ink: #082018;
   --line: rgba(15, 23, 42, .1);
@@ -252,3 +253,46 @@ body.nav-open { overflow: hidden; }
   .pcard-bot h3 { font-size: 19px; }
   .nav-drawer-inner { width: min(90vw, 380px); }
 }
+
+/* ---- links, contact, CV ---- */
+a.card { display: block; color: inherit; text-decoration: none; }
+
+.cv-btn {
+  display: inline-flex; align-items: center; height: 40px; padding: 0 15px;
+  border-radius: 999px; background: var(--ink); color: var(--on-card);
+  font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  text-decoration: none; transition: background .2s, transform .2s var(--ease);
+}
+.cv-btn:hover { background: var(--accent); transform: translateY(-1px); }
+
+.nav-drawer-foot .contact {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: .02em;
+}
+.nav-drawer-foot .contact a {
+  color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 1px;
+}
+.nav-drawer-foot .contact a:hover { color: var(--accent); border-color: var(--accent); }
+.copy-email {
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2);
+  border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 10px;
+  letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
+}
+.copy-email:hover { color: var(--accent); border-color: var(--accent); }
+
+.drawer-cv {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 4px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent); text-decoration: none;
+}
+.drawer-cv:hover { text-decoration: underline; }
+
+/* the pointer light is decoration: a visitor can switch it off, and reduced motion already skips it */
+.no-fx .ptr-layer { display: none !important; }
+
+.fx-toggle {
+  border: 0; background: none; padding: 0; margin-top: 2px;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink-2); cursor: pointer; text-align: left;
+}
+.fx-toggle:hover { color: var(--accent); }

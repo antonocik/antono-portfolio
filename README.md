@@ -21,6 +21,16 @@ Every page is one `#hash` route inside a single `index.html`, shown and hidden b
 | `#profile` | Profile | Traits, a flip card with a self-assessment radar, and measured impact |
 | `#assistant` | Ask Ronie | The 3D assistant: scripted tour, free chat, voice, and a guessing game |
 
+Three pages are real files rather than hash routes, so they can be linked, shared and indexed on their own:
+
+| Page | File | What it is |
+| --- | --- | --- |
+| CV | `cv.html` | The resume: summary, skills, experience and education, selected projects, certifications. The button prints it to PDF. |
+| Project | `projects/<slug>.html` | One page per project, built from `js/data.js`, with its own title, description and structured data. Linked from each project's popup. |
+| Notes | `notes.html` | Writing, from `data/posts.json`. Empty until a post is added. |
+
+A custom `404.html`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest` and the offline `sw.js` sit at the root.
+
 Old and short addresses keep working: `/radar` and `/ronie` (also `radar.html` and `ronie.html`) forward to `#radar` and `#assistant`, and the retired `#tools` and `#case-study` routes are renamed to `#radar` and `#library` on the fly. The header carries four tabs; Profile and Ask Ronie open from the menu, from the dashboard's first card, or from their hash directly.
 
 ## What's on it
@@ -103,19 +113,51 @@ js/
 data/
   tools.json            351 hand-picked AI tools in 12 categories
   catalog.json          4,495 GitHub projects, 841 Hugging Face Spaces, 1,108 Product Hunt tools
-  feed.json             a saved snapshot of the headlines and trending models
+  catalog.json.gz       the same file, packed: what Radar actually downloads
+  feed.json             the headlines and trending models, refreshed weekly
   excluded-tools.json   names, slugs and domains kept out of the directory
+  posts.json            the Notes list
+  pages.json            project title to page, written by the build
+fonts/                  Instrument Serif, Inter Tight and JetBrains Mono, self-hosted
+projects/               one page per project
+scripts/                the small build: pages, the packed catalogue, the feed, the checks
 img/                    projects, covers, certificates, logos, tool icons, Ronie's spec sheet
 models/                 rai-robot.glb, ronie-anims.glb, visor and emblem geometry
 media/                  the smart glasses launch film
+sw.js                   the offline shell
 ```
+
+## Editing it
+
+Almost everything is content, and it lives in `js/data.js`. Three settings at the top are the ones worth knowing:
+
+```js
+const SITE = {
+  url: 'https://antonocik.github.io/antono-portfolio/', // canonical links, social previews
+  email: '',   // the contact address. Empty: the menu offers GitHub and LinkedIn instead of a dead mailto
+  analytics: { provider: '', code: '' }, // 'goatcounter' + site code, or 'plausible' + domain. Empty: off
+};
+```
+
+`window.track(event, label, value, props)` is already called from the dashboard, Radar and Ronie. It forwards to whichever provider is named above, and does nothing when none is.
+
+After changing `js/data.js` or `data/posts.json`, rebuild the generated pages:
+
+```bash
+node scripts/build-pages.mjs   # cv.html, projects/*, notes.html, feed.xml, sitemap.xml, data/pages.json
+node scripts/pack-data.mjs     # data/catalog.json.gz, after a catalogue refresh
+node scripts/version.mjs       # stamp index.html's css/js with the current commit
+node scripts/check.mjs         # no placeholders, every asset and sitemap entry resolves
+```
+
+`scripts/refresh-feed.mjs` pulls the week's headlines and the trending open models; `.github/workflows/refresh-radar.yml` runs it every Monday and commits the result. `.github/workflows/ci.yml` runs the checks on every push.
 
 ## What is not in this repository
 
 The front end is complete on its own, but two pieces it talks about live outside it:
 
 - **`worker/`** — the Cloudflare Worker that powers Ronie's free chat and the `/feed` endpoint behind Radar's headlines. With `chatUrl: ''` in `js/data.js`, Ronie stays on the scripted conversation and Radar falls back to `data/feed.json`.
-- **`scripts/`** — the build pipeline that refreshes the catalogue, generates the per-category pages for search engines, fetches the tool icons, and bakes the coastline data. The JSON and image outputs it produces are committed here.
+- **`scripts/build-catalog.mjs`, `scripts/tool-icons.py`** — the pipeline that rebuilds `data/catalog.json` from GitHub, Hugging Face and Product Hunt, and fetches the tool icons. The outputs it produces are committed here; `scripts/pack-data.mjs` only repacks them.
 
 The service worker that pre-caches Ronie's voice model (`sw.js`) is also absent, so the 325 MB voice model is fetched on demand rather than stored on first visit.
 
@@ -123,16 +165,20 @@ The service worker that pre-caches Ronie's voice model (`sw.js`) is also absent,
 
 - Views are `hidden` until their route opens, and Ronie (three.js, the robot, the voice) is only imported when someone asks for him.
 - Images wait as `data-src` or `loading="lazy"` and are fetched as soon as a pointer, a touch or focus heads for their page, so pages are ready when opened.
-- The JSON data is fetched once per session; Radar's catalogue is shared between the search, the Top 50 and the category lists.
+- The JSON data is fetched once per session; Radar's catalogue is shared between the search, the Top 50 and the category lists, and arrives gzipped (`DecompressionStream`, with the plain file as a fallback) because GitHub Pages serves `.json` uncompressed.
+- The typefaces are self-hosted and preloaded, so there is no third-party font request on the critical path. Inter Tight and JetBrains Mono ship as variable files: one file each for every weight.
+- The robot is Draco/meshopt-compressed with 1024px textures (4.1 MB to 2.9 MB), and the launch film does not preload: it loads when someone presses play.
+- A service worker keeps the shell (dashboard, CV, fonts) available offline; pages are network-first, so a deploy shows up straight away.
 - `prefers-reduced-motion` turns off the arrival screen, the glitch effects and the animation loops; Ronie's voice only starts where WebGPU exists.
-- Skip link, focus trapping and `aria-current` in the menu drawer, `aria-live` for Ronie's lines, and keyboard-operable cards.
+- Skip link, focus trapping and `aria-current` in the menu drawer, `aria-live` for Ronie's lines, and keyboard-operable cards (the greeting card is a real link).
+- The pointer light can be switched off in the menu, and stays off; reduced motion skips it entirely.
 
 ## Credits
 
 - Design and build adapted from [Raunak Patil's portfolio](https://raunakpatil.com), then rebranded and extended.
 - Robot model: "Sci-fi O.B. Robot Unit TH-ICC02 (animated)" by [Jungle Jim](https://sketchfab.com/jungle_jim) on Sketchfab, [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/).
 - [three.js](https://threejs.org) (MIT) and [kokoro-js](https://www.npmjs.com/package/kokoro-js) for the voice, both from jsDelivr.
-- Typefaces: Instrument Serif, Inter Tight and JetBrains Mono, via Google Fonts.
+- Typefaces: Instrument Serif, Inter Tight and JetBrains Mono (SIL Open Font License), self-hosted from Google Fonts.
 - Radar's directory is built from GitHub, Hugging Face and Product Hunt; headlines stay with their publishers.
 
 ## License

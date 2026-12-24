@@ -1,0 +1,34 @@
+name: Refresh the Radar
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays, 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Pull the week's headlines and trending models
+        run: node scripts/refresh-feed.mjs
+
+      - name: Rebuild what depends on it
+        run: |
+          node scripts/build-pages.mjs
+          node scripts/pack-data.mjs
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/feed.json data/catalog.json.gz cv.html notes.html feed.xml sitemap.xml projects data/pages.json
+          git diff --staged --quiet || git commit -m "Refresh the Radar: this week's headlines and trending models"
+          git push

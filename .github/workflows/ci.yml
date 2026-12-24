@@ -1,0 +1,27 @@
+name: Site checks
+
+on:
+  push:
+    branches: [site]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: No placeholder addresses, every asset and sitemap entry resolves
+        run: node scripts/check.mjs
+
+      - name: Generated pages are up to date
+        run: |
+          node scripts/build-pages.mjs
+          node scripts/pack-data.mjs
+          git diff --exit-code -- cv.html notes.html feed.xml sitemap.xml projects data/pages.json data/catalog.json.gz

@@ -1,4 +1,4 @@
-// Radar (antono.example.com/radar): what's new in AI, and the AI tools worth knowing.
+// Radar (antonocik.github.io/antono-portfolio/radar): what's new in AI, and the AI tools worth knowing.
 //  - Latest in AI: the newest headlines and the open models trending on Hugging Face, live from Ronie's worker (/feed,
 //    rebuilt every half hour — worker/src/feed.js), or the saved snapshot (data/feed.json) should that not answer.
 //  - The directory: data/tools.json, picked by hand and refreshed every few weeks (icons in img/tools/, fetched by
@@ -50,7 +50,21 @@ const tools = fetch(dataURL('tools.json')).then((r) => r.json());
 const excluded = fetch(dataURL('excluded-tools.json')).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
 // the long list (data/catalog.json, scripts/build-catalog.mjs, refreshed weekly) — fetched alongside, shown when in
 let startCatalog;
-const catalog = new Promise((done) => { startCatalog = () => done(fetch(dataURL('catalog.json')).then((r) => (r.ok ? r.json() : null)).catch(() => null)); });
+// (the catalogue ships gzipped as well: GitHub Pages serves .json uncompressed, so the
+// packed copy is a third of the bytes. Browsers without DecompressionStream get the plain file.)
+async function loadCatalog() {
+  try {
+    if ('DecompressionStream' in window) {
+      const r = await fetch(dataURL('catalog.json.gz'));
+      if (r.ok && r.body) return await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json();
+    }
+  } catch { /* falls back */ }
+  try {
+    const r = await fetch(dataURL('catalog.json'));
+    return r.ok ? await r.json() : null;
+  } catch { return null; }
+}
+const catalog = new Promise((done) => { startCatalog = () => done(loadCatalog()); });
 const idle = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1200 }) : setTimeout(f, 300));
 const feed = getFeed().catch(() => ({ news: [], models: [], live: false }));
 
@@ -663,7 +677,7 @@ function renderDirectory(T, catalogP, blocked = () => false) {
   });
   const set = (k, v) => { S[k] = v; S.limit = 24; draw(); toURL(k !== 'q'); if (k !== 'q') window.track?.('radar_filter', `${k}: ${v}`); };
   const reset = () => { Object.assign(S, { q: '', src: 'all', price: 'all', cat: 'all', limit: 24 }); search.value = ''; draw(); toURL(true); };
-  // a view of the directory is a link: antono.example.com/radar?view=new&cat=video&price=free — and back steps back
+  // a view of the directory is a link: antonocik.github.io/antono-portfolio/radar?view=new&cat=video&price=free — and back steps back
   const PARAMS = { view: 'all', q: '', src: 'all', price: 'all', cat: 'all', sort: 'picks', ask: '' };
   const onRadar = () => /^\/radar(\.html)?\/?$/.test(location.pathname);
   function fromURL() {

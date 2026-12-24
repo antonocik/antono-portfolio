@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Antono · Notes</title>
+    <link>https://antonocik.github.io/antono-portfolio/notes.html</link>
+    <atom:link href="https://antonocik.github.io/antono-portfolio/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Writing by Antono on LLM evaluation, retrieval and AI agents.</description>
+    <language>en</language>
+
+  </channel>
+</rss>

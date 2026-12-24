@@ -3,7 +3,21 @@
    Pulled from github.com/antonocik (profile, README, repos) and LinkedIn (linkedin.com/in/antono).
    Values marked "estimate" are guesses — adjust them.
    ========================================================================= */
+/* Site-wide settings that are not content: the live address, the contact
+   address, and which analytics (if any) to use. Change them here only. */
+const SITE = {
+  // Where the site is served. Used for canonical links and social previews.
+  url: 'https://antonocik.github.io/antono-portfolio/',
+  // Shown in the menu, on the CV and in Ronie's "email me" steps. Leave empty
+  // and every contact link points at GitHub and LinkedIn instead of a dead address.
+  email: '',
+  // 'goatcounter' with a site code (e.g. 'antono' for antono.goatcounter.com),
+  // or 'plausible' with a domain. Empty switches analytics off.
+  analytics: { provider: '', code: '' },
+};
+
 window.PORTFOLIO = {
+  site: SITE,
   name: 'Antono',
   shortName: 'A',
   tagline: 'AI Engineer & Designer',   // under the name on the arrival screen
@@ -13,8 +27,10 @@ window.PORTFOLIO = {
   bio: 'AI Quality Engineer (LLM & Generative AI), auditing RAG systems, evaluating LLMs and building RLHF quality frameworks, most recently at Sigma AI in London. Now based in Nagpur, India and open to work. MSc Data Science & AI, University of Liverpool.',
 
   links: [
-    { label: 'Email', href: 'mailto:antono@example.com' },
+    ...(SITE.email ? [{ label: 'Email', href: `mailto:${SITE.email}` }] : []),
     { label: 'GitHub', href: 'https://github.com/antonocik' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/antono' },
+    { label: 'CV', href: 'cv.html' },
   ],
 
   /* Card 1 — greeting + ASCII art.
@@ -290,7 +306,7 @@ window.PORTFOLIO = {
   assistant: {
     name: 'Ronie', // R.O.N.I.E. — Ronie's Own Neural Intelligence Engine
     chatUrl: '', // chat backend off: the local clone has no worker
-    email: 'antono@example.com',
+    email: SITE.email, // empty: Ronie points at GitHub instead of a dead mailto
     model: {
       src: 'models/rai-robot.glb',
       credit: 'Sci-fi O.B. Robot Unit TH-ICC02 (animated)',

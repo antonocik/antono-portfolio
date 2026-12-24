@@ -1,0 +1,92 @@
+/* Guards against the two things that have actually gone wrong on this site:
+   a placeholder address shipping to production, and a page pointing at a file
+   that is not there.
+
+       node scripts/check.mjs
+
+   Exits non-zero with a list of problems. Run by .github/workflows/ci.yml. */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const problems = [];
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+
+const htmlFiles = ['index.html', 'cv.html', 'notes.html', '404.html', ...fs.readdirSync(path.join(ROOT, 'projects')).map((f) => `projects/${f}`)].filter(
+  (f) => f.endsWith('.html'),
+);
+
+const textFiles = [
+  ...htmlFiles,
+  ...fs.readdirSync(path.join(ROOT, 'js')).map((f) => `js/${f}`),
+  ...fs.readdirSync(path.join(ROOT, 'css')).map((f) => `css/${f}`),
+  'README.md',
+  'robots.txt',
+  'manifest.webmanifest',
+  'sitemap.xml',
+  'feed.xml',
+];
+
+/* ---------- 1. no placeholder addresses ---------- */
+
+for (const file of textFiles) {
+  const src = read(file);
+  for (const m of src.matchAll(/[\w.+-]*example\.(com|org|net)/g)) {
+    problems.push(`${file}: placeholder address "${m[0]}"`);
+  }
+}
+
+/* ---------- 2. every local asset a page asks for exists ---------- */
+
+const ASSET = /(?:^|["'(\s])((?:\.\.\/)?(?:img|media|models|data|fonts|css|js)\/[A-Za-z0-9_@%./-]+\.(?:webp|png|jpe?g|svg|ico|mp4|webm|glb|json|gz|js|css|woff2))/g;
+
+for (const file of htmlFiles) {
+  const base = path.dirname(file);
+  for (const m of read(file).matchAll(ASSET)) {
+    const target = path.normalize(path.join(base, m[1].split('?')[0]));
+    if (!fs.existsSync(path.join(ROOT, target))) problems.push(`${file}: missing ${m[1]}`);
+  }
+}
+
+/* ---------- 3. sitemap entries exist ---------- */
+
+const SITE = 'https://antonocik.github.io/antono-portfolio/';
+for (const m of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const rel = m[1].replace(SITE, '') || 'index.html';
+  const target = rel.endsWith('/') ? `${rel}index.html` : rel;
+  if (!fs.existsSync(path.join(ROOT, target))) problems.push(`sitemap.xml: ${m[1]} has no file`);
+}
+
+/* ---------- 4. every project has a page, and every page is in the sitemap ---------- */
+
+const pages = JSON.parse(read('data/pages.json'));
+const sitemap = read('sitemap.xml');
+for (const [title, url] of Object.entries(pages)) {
+  if (!fs.existsSync(path.join(ROOT, url))) problems.push(`data/pages.json: ${title} -> ${url} is missing`);
+  if (!sitemap.includes(`${SITE}${url}`)) problems.push(`sitemap.xml: ${url} is not listed`);
+}
+
+/* ---------- 5. the head of every page has what social previews need ---------- */
+
+for (const file of htmlFiles) {
+  if (file === '404.html') continue;
+  const src = read(file);
+  for (const [label, re] of [
+    ['canonical', /<link rel="canonical" href="https:\/\/[^"]+">/],
+    ['og:image', /<meta property="og:image" content="https:\/\/[^"]+">/],
+    ['description', /<meta name="description" content="[^"]{40,}">/],
+  ]) {
+    if (!re.test(src)) problems.push(`${file}: no absolute ${label}`);
+  }
+}
+
+/* ---------- report ---------- */
+
+if (problems.length) {
+  console.error(`${problems.length} problem(s):`);
+  for (const p of problems) console.error(`  - ${p}`);
+  process.exit(1);
+}
+console.log(`checked ${htmlFiles.length} pages: no placeholders, every asset and sitemap entry resolves`);

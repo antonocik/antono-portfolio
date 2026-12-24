@@ -197,12 +197,14 @@
 
   /* ---------- detail modal ---------- */
   const modal = $('#detail');
+  let pagesP = null;
+  const projectPages = () => (pagesP ||= fetch('data/pages.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
   function openDetail(item, fly = false) {
     // (for the command centre: which project, case study or certificate was opened, and from where)
     window.track?.('open', item.title, null, { kind: /^Certificate/.test(item.category || '') ? 'certificate' : item.category === 'Case Study' ? 'case study' : 'project', category: item.category || '', from: fly ? 'tunnel' : undefined });
     // (a project with a film plays it here instead of its picture: video / videoPoster in data.js)
     $('#detail-media').innerHTML = item.mediaHTML || (item.video
-      ? `<div class="thumb"><video src="${esc(item.video)}"${item.videoPoster ? ` poster="${esc(item.videoPoster)}"` : ''} playsinline controls preload="auto"></video></div>`
+      ? `<div class="thumb"><video src="${esc(item.video)}"${item.videoPoster ? ` poster="${esc(item.videoPoster)}"` : ''} playsinline controls preload="none"></video></div>`
       : thumb(item.thumbAs || item));
     $$('#detail-media img').forEach((im) => { im.loading = 'eager'; });
     $('#detail-meta').innerHTML = [item.category, item.year].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join('');
@@ -227,6 +229,14 @@
     const extra = $('#detail-more');
     extra.hidden = !item.more;
     if (item.more) { extra.href = item.more; extra.textContent = item.moreText || 'Learn how it\'s made ↗'; }
+    // and a fourth: the indexable page built for this project (scripts/build-pages.mjs)
+    const pageLink = $('#detail-page');
+    pageLink.hidden = true;
+    projectPages().then((map) => {
+      const url = map[item.title];
+      pageLink.hidden = !url;
+      if (url) pageLink.href = url;
+    });
     modal.classList.remove('closing');
     modal.classList.toggle('fly', fly);
     modal.showModal();
@@ -379,6 +389,15 @@
     const onPath = () => Object.keys(PATHS).find((k) => PATHS[k].test(location.pathname));
     // old addresses that still work: the Case Study page is now the Library, and Tools is Radar
     const RENAMED = { 'case-study': 'library', tools: 'radar' };
+    // the head can only describe one page, so the description follows the route
+    const ROUTE_META = {
+      dashboard: [`${D.name} · AI Engineer`, 'Antono, AI Engineer in Nagpur, India, open to work: building LLM systems people can trust. RAG, LLM evaluation and AI agents, 5+ years in AI/ML.'],
+      projects: [`Projects · ${D.name}`, 'AI and data projects: a 3D AI agent, an offline mobile assistant, an ATS resume optimiser, a data warehouse and an AI tool directory.'],
+      library: [`Library · ${D.name}`, 'Case studies and certificates on one shelf: RAG evaluation, multilingual LLMs, QA frameworks, and the certifications behind them.'],
+      radar: [`Best AI Tools on the Radar · ${D.name}`, 'What is new in AI this week, the open models trending on Hugging Face, and a searchable directory of thousands of AI tools.'],
+      profile: [`Profile · ${D.name}`, 'Traits, a self-assessment, measured impact, experience and education: AI engineer, MSc Data Science and AI, University of Liverpool.'],
+      assistant: [`Ask Ronie · ${D.name}`, 'Ronie is the 3D assistant on this site: he answers questions about Antono from real facts, in a neural voice, free to run.'],
+    };
     const go = () => {
       let h = location.hash.slice(1);
       if (RENAMED[h]) { h = RENAMED[h]; history.replaceState(null, '', `#${h}`); }
@@ -397,7 +416,9 @@
       moveIndicator();
       window.scrollTo(0, 0);
       document.body.dataset.route = r;
-      document.title = r === 'radar' ? 'Best AI Tools on the Radar · Antono' : `${D.name} · AI Engineer`;
+      const [metaTitle, metaDesc] = ROUTE_META[r] || ROUTE_META.dashboard;
+      if (window.setPageMeta) window.setPageMeta(metaTitle, metaDesc);
+      else document.title = metaTitle;
       window.warmView?.(r);
       if (r === 'radar') loadRadar().then((m) => m.open());
       // Ronie (three.js + the robot) only loads when someone actually opens it
@@ -747,7 +768,8 @@
     const list = $('#skill-list');
     const canvas = $('#skill-bars');
     const n = S.items.length;
-    const hueOf = (i) => (((75 - i * (330 / n)) % 360) + 360) % 360;
+    // cobalt through to mint, so the equaliser sits inside the site's palette
+    const hueOf = (i) => 230 - (i * 70) / Math.max(1, n - 1);
 
     $('#skills-title').textContent = S.title;
     list.innerHTML = S.items.map((s, i) => `<li data-i="${i}" style="--hue:hsl(${hueOf(i).toFixed(0)} 85% 65%)"><span>${esc(s.name)}</span></li>`).join('');
@@ -1907,7 +1929,7 @@
       let name = '';
       try { name = localStorage.getItem('rai-name') || ''; } catch { /* private mode */ }
       subject = `Hello from your website${name ? `, ${name}` : ''}`;
-      body = ['Hi Antono,', '', `I just came across your portfolio at ${location.host || 'antono.example.com'} and wanted to get in touch.`, '', '', '',
+      body = ['Hi Antono,', '', `I just came across your portfolio at ${location.host || 'antonocik.github.io/antono-portfolio'} and wanted to get in touch.`, '', '', '',
         'Best,', name].join('\n').trim() + '\n';
     }
     const q = (k, v) => (v ? `&${k}=${encodeURIComponent(v)}` : '');

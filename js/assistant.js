@@ -12,6 +12,8 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 
 const D = window.PORTFOLIO;
 const A = D.assistant;
+// Contact falls back to GitHub while data.js has no email address set.
+const CONTACT = A.email ? `mailto:${A.email}` : 'https://github.com/antonocik';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -2395,7 +2397,7 @@ function setStatus(text, mode = '') {
 const fill = (text) => text
   .replace(/\{name\}/g, answers.name || 'friend')
   .replace(/\{visitor\}/g, answers.name || 'stranger')
-  .replace(/\{email\}/g, A.email);
+  .replace(/\{email\}/g, A.email || 'GitHub');
 
 function lineFor(id, step) {
   const options = step.say || [''];
@@ -2539,7 +2541,7 @@ async function askRonie() {
 const namesOf = (p) => [p.title, ...(p.aka || [])].map((n) => n.toLowerCase());
 const linkOf = (label) => (D.links.find((l) => l.label === label) || {}).href;
 const PLACES = [
-  { label: 'Email Antono', href: () => `mailto:${A.email}`, test: /e-?mail|@\w+\.\w|get in touch|reach (out|him)|contact/i },
+  { label: 'Email Antono', href: () => CONTACT, test: /e-?mail|@\w+\.\w|get in touch|reach (out|him)|contact/i },
   { label: 'LinkedIn', href: () => linkOf('LinkedIn'), test: /linked\s?in/i },
   { label: 'GitHub', href: () => linkOf('GitHub'), test: /git\s?hub/i },
   { label: 'YouTube channel', href: () => linkOf('YouTube'), test: /youtube channel|eldritch lore/i },
@@ -2673,7 +2675,7 @@ function showChat(id, step, offerEmail = false, links = []) {
   field.append(send);
   actions.appendChild(field);
   actions.appendChild(err);
-  if (offerEmail) button('Email Antono instead', 'rai-choice', () => mail(`mailto:${A.email}`), 60);
+  if (offerEmail) button(A.email ? 'Email Antono instead' : 'Message Antono on GitHub', 'rai-choice', () => mail(CONTACT), 60);
   // for anyone who'd rather not type
   const ideas = nextSuggestions(step);
   if (ideas.length) {
@@ -3652,7 +3654,7 @@ function compose(kind) {
   if (answers.name) lines.push(`Name: ${answers.name}`);
   if (answers.email) lines.push(`Email: ${answers.email}`);
   lines.push('', 'Sent via Ronie');
-  mail(`mailto:${A.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`);
+  mail(`${CONTACT}${A.email ? '?' : ''}subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`);
 }
 // a ready-to-send message (Gmail in a new tab on a computer, the mail app on a phone: see openMail in main.js)
 const mail = (href) => (window.openMail ? window.openMail(href) : (location.href = href));
