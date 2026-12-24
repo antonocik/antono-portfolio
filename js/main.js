@@ -373,7 +373,7 @@
       ind.style.width = `${a.offsetWidth}px`;
       ind.style.transform = `translateX(${a.offsetLeft}px)`;
     };
-    // Ronie and Radar have their own addresses, raunakpatil.com/ronie and /radar (ronie.html and radar.html send
+    // Ronie and Radar have their own addresses, antono.example.com/ronie and /radar (ronie.html and radar.html send
     // visitors in); every other page is /#page
     const PATHS = { assistant: '/ronie', radar: '/radar' };
     const onPath = () => Object.keys(PATHS).find((k) => new RegExp(`^${PATHS[k]}(\\.html)?/?$`).test(location.pathname));   // (radar.html is /radar's page)
@@ -395,7 +395,7 @@
       moveIndicator();
       window.scrollTo(0, 0);
       document.body.dataset.route = r;
-      document.title = r === 'radar' ? 'Best AI Tools on the Radar · Raunak Patil' : `${D.name} · AI Engineer`;
+      document.title = r === 'radar' ? 'Best AI Tools on the Radar · Antono' : `${D.name} · AI Engineer`;
       window.warmView?.(r);
       if (r === 'radar') loadRadar().then((m) => m.open());
       // Ronie (three.js + the robot) only loads when someone actually opens it
@@ -1891,7 +1891,7 @@
 
   /* ---------- global: email links open a ready-to-send message ---------- */
   // Plain mailto: links need a mail app set up — on many computers that's just a "pick an app" box. On a computer, an
-  // email link opens Gmail in a new tab instead, with a message to Raunak already written (from the visitor's own
+  // email link opens Gmail in a new tab instead, with a message to Antono already written (from the visitor's own
   // account, signed with their name if they gave it to Ronie); phones keep mailto:, which their mail apps handle well.
   // Anything that wants to email him (Ronie too) goes through window.openMail(mailtoUrl).
   const MOBILE = matchMedia('(hover: none), (pointer: coarse)');
@@ -1905,7 +1905,7 @@
       let name = '';
       try { name = localStorage.getItem('rai-name') || ''; } catch { /* private mode */ }
       subject = `Hello from your website${name ? `, ${name}` : ''}`;
-      body = ['Hi Raunak,', '', `I just came across your portfolio at ${location.host || 'raunakpatil.com'} and wanted to get in touch.`, '', '', '',
+      body = ['Hi Antono,', '', `I just came across your portfolio at ${location.host || 'antono.example.com'} and wanted to get in touch.`, '', '', '',
         'Best,', name].join('\n').trim() + '\n';
     }
     const q = (k, v) => (v ? `&${k}=${encodeURIComponent(v)}` : '');

@@ -1,4 +1,4 @@
-/* R.O.N.I.E. ("Ronie") — Raunak's Own Neural Intelligence Engine.
+/* R.O.N.I.E. ("Ronie") — Ronie's Own Neural Intelligence Engine.
    Loaded on demand (from main.js) the first time #assistant opens.
    The conversation script lives in js/data.js → assistant. */
 import * as THREE from 'three';
@@ -2539,7 +2539,7 @@ async function askRonie() {
 const namesOf = (p) => [p.title, ...(p.aka || [])].map((n) => n.toLowerCase());
 const linkOf = (label) => (D.links.find((l) => l.label === label) || {}).href;
 const PLACES = [
-  { label: 'Email Raunak', href: () => `mailto:${A.email}`, test: /e-?mail|@\w+\.\w|get in touch|reach (out|him)|contact/i },
+  { label: 'Email Antono', href: () => `mailto:${A.email}`, test: /e-?mail|@\w+\.\w|get in touch|reach (out|him)|contact/i },
   { label: 'LinkedIn', href: () => linkOf('LinkedIn'), test: /linked\s?in/i },
   { label: 'GitHub', href: () => linkOf('GitHub'), test: /git\s?hub/i },
   { label: 'YouTube channel', href: () => linkOf('YouTube'), test: /youtube channel|eldritch lore/i },
@@ -2552,8 +2552,8 @@ function linksFor(reply) {
   for (const p of D.projects) {
     if (p.link && p.link !== '#' && namesOf(p).some((n) => reply.toLowerCase().includes(n))) out.push({ label: p.aka ? p.aka[0] : p.title, href: p.link });
   }
-  // about hiring or reaching him, but no place named: the ways to reach Raunak
-  if (!out.length && /open to (work|new roles|opportunities)|\bhir(e|ing)\b|reach (him|out|raunak)|contact|connect|get in touch|next role/i.test(reply)) {
+  // about hiring or reaching him, but no place named: the ways to reach Antono
+  if (!out.length && /open to (work|new roles|opportunities)|\bhir(e|ing)\b|reach (him|out|antono)|contact|connect|get in touch|next role/i.test(reply)) {
     for (const p of PLACES.slice(0, 2)) if (p.href()) out.push({ label: p.label, href: p.href() });
   }
   return out.slice(0, 6);
@@ -2673,7 +2673,7 @@ function showChat(id, step, offerEmail = false, links = []) {
   field.append(send);
   actions.appendChild(field);
   actions.appendChild(err);
-  if (offerEmail) button('Email Raunak instead', 'rai-choice', () => mail(`mailto:${A.email}`), 60);
+  if (offerEmail) button('Email Antono instead', 'rai-choice', () => mail(`mailto:${A.email}`), 60);
   // for anyone who'd rather not type
   const ideas = nextSuggestions(step);
   if (ideas.length) {
@@ -3642,16 +3642,16 @@ function compose(kind) {
   let subject;
   if (kind === 'hire') {
     subject = `Working together: ${answers.kind || 'an opportunity'}${answers.name ? ` (${answers.name})` : ''}`;
-    lines.push('Hi Raunak,', '', answers.brief || '', '');
+    lines.push('Hi Antono,', '', answers.brief || '', '');
     lines.push(`What: ${answers.kind || '-'}`);
     if (answers.company) lines.push(`Company / team: ${answers.company}`);
   } else {
     subject = `A quick word${answers.name ? ` from ${answers.name}` : ''}`;
-    lines.push('Hi Raunak,', '', answers.message || '', '');
+    lines.push('Hi Antono,', '', answers.message || '', '');
   }
   if (answers.name) lines.push(`Name: ${answers.name}`);
   if (answers.email) lines.push(`Email: ${answers.email}`);
-  lines.push('', 'Sent via Ronie on raunakpatil.com');
+  lines.push('', 'Sent via Ronie');
   mail(`mailto:${A.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`);
 }
 // a ready-to-send message (Gmail in a new tab on a computer, the mail app on a phone: see openMail in main.js)

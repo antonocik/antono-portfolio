@@ -1,4 +1,4 @@
-// Radar (raunakpatil.com/radar): what's new in AI, and the AI tools worth knowing.
+// Radar (antono.example.com/radar): what's new in AI, and the AI tools worth knowing.
 //  - Latest in AI: the newest headlines and the open models trending on Hugging Face, live from Ronie's worker (/feed,
 //    rebuilt every half hour — worker/src/feed.js), or the saved snapshot (data/feed.json) should that not answer.
 //  - The directory: data/tools.json, picked by hand and refreshed every few weeks (icons in img/tools/, fetched by
@@ -220,12 +220,12 @@ function drift(strip) {
 }
 
 /* ---------- the directory ---------- */
-// three sources in one list: Raunak's hand-picked tools first, then the catalogue — open-source projects on GitHub
+// three sources in one list: Antono's hand-picked tools first, then the catalogue — open-source projects on GitHub
 // and apps on Hugging Face Spaces, taken in turns by how popular each is in its own place
 const GH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>';
 const SOURCES = {
   all: ['Everything', ''],
-  star: ["Raunak's picks", '<span class="tl-star" aria-hidden="true">★</span>'],
+  star: ["Antono's picks", '<span class="tl-star" aria-hidden="true">★</span>'],
   saved: ['Saved', '<span class="tl-saved" aria-hidden="true">♥</span>'],
   pick: ['Hand-picked', ''],
   gh: ['GitHub', GH_SVG],
@@ -392,13 +392,13 @@ function renderDirectory(T, catalogP, blocked = () => false) {
     && (skip === 'src' || inSrc(t, S.src))
     && (skip === 'price' || S.price === 'all' || t.p === S.price)
     && (skip === 'cat' || S.cat === 'all' || t.c === S.cat);
-  // the three ways in: Raunak's top 50, everything, or what's newly released (in the last NEW_DAYS days)
+  // the three ways in: Antono's top 50, everything, or what's newly released (in the last NEW_DAYS days)
   // (new releases: released — the project or Space created, the product launched — in the last NEW_DAYS days)
   // (and only real launches: a proper description, a GitHub project that's about AI, a Space people have liked)
   const AI_WORDS = /\b(ai|llms?|gpt[\w.-]*|agents?|agentic|models?|neural|ml|machine learning|deep learning|diffusion|transformers?|rag|embeddings?|chatbots?|vision|speech|tts|asr|stt|generative|prompts?|copilot|openai|anthropic|claude|gemini|llama|mistral|qwen|deepseek|ollama|langchain|inference|nlp|mcp|ocr|text-to-\w+|image-to-\w+|voice|lora|fine-?tun\w*|multimodal|reasoning|semantic)\b/i;
   const isFresh = (t) => t.rel && Date.now() - Date.parse(t.rel) < NEW_DAYS * 864e5 && (t.d || '').length >= 24
     && (t.src === 'gh' ? AI_WORDS.test(`${t.n} ${t.d}`) : t.src === 'hf' ? t.pop >= 50 : t.src !== 'pick');
-  // The Top list: the first four picks stay where they are (ChatGPT, Claude, Gemini, Grok), then the tools Raunak has his
+  // The Top list: the first four picks stay where they are (ChatGPT, Claude, Gemini, Grok), then the tools Antono has his
   // own link for, in the order he added them in HQ, then the rest of his picks — still as many as he picked
   const TOP_HEAD = 4;
   const topList = () => {
@@ -463,7 +463,7 @@ function renderDirectory(T, catalogP, blocked = () => false) {
       const src = /^https:\/\//.test(t.thumb || '') ? `${t.thumb.split('?')[0]}?auto=format&fit=crop&w=96&h=96` : '';
       return `<span class="tool-icon" data-l="${esc(t.n[0])}">${src ? `<img class="av" src="${esc(src)}" alt="" loading="lazy" width="64" height="64" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`;
     }
-    // (Raunak's own projects: their own artwork, edge to edge)
+    // (Antono's own projects: their own artwork, edge to edge)
     return `<span class="tool-icon" data-l="${esc(t.n[0])}">${t.icon === false ? '' : `<img${t.full ? ' class="av"' : ''} src="img/tools/${slug(t.n)}.webp" alt="" loading="lazy" width="64" height="64" onerror="this.remove()">`}</span>`;
   };
   // each card has two sides. A tap anywhere on it turns it over (and back); only its ↗ goes to the tool's page.
@@ -475,7 +475,7 @@ function renderDirectory(T, catalogP, blocked = () => false) {
   };
   const keyFor = (t) => (t.src === 'pick' ? `pick:${t.n}` : t.src === 'gh' ? `gh:${t.u.replace('https://github.com/', '')}`
     : t.src === 'hf' ? `hf:${t.u.replace('https://huggingface.co/spaces/', '')}` : `ph:${t.slug}`);
-  // where a tool's links go: Raunak's own link when he has one for it, else its own page
+  // where a tool's links go: Antono's own link when he has one for it, else its own page
   const affOf = (t) => { const a = AFF[keyFor(t)]; return a && /^https?:\/\//.test(a.u) ? a : null; };
   const linkOf = (t) => (affOf(t) ? affOf(t).u : t.u);
   const EX = new Map();
@@ -489,7 +489,7 @@ function renderDirectory(T, catalogP, blocked = () => false) {
     }
     return EX.get(k);
   };
-  // where each one stands in its category (the order the directory lists them in). Raunak's own projects aren't put
+  // where each one stands in its category (the order the directory lists them in). Antono's own projects aren't put
   // with his picks at the head of it: each stands in the middle of its category's hand-picked tools, well placed but
   // not leading
   let standing = new Map(), leaders = {}, byI = new Map();
@@ -515,7 +515,7 @@ function renderDirectory(T, catalogP, blocked = () => false) {
   const back = (t) => {
     const get = t.src === 'pick' ? GET.pick[t.p].replace('{host}', esc(host(t.u))) : GET[t.src];
     const kicker = t.src === 'pick'
-      ? (t.mine ? 'Built by Raunak' : topList().includes(t) ? `★ Raunak's top ${all.filter((x) => x.pick).length} · No. ${topList().indexOf(t) + 1}` : 'Hand-picked by Raunak')
+      ? (t.mine ? 'Built by Antono' : topList().includes(t) ? `★ Antono's top ${all.filter((x) => x.pick).length} · No. ${topList().indexOf(t) + 1}` : 'Hand-picked by Antono')
       : t.src === 'gh' ? 'Open-source project' : t.src === 'ph' ? `Product Hunt launch · ▲ ${fmt(t.pop)}` : 'Hugging Face Space';
     // its neighbours in its category's ranking: the ones just above and below it
     const list = leaders[t.c] || [], at = (standing.get(t) || 1) - 1;
@@ -544,7 +544,7 @@ function renderDirectory(T, catalogP, blocked = () => false) {
       <div class="tool tool-front${t.src === 'pick' ? '' : ' cat'}" role="button" tabindex="0" aria-label="${esc(t.n)} – turn over for details">
       <span class="tool-top">
         ${icon(t)}
-        <span class="tool-flags">${rank}${t.uses ? `<span class="tool-uses">${esc(t.uses)}</span>` : ''}${isNew ? '<span class="tool-new">New</span>' : ''}${t.pick ? '<span class="tool-pick" title="One of Raunak\'s picks">★</span>' : ''}${rising.has(t.i) && S.sort !== 'rising' ? '<span class="tool-rise" title="Climbing fast right now">↑ Rising</span>' : ''}${pop}<button type="button" class="tool-save" aria-pressed="${saved.has(keyFor(t))}" aria-label="Save ${esc(t.n)}" title="Save">${HEART}</button><a class="tool-go" href="${esc(linkOf(t))}" target="_blank" rel="${affOf(t) ? 'sponsored noopener' : 'noopener'}" aria-label="Open ${esc(t.n)} (${esc(host(t.u))})" title="Open ${esc(host(t.u))}">↗</a></span>
+        <span class="tool-flags">${rank}${t.uses ? `<span class="tool-uses">${esc(t.uses)}</span>` : ''}${isNew ? '<span class="tool-new">New</span>' : ''}${t.pick ? '<span class="tool-pick" title="One of Antono\'s picks">★</span>' : ''}${rising.has(t.i) && S.sort !== 'rising' ? '<span class="tool-rise" title="Climbing fast right now">↑ Rising</span>' : ''}${pop}<button type="button" class="tool-save" aria-pressed="${saved.has(keyFor(t))}" aria-label="Save ${esc(t.n)}" title="Save">${HEART}</button><a class="tool-go" href="${esc(linkOf(t))}" target="_blank" rel="${affOf(t) ? 'sponsored noopener' : 'noopener'}" aria-label="Open ${esc(t.n)} (${esc(host(t.u))})" title="Open ${esc(host(t.u))}">↗</a></span>
       </span>
       <h3>${esc(t.n)}</h3>
       ${t.src === 'ph' ? `<span class="tool-by">Product Hunt${when}</span>` : t.by ? `<span class="tool-by">${t.src === 'gh' ? 'GitHub' : 'Hugging Face'} · ${esc(t.by)}${when}</span>` : when ? `<span class="tool-by">Added${when}</span>` : ''}
@@ -626,7 +626,7 @@ function renderDirectory(T, catalogP, blocked = () => false) {
       : S.sort === 'rising' ? items.sort((a, b) => (a.riseRank ?? 2) - (b.riseRank ?? 2) || a.i - b.i)
       : S.sort === 'new' ? items.sort((a, b) => (b.added || '').localeCompare(a.added || '') || a.i - b.i)
       : items.sort((a, b) => (a.src === 'pick' && b.src === 'pick' ? (b.pick ? 1 : 0) - (a.pick ? 1 : 0) : 0) || a.i - b.i);
-    count.textContent = top ? `Raunak's top ${items.length} · ${day(T.updated)}` : S.view === 'new' ? `${fmt(items.length)} new releases · newest first`
+    count.textContent = top ? `Antono's top ${items.length} · ${day(T.updated)}` : S.view === 'new' ? `${fmt(items.length)} new releases · newest first`
       : asking() ? `${fmt(items.length)} more tools related to “${S.q}”`
       : fixed ? `Showing ${fmt(items.length)} for “${fixed}” · you typed “${S.q}”` : `${fmt(items.length)} of ${fmt(all.length)}`;
     // and where it fits, one quiet link to the same list as its own page (/ai-tools, scripts/build-seo-pages.mjs)
@@ -661,7 +661,7 @@ function renderDirectory(T, catalogP, blocked = () => false) {
   });
   const set = (k, v) => { S[k] = v; S.limit = 24; draw(); toURL(k !== 'q'); if (k !== 'q') window.track?.('radar_filter', `${k}: ${v}`); };
   const reset = () => { Object.assign(S, { q: '', src: 'all', price: 'all', cat: 'all', limit: 24 }); search.value = ''; draw(); toURL(true); };
-  // a view of the directory is a link: raunakpatil.com/radar?view=new&cat=video&price=free — and back steps back
+  // a view of the directory is a link: antono.example.com/radar?view=new&cat=video&price=free — and back steps back
   const PARAMS = { view: 'all', q: '', src: 'all', price: 'all', cat: 'all', sort: 'picks', ask: '' };
   const onRadar = () => /^\/radar(\.html)?\/?$/.test(location.pathname);
   function fromURL() {
@@ -746,7 +746,7 @@ function renderDirectory(T, catalogP, blocked = () => false) {
 // the likeliest few dozen by their words; Ronie's worker (POST /ask) reads those and chooses. The rest of the likely
 // ones fill the grid below, so there's always more to look through.
 const ASK_URL = (D.assistant?.chatUrl || '').replace(/\/chat$/, '/ask');
-// Raunak's own links for some tools, set in HQ: a tool's key → { u: where its links go, cta }.
+// Antono's own links for some tools, set in HQ: a tool's key → { u: where its links go, cta }.
 // Kept in this browser too, so the links are right from the first card even before the worker answers.
 const AFF_URL = (D.assistant?.chatUrl || '').replace(/\/chat$/, '/aff');
 let AFF = {};

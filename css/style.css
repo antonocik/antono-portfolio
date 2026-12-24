@@ -1505,7 +1505,7 @@ main { padding: 0 var(--gap) var(--gap); }
 .rai-sound { box-shadow: var(--dneu-in); }
 .rai-sound.on { box-shadow: var(--dneu-out); }
 
-/* ===================== Radar (raunakpatil.com/radar — js/radar.js) =====================
+/* ===================== Radar (antono.example.com/radar — js/radar.js) =====================
    The newest AI headlines on a dark card that turns through the top five stories (a fine bar under its title fills
    as each one's time runs), the rest as a list beside it; the open models trending this week as small dark tiles;
    then the directory of tools — searched and filtered like the projects, on light cards that lift on hover. */
@@ -1785,7 +1785,7 @@ a.tool-go::after { content: ""; position: absolute; inset: -8px; }   /* (a bigge
 .tool-inner > .tool-back { position: absolute; inset: 0; height: auto; overflow: hidden; }   /* (always the front's size) */
 .tool-back > * { flex-shrink: 0; }   /* (each line keeps its height; the hint takes what's left) */
 .tool-back:focus-visible { outline: 2px solid #7c5cff; outline-offset: 2px; }
-/* a tool Raunak has his own link for (set in HQ → Links): a button to it at the foot of its back */
+/* a tool Antono has his own link for (set in HQ → Links): a button to it at the foot of its back */
 .tool-back-go { display: flex; align-items: center; gap: 10px; margin-top: auto; }
 .tool-back-cta {
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
