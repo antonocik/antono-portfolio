@@ -1931,7 +1931,6 @@
     const dot = document.createElement('div');
     const ring = document.createElement('div');
     layer.className = 'ptr-layer';
-    layer.setAttribute('popover', 'manual');
     layer.setAttribute('aria-hidden', 'true');
     dot.className = 'ptr-dot';
     ring.className = 'ptr-ring';
@@ -1939,19 +1938,18 @@
     document.body.appendChild(layer);
     root.classList.add('ptr-on');
 
-    const canPopover = typeof layer.showPopover === 'function';
-    const showLayer = () => {
-      if (!canPopover) return;
-      try {
-        if (layer.matches(':popover-open')) layer.hidePopover();
-        layer.showPopover();
-      } catch {}
+    // A modal <dialog> lives in the browser's top layer, above any z-index. Move the
+    // cursor into the topmost open dialog so it paints over the popup and its backdrop.
+    const syncLayer = () => {
+      const dialogs = document.querySelectorAll('dialog[open]');
+      const host = dialogs[dialogs.length - 1] || document.body;
+      if (layer.parentElement !== host) host.append(layer);
     };
-    showLayer();
-    document.addEventListener('toggle', (e) => {
-      if (e.target === layer) return;
-      if (e.target.open || e.target.matches?.(':popover-open')) requestAnimationFrame(showLayer);
-    }, true);
+    const syncSoon = () => requestAnimationFrame(syncLayer);
+    syncLayer();
+    document.addEventListener('toggle', (e) => { if (e.target.localName === 'dialog') syncSoon(); }, true);
+    document.addEventListener('click', syncSoon, true);
+    new MutationObserver(syncSoon).observe(document.body, { attributes: true, attributeFilter: ['open'], subtree: true });
 
     const p = { x: innerWidth / 2, y: innerHeight / 2 };
     const r = { ...p };

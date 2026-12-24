@@ -476,7 +476,6 @@ main { padding: 0 var(--gap) var(--gap); }
   margin: 0; padding: 0; border: 0; background: transparent; overflow: visible;
   pointer-events: none; z-index: 10000;
 }
-.ptr-layer:popover-open { display: block; }
 .ptr-dot, .ptr-ring, .ptr-ping { position: fixed; left: 0; top: 0; pointer-events: none; }
 .ptr-dot {
   z-index: 10000; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
