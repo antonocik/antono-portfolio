@@ -38,7 +38,7 @@ Old and short addresses keep working: `/radar` and `/ronie` (also `radar.html` a
 **Dashboard**
 
 - **Hello Stranger** — Ronie's portrait drawn as a live ASCII hologram on a canvas, with scanlines, a sweeping scan bar, and a mouse-turned turntable. Click it to open the assistant.
-- **Time spent in AI/ML** — an hours dial with two eras (Bengaluru 2021, London 2026) on an arc. The total is seeded by the date, so every visitor sees the same number, and it creeps up through the day.
+- **Time spent in AI/ML** — an hours dial with two eras (Bekasi 2021, Purbalingga 2026) on an arc. The total is seeded by the date, so every visitor sees the same number, and it creeps up through the day.
 - **AI skill matrix** — skills and tools as one bar strip, no scores. Hover a skill and the tools it uses light up, and the other way round.
 - **Who are you?** — a 3D tunnel of floating project cards. Each hover answers the question with a different line.
 - **My experience** — a dotted world map with pins from the experience list and animated arcs between them.

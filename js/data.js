@@ -50,8 +50,8 @@ window.PORTFOLIO = {
     since: '2026-10-08',
     perDay: [4, 6],        // hours added per day
     unit: 'Hours',
-    start: { year: 2021, city: 'Bengaluru', region: 'India', lat: 12.9716, lon: 77.5946, hours: 1900 }, // estimate
-    end: { year: 2026, city: 'London', region: 'the UK', lat: 51.5072, lon: -0.1276 },   // his UK years, up to 2026
+    start: { year: 2021, city: 'Bekasi', region: 'Indonesia', lat: -6.2383, lon: 106.9756, hours: 1900 }, // estimate
+    end: { year: 2026, city: 'Purbalingga', region: 'Indonesia', lat: -7.3881, lon: 109.3639 },   // up to now
   },
 
   /* Card 3 — skill matrix: the skills (each an equal band of the bar strip, no scores). `tools` lists which entries
