@@ -1454,8 +1454,13 @@
     const canvas = $('.map-canvas', card);
     const pinsEl = $('.map-pins', card);
     const info = $('.map-info', card);
-    const E = D.experience;
     const B = D.mapBounds || null; // an explicit region from data.js wins over the fit
+    // Only the places the region covers get a pin. One frame cannot hold every place,
+    // and a pin outside it would either float off the card or drag the journey with it.
+    const ALL = D.experience;
+    const inRegion = (e) => !B || (e.lon >= B.w && e.lon <= B.e && e.lat >= B.s && e.lat <= B.n);
+    let E = ALL.filter(inRegion);
+    if (E.length < 2) E = ALL;
     const SP = 5; // dot pitch in px — smaller = more detailed coastline
     const COLORS = ['#c6f432', '#b18cff', '#ff7ab6', '#5eead4', '#ffb547', '#7cc4ff'];
     const colorOf = (i) => COLORS[i % COLORS.length];
@@ -1468,8 +1473,7 @@
     // same scale both ways, so the land is not stretched and a new place in data.js
     // frames itself. Room is kept for the card's own furniture — the title strip on top
     // and the readout at the bottom — so no pin ends up under either.
-    const view = () => {
-      if (B) return B;
+    const fitView = () => {
       if (!W || !Hh) return { w: -180, e: 180, n: 85, s: -85 };
       const lons = E.map((e) => e.lon), lats = E.map((e) => e.lat);
       let w = Math.min(...lons), e = Math.max(...lons), s = Math.min(...lats), n = Math.max(...lats);
@@ -1482,6 +1486,19 @@
       const top = cy + (head + (Hh - head - foot) / 2) / k;
       return { w: cx - spanX / 2, e: cx + spanX / 2, n: top, s: top - spanY };
     };
+    // A region fixed in data.js keeps its ground but is never stretched: on a card of a
+    // different shape it grows along its shorter axis, so both axes keep one scale.
+    const keepShape = (r) => {
+      if (!W || !Hh) return r;
+      const aspect = W / Hh, bw = r.e - r.w, bh = r.n - r.s;
+      if (bw / bh > aspect) {
+        const g = bw / aspect - bh;
+        return { w: r.w, e: r.e, n: r.n + g / 2, s: r.s - g / 2 };
+      }
+      const g = bh * aspect - bw;
+      return { w: r.w - g / 2, e: r.e + g / 2, n: r.n, s: r.s };
+    };
+    const view = () => (B ? keepShape(B) : fitView());
     const proj = (lat, lon) => {
       V = V || view();
       return { x: ((lon - V.w) / (V.e - V.w)) * W, y: ((V.n - lat) / (V.n - V.s)) * Hh };

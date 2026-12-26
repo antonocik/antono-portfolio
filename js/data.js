@@ -108,8 +108,11 @@ window.PORTFOLIO = {
     ],
   },
 
-  /* Card 5 — world map. Pins are placed by lat/lon and cycle in order; the map frames
-     itself around them. Add mapBounds (degrees: w, e, n, s) to pin a fixed region. */
+  /* Card 5 — world map. Pins are placed by lat/lon and cycle in order; without mapBounds
+     the map frames itself around them. This box runs from Sindh to the Banda Sea, the
+     story's own ground: Liverpool lies outside it, so it keeps its place in the CV and
+     the list but not a pin here. */
+  mapBounds: { w: 58, e: 130, n: 28.5, s: -16.5 },
   experience: [
     { years: '2015 – 2021', org: 'BE, Electrical, Electronics & Communications Engineering', role: 'GH Raisoni University', place: 'Nagpur, IN', lat: 21.1458, lon: 79.0882 },
     { years: 'Feb 2021 – Jan 2022', org: 'Junior Data Scientist · Zummit Infolabs', role: 'Internship: predictive maintenance ML, TensorFlow, DNNs', place: 'Bekasi, ID', lat: -6.2383, lon: 106.9756 },
