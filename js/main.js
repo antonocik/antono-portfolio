@@ -1455,7 +1455,7 @@
     const pinsEl = $('.map-pins', card);
     const info = $('.map-info', card);
     const E = D.experience;
-    const B = D.mapBounds || { w: -130, e: 160, n: 74, s: -46 };
+    const B = D.mapBounds || null; // an explicit region from data.js wins over the fit
     const SP = 5; // dot pitch in px — smaller = more detailed coastline
     const COLORS = ['#c6f432', '#b18cff', '#ff7ab6', '#5eead4', '#ffb547', '#7cc4ff'];
     const colorOf = (i) => COLORS[i % COLORS.length];
@@ -1464,15 +1464,28 @@
     // the region drawn: mapBounds, stretched to the card; on phones (a tall, narrow card, where that squeezes the land)
     // a region with the same scale both ways — the whole journey across, and as much north and south as the card allows
     let V = B;
-    const PHONE = matchMedia('(max-width: 760px)');
+    // The region drawn is the one the places need: they are fitted into the card at the
+    // same scale both ways, so the land is not stretched and a new place in data.js
+    // frames itself. Room is kept for the card's own furniture — the title strip on top
+    // and the readout at the bottom — so no pin ends up under either.
     const view = () => {
-      if (!PHONE.matches) return B;
+      if (B) return B;
+      if (!W || !Hh) return { w: -180, e: 180, n: 85, s: -85 };
       const lons = E.map((e) => e.lon), lats = E.map((e) => e.lat);
-      const w = Math.min(...lons) - 14, e = Math.max(...lons) + 14;
-      const span = ((e - w) * Hh) / W, n = Math.min(82, (Math.min(...lats) + Math.max(...lats)) / 2 + span / 2);
-      return { w, e, n, s: n - span };
+      let w = Math.min(...lons), e = Math.max(...lons), s = Math.min(...lats), n = Math.max(...lats);
+      if (e - w < 1) { w -= 1; e += 1; }
+      if (n - s < 1) { s -= 1; n += 1; }
+      const head = Hh * 0.09, foot = Hh * 0.17;          // the title strip, the readout
+      const k = Math.min((W * 0.78) / (e - w), (Hh - head - foot) / (n - s)); // px per degree, 11% clear either side
+      const spanX = W / k, spanY = Hh / k;
+      const cx = (w + e) / 2, cy = (n + s) / 2;
+      const top = cy + (head + (Hh - head - foot) / 2) / k;
+      return { w: cx - spanX / 2, e: cx + spanX / 2, n: top, s: top - spanY };
     };
-    const proj = (lat, lon) => ({ x: ((lon - V.w) / (V.e - V.w)) * W, y: ((V.n - lat) / (V.n - V.s)) * Hh });
+    const proj = (lat, lon) => {
+      V = V || view();
+      return { x: ((lon - V.w) / (V.e - V.w)) * W, y: ((V.n - lat) / (V.n - V.s)) * Hh };
+    };
     loadLand().then((r) => { if (r) { rings = r; key = ''; } });
 
     // Rasterise the coastline once per size, then test each dot against the pixels.
