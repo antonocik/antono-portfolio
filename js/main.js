@@ -1752,7 +1752,11 @@
     const preview = $('#float-preview');
     let filter = 'All', mode = 'grid';
 
-    chips.innerHTML = cats.map((c) => `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${c === 'All'}">${esc(c)}<b>${c === 'All' ? P.length : P.filter((p) => p.category === c).length}</b></button>`).join('');
+    // (the count is a pill inside the filter: spoken as "All, 11 projects" rather than "All11")
+    chips.innerHTML = cats.map((c) => {
+      const n = c === 'All' ? P.length : P.filter((p) => p.category === c).length;
+      return `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${c === 'All'}" aria-label="${esc(c)}, ${n} project${n === 1 ? '' : 's'}">${esc(c)} <b>${n}</b></button>`;
+    }).join('');
     chips.addEventListener('click', (e) => {
       const b = e.target.closest('.chip');
       if (!b) return;

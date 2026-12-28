@@ -132,7 +132,9 @@ html.intro-enter .tabs, html.intro-enter .social { animation: bar-arrive .9s cub
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }   /* (a page with a panel open keeps its width when the bar goes) */
+/* a panel open means the page underneath is holding still: the wheel over the backdrop moved it before */
+html:has(dialog[open]) { overflow: hidden; }
 body {
   background: var(--bg);
   color: var(--ink);

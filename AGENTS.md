@@ -126,3 +126,15 @@ node scripts/optimise-images.mjs # re-encode heavy pictures (needs sharp)
   them. Run axe over every view in both themes (`dashboard, projects, library, radar,
   profile, assistant`); that is where the card, heading-order, name and contrast defects
   above were found. All six are now clean in light and dark.
+- A control whose visible text is two spans in a flex row (a label and its value) is read as
+  one word: the brand came out "AntonoA", the Radar pills "SourceEverything", the project
+  filters "All11". A `gap` is not a space to a screen reader, so put a real space text node
+  between the halves — flex collapses it on screen and the name keeps the break — and give
+  the control an `aria-label` (or set it as the value changes) whose text is the visible text
+  with the same words in the same order. `aria-hidden` on the halves does *not* excuse them:
+  `label-content-name-mismatch` still measures the text that is on screen.
+- `<dialog>` + `showModal()` traps focus and gives Esc for free, but it does **not** stop the
+  page behind from scrolling — the wheel over the backdrop moved it, and closing the panel
+  left the reader somewhere else. `html:has(dialog[open]) { overflow: hidden }` holds it
+  still, and `scrollbar-gutter: stable` on `html` keeps the bar's width from jumping the
+  layout every time a panel opens.

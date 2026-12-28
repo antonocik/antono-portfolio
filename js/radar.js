@@ -270,7 +270,9 @@ const CHEVRON = '<svg class="tl-dd-chev" viewBox="0 0 12 12" aria-hidden="true">
 function dropdown(host, { key, label, options, value, onPick }) {
   const box = document.createElement('div');
   box.className = 'tl-dd';
-  box.innerHTML = `<button type="button" class="tl-dd-btn" aria-haspopup="listbox" aria-expanded="false"><span class="k">${label}</span><span class="v"></span>${CHEVRON}</button><div class="tl-dd-menu" role="listbox" aria-label="${label}"></div>`;
+  // (the pill reads "Source" then "Everything" with no space between the two spans, so the button is named
+  // from both halves as they are set, and the halves themselves stay out of the way)
+  box.innerHTML = `<button type="button" class="tl-dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="${label}"><span class="k">${label}</span> <span class="v"></span>${CHEVRON}</button><div class="tl-dd-menu" role="listbox" aria-label="${label}"></div>`;
   host.appendChild(box);
   const btn = box.firstChild, menu = box.lastChild;
   const opts = () => menu.querySelectorAll('[role="option"]:not(:disabled)');
@@ -310,7 +312,12 @@ function dropdown(host, { key, label, options, value, onPick }) {
   box.addEventListener('focusout', (e) => { if (!box.contains(e.relatedTarget) && e.relatedTarget) close(); });
   return {
     // the pill shows what's chosen, and turns dark while it narrows the list
-    update(text, on) { box.querySelector('.v').innerHTML = text; box.classList.toggle('set', on); },
+    update(text, on) {
+      const v = box.querySelector('.v');
+      v.innerHTML = text;
+      box.classList.toggle('set', on);
+      btn.setAttribute('aria-label', `${label} ${v.textContent.trim()}`);   // (the pill's own two halves, said with the space they are read with)
+    },
   };
 }
 
