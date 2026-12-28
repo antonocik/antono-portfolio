@@ -415,7 +415,7 @@
 
     const links = $$('.tabs a');
     const ind = $('.tabs-indicator');
-    const routes = [...links.map((a) => a.dataset.route), 'profile', 'assistant'];
+    const routes = [...new Set([...links.map((a) => a.dataset.route), 'profile', 'assistant'])];
     const active = () => links.find((a) => a.classList.contains('active'));
     const moveIndicator = () => {
       const a = active();
