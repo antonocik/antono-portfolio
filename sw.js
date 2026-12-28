@@ -4,7 +4,7 @@
    asks for versioned URLs (?v=) — a new version is a URL the cache has never
    seen, so it goes to the network instead of matching the previous deploy. */
 
-const CACHE = 'antono-v2';
+const CACHE = 'antono-v3';
 const SHELL = [
   './',
   'index.html',
@@ -15,11 +15,15 @@ const SHELL = [
   'css/fonts.css',
   'css/style.css',
   'css/refresh.css',
+  'css/theme.css',
   'css/page.css',
+  'css/layout.css',
   'js/data.js',
   'js/site.js',
   'js/main.js',
   'js/ui.js',
+  'js/theme.js',
+  'fonts/urbanist-var.woff2',
   'fonts/inter-tight-var.woff2',
   'fonts/instrument-serif-400.woff2',
   'fonts/jetbrains-mono-var.woff2',

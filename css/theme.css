@@ -34,7 +34,7 @@
   /* ink */
   --ink: #16191d;
   --ink-2: #5f6468;
-  --ink-3: #8d9291;
+  --ink-3: #666c6a;
 
   /* the ink pill: fill and the ink that sits on it (flips in the dark) */
   --fill: #16191d;
@@ -281,14 +281,15 @@ main { padding: 0 var(--pad) var(--gap); }
 .card-label {
   top: 20px; left: 22px;
   font-family: var(--sans); font-size: 11px; font-weight: 600;
-  letter-spacing: .1em; text-transform: uppercase; color: #9aa19d;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--on-card-2);
 }
 .hello-title { font-size: clamp(40px, 3.7vw, 58px); line-height: .96; letter-spacing: -.04em; }
-.hello-title span { color: #858b88; }
+/* the second half of the greeting is the ink thinned into the canvas, so it follows the theme */
+.hello-title span { color: color-mix(in srgb, var(--ink) 52%, var(--bg)); }
 .time-big, .dial-num { font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
 /* the dial's two captions are the smallest type on the page; at 9px they read as grain */
-.time-end b { font-size: 17px; font-weight: 600; color: #f2f3f1; }
-.time-end span { font-size: 10.5px; line-height: 1.45; color: #a3a9a5; }
+.time-end b { font-size: 17px; font-weight: 600; color: var(--on-card); }
+.time-end span { font-size: 10.5px; line-height: 1.45; color: var(--on-card-2); }
 /* the arc runs pine to butter, the same two voices as the rest of the page */
 #dial-grad stop:first-child { stop-color: #3f9d81; }
 #dial-grad stop:last-child { stop-color: var(--butter); }
@@ -533,7 +534,7 @@ h3 { font-size: 16px; line-height: 1.4; letter-spacing: -.012em; }
 .notes a:hover { border-color: var(--line-strong); box-shadow: var(--shadow-md); }
 .notes time { color: var(--ink-3); }
 .post blockquote { border-left: 2px solid var(--accent); }
-.post pre { border-radius: var(--radius-sm); background: #16191d; border: 1px solid var(--card-line); }
+.post pre { border-radius: var(--radius-sm); background: var(--card); color: var(--on-card); border: 1px solid var(--card-line); }
 .post code { background: var(--well); color: var(--ink); }
 .post > p:first-of-type { font-size: 18px; }
 

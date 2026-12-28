@@ -109,6 +109,31 @@ if (posts.length !== sources.length) {
   problems.push(`data/notes holds ${sources.length} post(s) but data/posts.json lists ${posts.length}: run node scripts/build-pages.mjs`);
 }
 
+/* ---------- 7. the skin is stamped, and the offline shell carries it ---------- */
+
+const indexSrc = read('index.html');
+const stamped = [...indexSrc.matchAll(/(?:href|src)="((?:css|js)\/[A-Za-z0-9._-]+\.(?:css|js))(\?[^"]*)?(")/g)]
+  .map((m) => ({ url: m[1], query: m[2] || '' }));
+
+for (const { url, query } of stamped) {
+  if (!/\?v=/.test(query)) problems.push(`index.html: ${url} has no ?v= stamp (run node scripts/version.mjs)`);
+}
+
+const swSrc = read('sw.js');
+const shellBlock = swSrc.match(/const SHELL = \[([\s\S]*?)\];/);
+const shell = shellBlock ? [...shellBlock[1].matchAll(/'([^']+)'/g)].map((m) => m[1]) : [];
+
+if (!shell.length) problems.push('sw.js: no SHELL list found');
+for (const file of shell) {
+  if (!fs.existsSync(path.join(ROOT, file))) problems.push(`sw.js: ${file} is precached but not on disk`);
+}
+for (const { url } of stamped.filter((s) => s.url.endsWith('.css'))) {
+  if (!shell.includes(url)) problems.push(`sw.js: ${url} is linked by index.html but not in the offline shell`);
+}
+if (stamped.some((s) => s.url === 'js/theme.js') && !shell.includes('js/theme.js')) {
+  problems.push('sw.js: js/theme.js is linked by index.html but not in the offline shell');
+}
+
 /* ---------- report ---------- */
 
 if (problems.length) {
