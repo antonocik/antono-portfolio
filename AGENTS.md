@@ -20,6 +20,9 @@ node scripts/optimise-images.mjs # re-encode heavy pictures (needs sharp)
 - Content lives in `js/data.js`: `window.PORTFOLIO` for the site, and the `SITE` object for the canonical URL, the contact email and the analytics provider.
 - Files under `cv.html`, `projects/`, `notes/`, `notes.html`, `feed.xml`, `sitemap.xml`, `data/pages.json` and `data/posts.json` are generated and committed. Regenerate them; do not hand-edit.
 - A note is one Markdown file in `data/notes/` with `title`, `date`, `summary` and `tags` in the front matter; the file name is the URL. `scripts/lib/markdown.mjs` renders it, and `scripts/check.mjs` fails if a post is missing its page, feed item or sitemap entry.
+- `draft: true` in that front matter holds a note back everywhere: no page, no feed item, no sitemap
+  entry, not counted in `data/posts.json`. Delete the line (or set it to `false`) and rebuild to publish.
+  `scripts/check.mjs` fails if a draft still has a page, and the summary line reports how many it held back.
 - Every page carries an absolute canonical and `og:image`; `scripts/check.mjs` fails the build without them.
 - No runtime dependencies. three.js and the voice library come from a CDN through the import map in `index.html`; everything else is local.
 - Any change under `css/` or `js/` needs `node scripts/version.mjs` before committing, or browsers keep the old file for ten minutes.

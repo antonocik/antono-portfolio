@@ -8,9 +8,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: refresh-radar
+  cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,6 +24,20 @@ jobs:
 
       - name: Pull the week's headlines and trending models
         run: node scripts/refresh-feed.mjs
+
+      # A publisher going quiet is a normal week; two of them in a row means the
+      # script is broken, and a radar that silently stops moving is worse than one
+      # that fails the job and sends the mail.
+      - name: Fail when the feed has gone stale
+        run: |
+          node -e "
+            const feed = require('./data/feed.json');
+            const dates = [...(feed.news || []), ...(feed.models || [])].map((i) => Date.parse(i.date || 0)).filter(Boolean);
+            if (!dates.length) { console.error('feed.json carries no dated item: refresh-feed.mjs returned nothing'); process.exit(1); }
+            const days = (Date.now() - Math.max(...dates)) / 864e5;
+            console.log('newest item is ' + Math.round(days) + ' day(s) old');
+            if (days > 14) { console.error('the radar has not moved in ' + Math.round(days) + ' days'); process.exit(1); }
+          "
 
       - name: Rebuild what depends on it
         run: |

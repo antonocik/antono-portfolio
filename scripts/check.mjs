@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { frontMatter } from './lib/markdown.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const problems = [];
@@ -96,9 +97,12 @@ for (const file of htmlFiles) {
 
 const posts = JSON.parse(read('data/posts.json')).posts || [];
 const feed = read('feed.xml');
-const sources = fs.existsSync(path.join(ROOT, 'data/notes'))
+const noteFiles = fs.existsSync(path.join(ROOT, 'data/notes'))
   ? fs.readdirSync(path.join(ROOT, 'data/notes')).filter((f) => f.endsWith('.md'))
   : [];
+const isDraft = (file) => /^(true|yes|1)$/i.test(String(frontMatter(read(`data/notes/${file}`)).data.draft || '').trim());
+const drafts = noteFiles.filter(isDraft);
+const sources = noteFiles.filter((f) => !isDraft(f));
 
 for (const post of posts) {
   if (!fs.existsSync(path.join(ROOT, post.url))) problems.push(`data/posts.json: ${post.title} -> ${post.url} is missing`);
@@ -107,6 +111,10 @@ for (const post of posts) {
 }
 if (posts.length !== sources.length) {
   problems.push(`data/notes holds ${sources.length} post(s) but data/posts.json lists ${posts.length}: run node scripts/build-pages.mjs`);
+}
+for (const file of drafts) {
+  const url = `notes/${file.replace(/\.md$/, '')}.html`;
+  if (fs.existsSync(path.join(ROOT, url))) problems.push(`${file} is a draft but ${url} is published`);
 }
 
 /* ---------- 7. the skin is stamped, and the offline shell carries it ---------- */
@@ -142,5 +150,5 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  `checked ${htmlFiles.length} pages and ${posts.length} note(s): no placeholders, every asset, sitemap and feed entry resolves`,
+  `checked ${htmlFiles.length} pages and ${posts.length} note(s)${drafts.length ? ` (${drafts.length} draft${drafts.length > 1 ? 's' : ''} held back)` : ''}: no placeholders, every asset, sitemap and feed entry resolves`,
 );

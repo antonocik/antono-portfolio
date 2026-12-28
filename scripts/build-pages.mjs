@@ -31,7 +31,8 @@ const D = loadData();
 
 /* One Markdown file per post in data/notes/. The file name is the URL, the
    front matter carries the title, the date and the summary, and the rest is
-   rendered by scripts/lib/markdown.mjs. */
+   rendered by scripts/lib/markdown.mjs. A file with `draft: true` is skipped
+   everywhere: no page, no feed item, no sitemap entry. */
 function loadPosts() {
   const dir = OUT('data/notes');
   if (!fs.existsSync(dir)) return [];
@@ -52,8 +53,10 @@ function loadPosts() {
           .filter(Boolean),
         html: markdown(body),
         minutes: readingTime(body),
+        draft: /^(true|yes|1)$/i.test(String(data.draft || '').trim()),
       };
     })
+    .filter((post) => !post.draft)
     .sort((a, b) => new Date(b.date) - new Date(a.date));
 }
 
