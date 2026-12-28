@@ -237,11 +237,11 @@ main { padding: 0 var(--gap) var(--gap); }
   height: calc(100dvh - var(--bar) - var(--gap));
   min-height: 760px;
 }
-.card-hello { grid-column: span 6; }
-.card-time { grid-column: span 6; }
-.card-skills { grid-column: span 12; }
-.card-tunnel { grid-column: span 13; }
-.card-map { grid-column: span 11; }
+.dash .card-hello { grid-column: span 6; }
+.dash .card-time { grid-column: span 6; }
+.dash .card-skills { grid-column: span 12; }
+.dash .card-tunnel { grid-column: span 13; }
+.dash .card-map { grid-column: span 11; }
 
 .card {
   position: relative; overflow: hidden; isolation: isolate;
@@ -1478,11 +1478,11 @@ main { padding: 0 var(--gap) var(--gap); }
   .lib-title { padding: 8px 6px 10px; }
   .lib-col + .lib-col .lib-title { text-align: left; }   /* stacked: both titles on the left */
   .dash { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; height: auto; min-height: 0; }
-  .card-hello, .card-time { grid-column: span 1; height: 380px; }
-  .card-skills, .card-tunnel, .card-map { grid-column: 1 / -1; }
-  .card-skills { min-height: 380px; }
-  .card-tunnel { height: 480px; }
-  .card-map { height: 460px; }
+  .dash .card-hello, .dash .card-time { grid-column: span 1; height: 380px; }
+  .dash .card-skills, .dash .card-tunnel, .dash .card-map { grid-column: 1 / -1; }
+  .dash .card-skills { min-height: 380px; }
+  .dash .card-tunnel { height: 480px; }
+  .dash .card-map { height: 460px; }
 
 }
 @media (max-width: 760px) {
@@ -1491,13 +1491,13 @@ main { padding: 0 var(--gap) var(--gap); }
   .brand-short { display: inline; }
   .tabs a { padding: 6px 11px; font-size: 12px; }
   .dash { grid-template-columns: minmax(0, 1fr); }
-  .card-hello, .card-time { grid-column: 1 / -1; }
+  .dash .card-hello, .dash .card-time { grid-column: 1 / -1; }
   .skills-body { flex-direction: column; gap: 14px; }
   .tools { flex: none; text-align: left; }   /* stacked: its desktop column width (flex-basis) would become a tall empty height */
   .skills-foot { margin-top: 18px; }
   .skill-list { grid-template-columns: minmax(0, 1fr); }
   .tools ul { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: start; }
-  .card-map { height: 360px; }
+  .dash .card-map { height: 360px; }
   #skill-bars { height: 64px; }   /* a bigger strip to tap and slide along */
   .pin:not(.active) .pin-label { opacity: 0; pointer-events: none; }
   .map-info { display: none; }   /* phones: just the map */

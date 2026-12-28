@@ -1771,8 +1771,8 @@
       render();
     }));
 
-    // two cards to a row (half width each); with an odd number, the last row takes three (a third each)
-    const spanFor = (i, n) => (n % 2 && i >= n - 3 ? 2 : 3);
+    // three cards to a row; a lone project or a pair take the wider half so the row still closes
+    const spanFor = (i, n) => (n === 1 ? 4 : n === 2 ? 3 : 2);
     // (phones have no grid / list switch: always the grid)
     const PHONE_VIEW = matchMedia('(max-width: 760px)');
     PHONE_VIEW.addEventListener?.('change', () => render());

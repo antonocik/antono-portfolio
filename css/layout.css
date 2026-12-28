@@ -1,0 +1,198 @@
+/* ===================== Layout =====================
+   The last layer: where things sit, not what they look like. theme.css owns
+   colour and surface; this file owns the frame, the header band and the grids.
+
+   Three rules hold the whole page together:
+   - one frame: the header and the content share the same left and right edge
+   - one band: every page opens with a title band closed by a hairline
+   - one rhythm: panels and cards are placed on a 12-column bento, gaps only */
+
+:root {
+  --frame: 1600px;      /* beyond this the frame stops growing and centres */
+  --rail: 208px;        /* the label column beside a shelf */
+}
+
+/* ---- the frame: header and content on one vertical rule ---- */
+.topbar,
+main {
+  padding-inline: max(var(--pad), calc((100% - var(--frame)) / 2));
+}
+
+/* ---- header: brand, then the tabs, both against the left edge ---- */
+@media (min-width: 761px) {
+  .topbar { grid-template-columns: auto auto 1fr; gap: 0 26px; }
+  .tabs {
+    height: 100%;
+    padding: 0 0 0 26px;
+    background: none;
+    border: 0;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .tabs a {
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    margin-right: 24px;
+    padding: 0;
+    border-radius: 0;
+    color: var(--ink-2);
+    font-size: 13.5px;
+  }
+  .tabs a:last-child { margin-right: 0; }
+  .tabs a:hover:not(.active) { color: var(--ink); }
+  .tabs a.active { color: var(--ink); }
+  .tabs a.active::before { content: none; }
+  .tabs-indicator {
+    top: auto;
+    bottom: -1px;
+    height: 2px;
+    border-radius: 0;
+    background: var(--accent);
+    box-shadow: none;
+  }
+}
+
+/* ---- dashboard: a 12-column bento, the scene wide under two halves ---- */
+@media (min-width: 1181px) {
+  .dash {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: minmax(270px, 38fr) minmax(360px, 62fr);
+  }
+  .dash .card-hello { grid-column: span 4; }
+  .dash .card-time { grid-column: span 3; }
+  .dash .card-skills { grid-column: span 5; }
+  .dash .card-tunnel { grid-column: span 7; }
+  .dash .card-map { grid-column: span 5; }
+}
+
+/* ---- page band: the title on the left, what controls the page on the right ---- */
+@media (min-width: 761px) {
+  .page-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 14px 26px;
+    margin-bottom: 20px;
+    padding: 30px 0 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .page-head-copy { grid-column: 1; grid-row: 1; }
+  .page-head .chips {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-end;
+    max-width: 640px;
+  }
+  .page-head .viewby {
+    grid-column: 3;
+    grid-row: 1;
+    margin-left: 0;
+    padding-left: 26px;
+    border-left: 1px solid var(--line);
+  }
+  .page-head:not(:has(.chips)) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 761px) and (max-width: 1420px) {
+  .page-head { grid-template-columns: minmax(0, 1fr); gap: 16px 0; }
+  .page-head .chips,
+  .page-head .viewby {
+    grid-column: 1;
+    grid-row: auto;
+    justify-content: flex-start;
+    max-width: none;
+  }
+  .page-head .viewby { border-left: 0; padding-left: 0; }
+}
+
+/* ---- projects: three to a row, and the last row closes instead of leaving a hole ---- */
+.pgrid .pcard { grid-column: span var(--span, 2); }
+.pgrid:has(> .pcard:last-child:nth-child(3n + 2)) > .pcard:nth-last-child(-n + 2) { grid-column: span 3; }
+.pgrid:has(> .pcard:last-child:nth-child(3n + 1)) > .pcard:last-child { grid-column: span 6; }
+.pgrid > .pcard:last-child:nth-child(3n + 1) .pcard-media { aspect-ratio: 21 / 8; }
+/* tablets get two to a row, an odd count closed by a full-width card */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .pgrid .pcard,
+  .pgrid:has(> .pcard:last-child:nth-child(3n + 2)) > .pcard:nth-last-child(-n + 2) { grid-column: span 3; }
+  .pgrid:has(> .pcard:last-child:nth-child(3n + 1)) > .pcard:last-child { grid-column: span 6; }
+  .pgrid > .pcard:last-child:nth-child(3n + 1) .pcard-media { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 760px) {
+  .pgrid .pcard,
+  .pgrid:has(> .pcard:last-child:nth-child(3n + 2)) > .pcard:nth-last-child(-n + 2),
+  .pgrid:has(> .pcard:last-child:nth-child(3n + 1)) > .pcard:last-child { grid-column: 1 / -1; }
+}
+
+/* ---- library: two shelves, stacked, each with its label in a rail ---- */
+@media (min-width: 1181px) {
+  .view[data-view="library"]:not([hidden]) { display: block; height: auto; }
+  .lib { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .lib-col {
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    align-items: start;
+    gap: 28px;
+  }
+  .lib-title {
+    position: sticky;
+    top: calc(var(--bar) + 24px);
+    padding: 0;
+  }
+  .lib-col + .lib-col .lib-title { text-align: left; }
+  .lib-col:first-child .lib-card { height: clamp(340px, 48vh, 500px); }
+  .lib-col + .lib-col .lib-card { height: clamp(300px, 36vh, 400px); }
+  /* the certificates lie two rows deep, so they size for two, not three */
+  .lib .shelf-certs { --bw: min(clamp(96px, 15cqw, 190px), calc((100cqh - 44px) / 2.9)); }
+  /* the books stand from the left edge, in line with the label that names them */
+  .lib .shelf { justify-content: flex-start; padding-inline: 36px; }
+  .lib .shelf-certs { justify-content: flex-start; }
+}
+
+/* ---- radar: the lead story takes the wider half ---- */
+@media (min-width: 1181px) {
+  .tl-news { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); --news-h: 420px; }
+  .tl-models { margin-top: 30px; }
+  .tl-dir { margin-top: 46px; }
+}
+
+/* ---- project pages: the story on the left, the facts in a rail on the right ---- */
+@media (min-width: 1000px) {
+  main:has(.meta-row) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 288px;
+    grid-template-areas:
+      "kick kick"
+      "title title"
+      "hero hero"
+      "prose meta"
+      "prose actions"
+      "more more";
+    column-gap: 48px;
+    align-items: start;
+  }
+  main:has(.meta-row) > .kicker { grid-area: kick; }
+  main:has(.meta-row) > h1 { grid-area: title; }
+  main:has(.meta-row) > .hero { grid-area: hero; }
+  main:has(.meta-row) > .prose { grid-area: prose; margin-top: 26px; }
+  main:has(.meta-row) > .meta-row {
+    grid-area: meta;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 26px 0 0;
+  }
+  main:has(.meta-row) > .actions {
+    grid-area: actions;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  main:has(.meta-row) > .more-projects { grid-area: more; }
+}
+
+/* ---- standalone pages: a wider measure, the bar pinned ---- */
+.wrap { width: min(1180px, 100% - 2 * var(--pad)); }
+@media (min-width: 761px) {
+  .wrap > .bar { position: sticky; top: 0; z-index: 20; background: var(--bg); }
+}

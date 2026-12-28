@@ -26,9 +26,16 @@ node scripts/optimise-images.mjs # re-encode heavy pictures (needs sharp)
 
 ## Styling
 
-- Four layers, in order: `css/style.css` (structure and behaviour), `css/refresh.css` (editorial skin),
-  `css/theme.css` (the product skin now on top), `css/page.css` (standalone pages). `index.html` and the
-  template in `scripts/build-pages.mjs` must both link all of them.
+- Five layers, in order: `css/style.css` (structure and behaviour), `css/refresh.css` (editorial skin),
+  `css/theme.css` (the product skin), `css/page.css` (standalone pages), `css/layout.css` (where things sit:
+  the frame, the header band, the grids). `index.html` and the template in `scripts/build-pages.mjs` must
+  both link all of them. Load `layout.css` last so its placement wins.
+- `css/layout.css` holds the frame and the placement: `--frame` (the widest the content gets before it
+  centres), `.topbar` and `main` share the same inline padding, every page opens with a hairline band,
+  the dashboard is a 12-column bento, the projects grid is three up (two up on tablets, with the last row
+  closed by `:has()`), the library stacks two full-width shelves beside a sticky label rail, and a project
+  page puts its story on the left and its tags and buttons in a right rail. Placement rules must be scoped
+  to their view (`.dash .card-map`, not `.card-map`): the same class names appear on other views.
 - `css/theme.css` is the place for visual changes: it redefines the tokens (`--bg`, `--surface`, `--line`,
   `--ink*`, `--card`, `--accent`, `--radius`, `--gap`, `--pad`, `--shadow-*`) and overrides component
   rules. Keep it to tokens, 1px borders and small shadows; add a rule to `style.css` only for structure.

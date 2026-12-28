@@ -124,6 +124,7 @@ function head({ title, description, canonical, image = `${SITE}img/og.png`, json
   <link rel="stylesheet" href="${base}css/fonts.css">
   <link rel="stylesheet" href="${base}css/page.css">
   <link rel="stylesheet" href="${base}css/theme.css">${ld}
+  <link rel="stylesheet" href="${base}css/layout.css">${ld}
 </head>`;
 }
 
