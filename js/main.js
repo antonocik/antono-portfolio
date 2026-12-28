@@ -778,7 +778,7 @@
       card.dataset.side = s;
       if (counted) render(true);
     };
-    // cycles total → India → UK every 3 s on its own; hovering a marker takes over until the mouse leaves
+    // cycles total → first stop → last stop every 3 s on its own; hovering a marker takes over until the mouse leaves
     const CYCLE = ['', 'start', 'end'];
     let hovered = false;
     $$('[data-side]', card).forEach((el) => {

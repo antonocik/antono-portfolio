@@ -21,7 +21,7 @@ window.PORTFOLIO = {
   name: 'Antono',
   shortName: 'A',
   tagline: 'AI Engineer & Designer',   // under the name on the arrival screen
-  timezone: 'Asia/Kolkata', // used for the live clock in the menu
+  timezone: 'Asia/Jakarta', // used for the live clock in the menu
   // what Ronie leads with: newer than anything else in this file, so it wins wherever they disagree
   status: "Open to work, looking for his next role. Living in Jakarta, Indonesia right now. He's no longer at Sigma AI (he was an AI Quality Engineer there from Apr 2024).",
   bio: 'AI Quality Engineer (LLM & Generative AI), auditing RAG systems, evaluating LLMs and building RLHF quality frameworks, most recently at Sigma AI in Purbalingga. Now based in Jakarta, Indonesia and open to work. MSc Data Science & AI, University of Liverpool.',
@@ -567,7 +567,7 @@ window.PORTFOLIO = {
       'works-3': { progress: 0.7, story: 'works-4', say: ["He led a team of four reviewers on RLHF datasets, and built Power BI tracking that made the team 27% more consistent."] },
       'works-4': { progress: 0.85, story: 'story-done', say: ["His rule of thumb: the best AI system is one that knows what it doesn't know. I'm working on it."] },
       'facts-1': { progress: 0.3, story: 'facts-2', say: ["He speaks English and Bahasa Indonesia. And Python. Fluent in all three."] },
-      'facts-2': { progress: 0.5, story: 'facts-3', say: ["He's a DIAT-certified Artificial Intelligence Professional, that's the Defence Institute of Advanced Technology."] },
+      'facts-2': { progress: 0.5, story: 'facts-3', say: ["He's a BNSP-certified AI Professional, that's Indonesia's national professional certification body."] },
       'facts-3': { progress: 0.7, story: 'facts-4', say: ["He runs a YouTube channel, Eldritch Lore, where an AI pipeline does the heavy lifting."] },
       'facts-4': { progress: 0.85, story: 'story-done', say: ["He built this whole website. Including me. I'm still deciding how I feel about that."] },
       'story-done': {
