@@ -23,3 +23,17 @@ node scripts/optimise-images.mjs # re-encode heavy pictures (needs sharp)
 - Every page carries an absolute canonical and `og:image`; `scripts/check.mjs` fails the build without them.
 - No runtime dependencies. three.js and the voice library come from a CDN through the import map in `index.html`; everything else is local.
 - Any change under `css/` or `js/` needs `node scripts/version.mjs` before committing, or browsers keep the old file for ten minutes.
+
+## Styling
+
+- Four layers, in order: `css/style.css` (structure and behaviour), `css/refresh.css` (editorial skin),
+  `css/theme.css` (the product skin now on top), `css/page.css` (standalone pages). `index.html` and the
+  template in `scripts/build-pages.mjs` must both link all of them.
+- `css/theme.css` is the place for visual changes: it redefines the tokens (`--bg`, `--surface`, `--line`,
+  `--ink*`, `--card`, `--accent`, `--radius`, `--gap`, `--pad`, `--shadow-*`) and overrides component
+  rules. Keep it to tokens, 1px borders and small shadows; add a rule to `style.css` only for structure.
+- The dashboard, the library and the assistant scene size themselves with
+  `calc(100dvh - var(--bar) - var(--gap))`, so `main`'s bottom padding must stay `var(--gap)`.
+  Side gutters use `var(--pad)` and are free to change.
+- The dark instrument panels (`--card`) carry canvas artwork; do not flatten them to light surfaces.
+  The Radar "trending open models" strip is artwork too: it keeps its own hue gradient.
