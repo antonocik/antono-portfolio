@@ -171,8 +171,8 @@ function foot(base) {
   </footer>`;
 }
 
-function shell({ title, description, canonical, jsonld, base = '', body }) {
-  return `${head({ title, description, canonical, jsonld, base })}
+function shell({ title, description, canonical, image, jsonld, base = '', body }) {
+  return `${head({ title, description, canonical, image, jsonld, base })}
 <body>
   <div class="wrap">
 ${bar(base)}

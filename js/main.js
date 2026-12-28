@@ -557,7 +557,8 @@
     const card = $('#card-hello');
     const canvas = $('#ascii');
     const title = $('#hello-title');
-    title.innerHTML = H.greeting.map((w) => `<span data-t="${esc(w)}">${esc(w)}</span>`).join('');
+    // a space between the words, so the card's accessible name reads "Hello Stranger"
+    title.innerHTML = H.greeting.map((w) => `<span data-t="${esc(w)}">${esc(w)}</span>`).join(' ');
 
     const ptr = trackPointer(card);
     const RAMP = ' .:-=+*#%@';
@@ -1569,7 +1570,7 @@
     }
     const DOT_R = 1.1;
 
-    pinsEl.innerHTML = E.map((e, i) => `<button class="pin" type="button" data-i="${i}" style="--c:${colorOf(i)}" aria-label="${esc(e.org)}, ${esc(e.place)}"><i></i><span class="pin-label"><span class="pin-row">${PIN_ICON}<span class="pin-coords">${coords(e.lat, e.lon)}</span></span><span class="pin-more"><b>${esc(e.place)}</b><em>${esc(e.years)}</em><span>${esc(e.org)}</span></span></span></button>`).join('');
+    pinsEl.innerHTML = E.map((e, i) => `<button class="pin" type="button" data-i="${i}" style="--c:${colorOf(i)}" aria-label="${esc(e.org)}, ${esc(e.place)}"><i></i><span class="pin-label" aria-hidden="true"><span class="pin-row">${PIN_ICON}<span class="pin-coords">${coords(e.lat, e.lon)}</span></span><span class="pin-more"><b>${esc(e.place)}</b><em>${esc(e.years)}</em><span>${esc(e.org)}</span></span></span></button>`).join('');
     const pins = $$('.pin', pinsEl);
     // ---- the journey: every stop in order, then home to the first stop, fade out, repeat
     const legs = E.map((_, i) => [i, (i + 1) % E.length]); // the last leg is the trip home

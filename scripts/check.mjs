@@ -117,6 +117,26 @@ for (const file of drafts) {
   if (fs.existsSync(path.join(ROOT, url))) problems.push(`${file} is a draft but ${url} is published`);
 }
 
+/* ---------- 6b. every page's share picture is a real, absolute URL ---------- */
+
+for (const file of htmlFiles) {
+  const src = read(file);
+  // a noindex page (404) is never shared, so it carries no share picture
+  if (/<meta name="robots" content="[^"]*noindex/.test(src)) continue;
+  const og = src.match(/<meta property="og:image" content="([^"]+)"/);
+  if (!og) {
+    problems.push(`${file}: no og:image`);
+    continue;
+  }
+  const url = og[1];
+  if (!url.startsWith(SITE)) {
+    problems.push(`${file}: og:image is not an absolute ${SITE} URL (${url})`);
+    continue;
+  }
+  const target = path.normalize(url.slice(SITE.length));
+  if (!fs.existsSync(path.join(ROOT, target))) problems.push(`${file}: og:image ${url} is not on disk`);
+}
+
 /* ---------- 7. the skin is stamped, and the offline shell carries it ---------- */
 
 const indexSrc = read('index.html');

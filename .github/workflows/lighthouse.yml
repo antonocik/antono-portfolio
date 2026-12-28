@@ -1,0 +1,41 @@
+name: Lighthouse
+
+# The site is static, so the only thing that can rot without anyone noticing is its
+# scores: a stray backdrop-filter here, an unlabelled control there. This runs the same
+# three shapes of page the site has — a view, a generated project page, a document —
+# against the budgets in lighthouserc.json on every push to the branch that serves it.
+
+on:
+  push:
+    branches: [site]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Serve the branch as GitHub Pages does
+        run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 &
+          for i in $(seq 1 20); do curl -fs http://127.0.0.1:8123/index.html >/dev/null && break; sleep 0.5; done
+
+      - name: Audit a view, a project page and the CV
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            http://127.0.0.1:8123/index.html
+            http://127.0.0.1:8123/projects/ronie-3d-ai-agent.html
+            http://127.0.0.1:8123/cv.html
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true

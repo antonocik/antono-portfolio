@@ -306,6 +306,9 @@ main { padding: 0 var(--pad) var(--gap); }
   font-family: var(--sans); font-size: 11px; font-weight: 600;
   letter-spacing: .1em; text-transform: uppercase; color: var(--on-card-2);
 }
+/* a link inside a sentence needs a cue besides colour */
+main p a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.card-label-link:hover, .card-label-link:focus-visible { color: var(--ink); }
 .hello-title { font-size: clamp(40px, 3.7vw, 58px); line-height: .96; letter-spacing: -.04em; }
 /* the second half of the greeting is the ink thinned into the canvas, so it follows the theme */
 .hello-title span { color: color-mix(in srgb, var(--ink) 52%, var(--bg)); }
