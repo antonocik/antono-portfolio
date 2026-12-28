@@ -264,14 +264,14 @@ ${certs}
       image: `${SITE}img/profile.webp`,
       knowsAbout: skillNames,
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Liverpool' },
-      address: { '@type': 'PostalAddress', addressLocality: 'Nagpur', addressCountry: 'IN' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Bekasi', addressCountry: 'ID' },
       sameAs: (D.links || []).filter((l) => /^https:/.test(l.href)).map((l) => l.href),
     },
   ];
 
   return shell({
     title: `${D.name} · CV`,
-    description: `Curriculum vitae for ${D.name}, ${D.tagline.toLowerCase()} in Nagpur, India: skills, experience, projects and certifications.`,
+    description: `Curriculum vitae for ${D.name}, ${D.tagline.toLowerCase()} in Bekasi, Indonesia: skills, experience, projects and certifications.`,
     canonical: `${SITE}cv.html`,
     jsonld,
     body,

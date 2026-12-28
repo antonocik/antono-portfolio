@@ -1,6 +1,6 @@
 # Antono — Portfolio
 
-The personal site of **Antono**, an AI engineer in Nagpur, India. It is not a page of sections: it is a dashboard of small interactive instruments, a shelf of 3D books, a directory of AI tools, and a 3D robot who answers visitors' questions about him.
+The personal site of **Antono**, an AI engineer in Bekasi, Indonesia. It is not a page of sections: it is a dashboard of small interactive instruments, a shelf of 3D books, a directory of AI tools, and a 3D robot who answers visitors' questions about him.
 
 **Live:** <https://antonocik.github.io/antono-portfolio/>
 

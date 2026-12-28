@@ -23,8 +23,8 @@ window.PORTFOLIO = {
   tagline: 'AI Engineer & Designer',   // under the name on the arrival screen
   timezone: 'Asia/Kolkata', // used for the live clock in the menu
   // what Ronie leads with: newer than anything else in this file, so it wins wherever they disagree
-  status: "Open to work, looking for his next role. Living in Nagpur, India right now. He's no longer at Sigma AI (he was an AI Quality Engineer there from Apr 2024).",
-  bio: 'AI Quality Engineer (LLM & Generative AI), auditing RAG systems, evaluating LLMs and building RLHF quality frameworks, most recently at Sigma AI in Purbalingga. Now based in Nagpur, India and open to work. MSc Data Science & AI, University of Liverpool.',
+  status: "Open to work, looking for his next role. Living in Bekasi, Indonesia right now. He's no longer at Sigma AI (he was an AI Quality Engineer there from Apr 2024).",
+  bio: 'AI Quality Engineer (LLM & Generative AI), auditing RAG systems, evaluating LLMs and building RLHF quality frameworks, most recently at Sigma AI in Purbalingga. Now based in Bekasi, Indonesia and open to work. MSc Data Science & AI, University of Liverpool.',
 
   links: [
     ...(SITE.email ? [{ label: 'Email', href: `mailto:${SITE.email}` }] : []),
@@ -103,7 +103,7 @@ window.PORTFOLIO = {
       'A friend to robots, a critic of their facts.',
       'A night owl with a GPU.',
       'Fluent in Python, Hindi, Marathi and English.',
-      'From Nagpur to Purbalingga and back, still curious.',
+      'From Bekasi to Purbalingga and back, still curious.',
       'A student who never logged off.',
     ],
   },
@@ -265,7 +265,7 @@ window.PORTFOLIO = {
   profile: {
     // Top row: four cards, each with an icon, a short line, tags and a big title.
     traits: [
-      { icon: 'chip', title: 'Rooted in Electronics', text: 'From signals and embedded systems in Nagpur to models and data, I like understanding a system from the hardware up.', tags: ['Signal Processing', 'Embedded Systems', 'Edge AI'] },
+      { icon: 'chip', title: 'Rooted in Electronics', text: 'From signals and embedded systems in Bekasi to models and data, I like understanding a system from the hardware up.', tags: ['Signal Processing', 'Embedded Systems', 'Edge AI'] },
       { icon: 'code', title: 'Curiosity = Code', text: 'I turn ideas into working tools, free desktop apps, agent pipelines and games, shipped end to end.', tags: ['Python', 'React', 'Electron', 'Next.js'] },
       { icon: 'shield', title: 'AI Quality Engineer', text: 'In a world of confident models, I make them trustworthy, auditing RAG systems, evaluating LLMs and building RLHF quality frameworks.', tags: ['RAG', 'RLHF', 'LLM Evaluation'] },
       { icon: 'people', title: 'People', text: 'I lead reviewers, work across English, Hindi and Marathi, and like making complex AI make sense to everyone.', tags: ['Team Lead', 'Multilingual', 'Communicator'] },
@@ -553,11 +553,11 @@ window.PORTFOLIO = {
           { label: 'Back to the start', to: 'greeting' },
         ],
       },
-      'journey-1': { progress: 0.25, story: 'journey-2', say: ["It started in Nagpur, with electronics: signals, embedded systems, the hardware underneath."] },
+      'journey-1': { progress: 0.25, story: 'journey-2', say: ["It started in Bekasi, with electronics: signals, embedded systems, the hardware underneath."] },
       'journey-2': { progress: 0.4, story: 'journey-3', say: ["Signals and circuits by day… and a growing obsession with machine learning by night."] },
       'journey-3': { progress: 0.55, story: 'journey-4', say: ["In 2021 he joined Zummit Infolabs in Bekasi as a Junior Data Scientist. His models cut equipment downtime by 15%."] },
       'journey-4': { progress: 0.7, story: 'journey-5', say: ["Then the UK: an MSc in Data Science & AI at the University of Liverpool, with a dissertation on multi-agent reinforcement learning."] },
-      'journey-5': { progress: 0.85, story: 'story-done', say: ["Most recently he was an AI Quality Engineer at Sigma AI in Purbalingga, making large language models more trustworthy. Now he's back in Nagpur, and open to work."] },
+      'journey-5': { progress: 0.85, story: 'story-done', say: ["Most recently he was an AI Quality Engineer at Sigma AI in Purbalingga, making large language models more trustworthy. Now he's back in Bekasi, and open to work."] },
       'builds-1': { progress: 0.3, story: 'builds-2', say: ["He builds free tools. Like ResRescue, a desktop app that rewrites résumés to get past applicant tracking systems."] },
       'builds-2': { progress: 0.5, story: 'builds-3', say: ["And a YouTube Agentic AI Studio that researches, scripts, narrates and uploads videos on its own. 96 stars on GitHub."] },
       'builds-3': { progress: 0.7, story: 'builds-4', say: ["There's TriviaFlux, an AI trivia game, and a Titanic survival predictor that explains its own decisions with SHAP."] },
