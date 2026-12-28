@@ -5,7 +5,9 @@
    Three rules hold the whole page together:
    - one frame: the header and the content share the same left and right edge
    - one band: every page opens with a title band closed by a hairline
-   - one rhythm: panels and cards are placed on a 12-column bento, gaps only */
+   - one rhythm: panels and cards are placed on a 12-column bento, gaps only
+   A fourth lives here too: the header is three groups on one line - brand, tab
+   pills, actions - so the nav never pushes the title off the frame. */
 
 :root {
   --frame: 1600px;      /* beyond this the frame stops growing and centres */
@@ -18,40 +20,10 @@ main {
   padding-inline: max(var(--pad), calc((100% - var(--frame)) / 2));
 }
 
-/* ---- header: brand, then the tabs, both against the left edge ---- */
+/* ---- header: brand, then the tab pills, both against the left edge ---- */
 @media (min-width: 761px) {
-  .topbar { grid-template-columns: auto auto 1fr; gap: 0 26px; }
-  .tabs {
-    height: 100%;
-    padding: 0 0 0 26px;
-    background: none;
-    border: 0;
-    border-left: 1px solid var(--line);
-    border-radius: 0;
-    box-shadow: none;
-  }
-  .tabs a {
-    display: inline-flex;
-    align-items: center;
-    height: 100%;
-    margin-right: 24px;
-    padding: 0;
-    border-radius: 0;
-    color: var(--ink-2);
-    font-size: 13.5px;
-  }
-  .tabs a:last-child { margin-right: 0; }
-  .tabs a:hover:not(.active) { color: var(--ink); }
-  .tabs a.active { color: var(--ink); }
-  .tabs a.active::before { content: none; }
-  .tabs-indicator {
-    top: auto;
-    bottom: -1px;
-    height: 2px;
-    border-radius: 0;
-    background: var(--accent);
-    box-shadow: none;
-  }
+  .topbar { grid-template-columns: auto auto 1fr; gap: 0 22px; }
+  .tabs { margin-left: 6px; }
 }
 
 /* ---- dashboard: a 12-column bento, the scene wide under two halves ---- */
@@ -95,7 +67,7 @@ main {
     grid-column: 2;
     grid-row: 1;
     justify-content: flex-end;
-    max-width: 640px;
+    max-width: 860px;
   }
   .page-head .viewby {
     grid-column: 3;
@@ -215,5 +187,13 @@ main {
 /* ---- standalone pages: a wider measure, the bar pinned ---- */
 .wrap { width: min(1180px, 100% - 2 * var(--pad)); }
 @media (min-width: 761px) {
-  .wrap > .bar { position: sticky; top: 0; z-index: 20; background: var(--bg); }
+  /* the way out of a long page rides as a floating pill, not a plate bolted to
+     the top of the wrap */
+  .wrap > .bar {
+    position: sticky;
+    top: 12px;
+    z-index: 20;
+    padding: 10px 22px;
+    margin-bottom: 24px;
+  }
 }

@@ -36,9 +36,16 @@ node scripts/optimise-images.mjs # re-encode heavy pictures (needs sharp)
   closed by `:has()`), the library stacks two full-width shelves beside a sticky label rail, and a project
   page puts its story on the left and its tags and buttons in a right rail. Placement rules must be scoped
   to their view (`.dash .card-map`, not `.card-map`): the same class names appear on other views.
-- `css/theme.css` is the place for visual changes: it redefines the tokens (`--bg`, `--surface`, `--line`,
-  `--ink*`, `--card`, `--accent`, `--radius`, `--gap`, `--pad`, `--shadow-*`) and overrides component
-  rules. Keep it to tokens, 1px borders and small shadows; add a rule to `style.css` only for structure.
+- `css/theme.css` is the place for visual changes: it redefines the tokens (`--bg`, `--mesh-*`, `--glass*`,
+  `--well`, `--rim`, `--line`, `--ink*`, `--card`, `--accent`, `--butter`, `--radius`, `--gap`, `--pad`,
+  `--shadow-*`) and overrides component rules. Add a rule to `style.css` only for structure.
+- The skin is "calm glass", after the Murmura demo: a warm neutral canvas (`--bg`) with three soft lights
+  behind it (`body::before`, `--mesh-a/b/c` - aqua, butter, sky), panels as white glass (`--glass*`, 1px lit
+  rim `--rim`, one soft shadow), controls as pills (radius 999px, ink fill for the active one), and Urbanist
+  for every face (self-hosted in `fonts/urbanist-var.woff2`; mono is only for figures and coordinates).
+  Two voices of colour: `--accent` pine for links and the active state, `--butter` for the second reading
+  (the far end of the hour dial, `tool-pick`). Glass needs `backdrop-filter` to read as glass; keep it off
+  small chips if a page ever feels slow.
 - The dashboard, the library and the assistant scene size themselves with
   `calc(100dvh - var(--bar) - var(--gap))`, so `main`'s bottom padding must stay `var(--gap)`.
   Side gutters use `var(--pad)` and are free to change.
