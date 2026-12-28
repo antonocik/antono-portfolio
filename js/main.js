@@ -432,7 +432,7 @@
     const RENAMED = { 'case-study': 'library', tools: 'radar' };
     // the head can only describe one page, so the description follows the route
     const ROUTE_META = {
-      dashboard: [`${D.name} · AI Engineer`, 'Antono, AI Engineer in Bekasi, Indonesia, open to work: building LLM systems people can trust. RAG, LLM evaluation and AI agents, 5+ years in AI/ML.'],
+      dashboard: [`${D.name} · AI Engineer`, 'Antono, AI Engineer in Jakarta, Indonesia, open to work: building LLM systems people can trust. RAG, LLM evaluation and AI agents, 5+ years in AI/ML.'],
       projects: [`Projects · ${D.name}`, 'AI and data projects: a 3D AI agent, an offline mobile assistant, an ATS resume optimiser, a data warehouse and an AI tool directory.'],
       library: [`Library · ${D.name}`, 'Case studies and certificates on one shelf: RAG evaluation, multilingual LLMs, QA frameworks, and the certifications behind them.'],
       radar: [`Best AI Tools on the Radar · ${D.name}`, 'What is new in AI this week, the open models trending on Hugging Face, and a searchable directory of thousands of AI tools.'],
