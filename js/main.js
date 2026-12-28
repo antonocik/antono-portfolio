@@ -1477,8 +1477,9 @@
       if (!W || !Hh) return { w: -180, e: 180, n: 85, s: -85 };
       const lons = E.map((e) => e.lon), lats = E.map((e) => e.lat);
       let w = Math.min(...lons), e = Math.max(...lons), s = Math.min(...lats), n = Math.max(...lats);
-      if (e - w < 1) { w -= 1; e += 1; }
-      if (n - s < 1) { s -= 1; n += 1; }
+      // two places in one island would otherwise fill the card with coastline
+      if (e - w < 12) { const c = (w + e) / 2; w = c - 6; e = c + 6; }
+      if (n - s < 8) { const c = (n + s) / 2; n = c + 4; s = c - 4; }
       const head = Hh * 0.09, foot = Hh * 0.17;          // the title strip, the readout
       const k = Math.min((W * 0.78) / (e - w), (Hh - head - foot) / (n - s)); // px per degree, 11% clear either side
       const spanX = W / k, spanY = Hh / k;

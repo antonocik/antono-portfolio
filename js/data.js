@@ -109,12 +109,10 @@ window.PORTFOLIO = {
   },
 
   /* Card 5 — world map. Pins are placed by lat/lon and cycle in order; without mapBounds
-     the map frames itself around them. This box runs from Sindh to the Banda Sea, the
-     story's own ground: Liverpool lies outside it, so it keeps its place in the CV and
-     the list but not a pin here. */
-  mapBounds: { w: 58, e: 130, n: 28.5, s: -16.5 },
+     the map frames itself around them. This box is Java and its neighbours, where both
+     roles are: the MSc in Liverpool keeps its line in the CV but not a pin here. */
+  mapBounds: { w: 99, e: 118, n: -0.8, s: -12.8 },
   experience: [
-    { years: '2015 – 2021', org: 'BE, Electrical, Electronics & Communications Engineering', role: 'GH Raisoni University', place: 'Nagpur, IN', lat: 21.1458, lon: 79.0882 },
     { years: 'Feb 2021 – Jan 2022', org: 'Junior Data Scientist · Zummit Infolabs', role: 'Internship: predictive maintenance ML, TensorFlow, DNNs', place: 'Bekasi, ID', lat: -6.2383, lon: 106.9756 },
     { years: 'Sep 2022 – Sep 2023', org: 'MSc Data Science & AI · University of Liverpool', role: 'Dissertation: Multi-Agent Reinforcement Learning (MARL)', place: 'Liverpool, UK', lat: 53.4084, lon: -2.9916 },
     { years: 'Apr 2024 – 2026', org: 'AI Quality Engineer · Sigma AI', role: 'LLM & Generative AI: RAG auditing, RLHF, LLM QA', place: 'Purbalingga, ID', lat: -7.3881, lon: 109.3639 },
@@ -555,7 +553,7 @@ window.PORTFOLIO = {
           { label: 'Back to the start', to: 'greeting' },
         ],
       },
-      'journey-1': { progress: 0.25, story: 'journey-2', say: ["It started in Nagpur, with a degree in Electrical, Electronics and Communications Engineering at GH Raisoni University."] },
+      'journey-1': { progress: 0.25, story: 'journey-2', say: ["It started in Nagpur, with electronics: signals, embedded systems, the hardware underneath."] },
       'journey-2': { progress: 0.4, story: 'journey-3', say: ["Signals and circuits by day… and a growing obsession with machine learning by night."] },
       'journey-3': { progress: 0.55, story: 'journey-4', say: ["In 2021 he joined Zummit Infolabs in Bekasi as a Junior Data Scientist. His models cut equipment downtime by 15%."] },
       'journey-4': { progress: 0.7, story: 'journey-5', say: ["Then the UK: an MSc in Data Science & AI at the University of Liverpool, with a dissertation on multi-agent reinforcement learning."] },
