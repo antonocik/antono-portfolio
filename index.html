@@ -37,7 +37,7 @@
   <link rel="preload" href="fonts/urbanist-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css?v=2026-12-28c">
+  <link rel="stylesheet" href="css/fonts.css?v=2026-12-28l">
 
   <script type="application/ld+json">
   {
@@ -92,19 +92,20 @@
       var seen = false;
       try { seen = sessionStorage.getItem('arrival') === '1'; } catch (e) {}
       d.classList.add(ronie || calm || handed || seen ? 'no-intro' : 'intro-on');
-      // the theme: a choice once made wins, otherwise the system says
-      var theme = null;
-      try { theme = localStorage.getItem('theme'); } catch (e) {}
-      if (theme !== 'dark' && theme !== 'light') {
-        theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      d.dataset.theme = theme;
+      // the theme: a stored choice wins, otherwise it follows the system
+      var choice = null;
+      try { choice = localStorage.getItem('theme'); } catch (e) {}
+      if (choice !== 'dark' && choice !== 'light') choice = 'auto';
+      d.dataset.themeChoice = choice;
+      d.dataset.theme = choice === 'auto'
+        ? (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        : choice;
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=2026-12-28c">
-  <link rel="stylesheet" href="css/refresh.css?v=2026-12-28c">
-  <link rel="stylesheet" href="css/theme.css?v=2026-12-28c">
-  <link rel="stylesheet" href="css/layout.css?v=2026-12-28c">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-28l">
+  <link rel="stylesheet" href="css/refresh.css?v=2026-12-28l">
+  <link rel="stylesheet" href="css/theme.css?v=2026-12-28l">
+  <link rel="stylesheet" href="css/layout.css?v=2026-12-28l">
   <script type="importmap">
     { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -176,7 +177,7 @@
         <!-- filled from data.js (site.email), so the address is set in one place -->
         <div class="contact" data-contact></div>
         <a class="drawer-cv" href="cv.html">CV / Resume <span aria-hidden="true">↗</span></a>
-        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Theme: light</button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Theme: auto</button>
         <button class="fx-toggle" type="button" data-fx-toggle aria-pressed="true">Pointer effects: on</button>
       </div>
     </div>
@@ -534,10 +535,10 @@
     </div>
   </dialog>
 
-  <script src="js/data.js?v=2026-12-28c"></script>
-  <script src="js/site.js?v=2026-12-28c" defer></script>
-  <script src="js/main.js?v=2026-12-28c" defer></script>
-  <script src="js/ui.js?v=2026-12-28c" defer></script>
-  <script src="js/theme.js?v=2026-12-28c" defer></script>
+  <script src="js/data.js?v=2026-12-28l"></script>
+  <script src="js/site.js?v=2026-12-28l" defer></script>
+  <script src="js/main.js?v=2026-12-28l" defer></script>
+  <script src="js/ui.js?v=2026-12-28l" defer></script>
+  <script src="js/theme.js?v=2026-12-28l" defer></script>
 </body>
 </html>

@@ -160,20 +160,48 @@ footer.foot { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--l
   .bar nav .hide-sm { display: none; }
 }
 
-/* ---- print: the CV becomes the PDF ---- */
+/* ---- print: the CV becomes the PDF, so it has to behave like a document ---- */
 @media print {
-  :root { --ink: #000; --ink-2: #333; --line: rgba(0, 0, 0, .25); }
-  body { background: #fff; font-size: 11.5pt; }
-  .wrap { width: 100%; padding: 0; }
-  .bar nav, .bar .btn, footer.foot, .no-print { display: none !important; }
-  .bar { padding: 0 0 14px; }
-  .card-panel { border: 0; box-shadow: none; padding: 0; background: none; }
-  h1 { font-size: 30pt; }
-  h2 { font-size: 14pt; }
+  :root {
+    --ink: #000; --ink-2: #333; --ink-3: #555; --line: rgba(0, 0, 0, .25);
+    --card: #fff; --on-card: #000; --on-card-2: #333; --well: transparent;
+  }
+  @page { size: A4; margin: 15mm 13mm 14mm; }
+
+  html, body { background: #fff; }
+  /* a viewport-height floor turns into a third, empty page once the paper paginates */
+  body { min-height: 0; overflow: visible; }
+  body { font-size: 10pt; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wrap, main { width: 100%; padding: 0 !important; margin: 0 !important; }
+  .card-panel { margin: 0 !important; }
+
+  /* no chrome on paper: no bar, no buttons, no footer, no theme switch */
+  .bar, footer.foot, .no-print, .theme-btn, .theme-toggle, .fx-toggle, .nav-toggle, .social, .skip-link { display: none !important; }
+  .card-panel { border: 0; border-radius: 0; box-shadow: none; padding: 0; background: none; }
+
+  h1 { font-size: 24pt; line-height: 1.05; letter-spacing: -.02em; }
+  .lede { font-size: 11pt; color: #333; margin-top: 4pt; }
+  h2 { font-size: 12.5pt; margin-bottom: 4pt; break-after: avoid; }
+  .kicker { font-size: 8.5pt; margin-bottom: 2pt; }
+
+  /* a reader of the paper copy cannot click, so the addresses go in words */
   a { color: #000; text-decoration: none; }
-  .cv-section { margin-top: 18pt; break-inside: avoid; }
-  .cv-role { break-inside: avoid; }
-  .cv-skills li { border: 1px solid #999; background: none; }
-  .cv-foot { break-inside: avoid; }
-  @page { margin: 16mm 14mm; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #555; word-break: break-all; }
+
+  .cv-head { gap: 8pt 20pt; }
+  .cv-contact { font-size: 9pt; gap: 0 10pt; margin-bottom: 6pt; }
+  .cv-section { margin-top: 10pt; }
+  .cv-section > h2 { break-after: auto; }
+  .cv-role { grid-template-columns: 104pt 1fr; padding: 5pt 0; break-inside: avoid; }
+  .cv-role .when { font-size: 9pt; color: #555; }
+  .cv-role .where { font-size: 9.5pt; }
+  .cv-skills li { border: 1px solid #999; background: none; padding: 1pt 6pt; font-size: 8.5pt; }
+  .cv-list li { break-inside: avoid; }
+  .cv-list { margin-top: 4pt; }
+  .cv-list li + li { margin-top: 2pt; }
+  /* the foot line would land alone on a third page, so the address joins the contact
+     row at the top instead */
+  .cv-foot { display: none !important; }
+  .cv-contact::after { content: "antonocik.github.io/antono-portfolio"; font-size: 9pt; color: #333; }
+  .small, .muted { color: #444; }
 }

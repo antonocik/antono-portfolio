@@ -125,12 +125,14 @@ function head({ title, description, canonical, image = `${SITE}img/og.png`, json
   <script>
     // the theme before the first paint: a stored choice, else the system's
     (function () {
-      var theme = null;
-      try { theme = localStorage.getItem('theme'); } catch (e) {}
-      if (theme !== 'dark' && theme !== 'light') {
-        theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      document.documentElement.dataset.theme = theme;
+      var choice = null;
+      try { choice = localStorage.getItem('theme'); } catch (e) {}
+      if (choice !== 'dark' && choice !== 'light') choice = 'auto';
+      var d = document.documentElement;
+      d.dataset.themeChoice = choice;
+      d.dataset.theme = choice === 'auto'
+        ? (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        : choice;
     })();
   </script>
   <link rel="stylesheet" href="${base}css/page.css">

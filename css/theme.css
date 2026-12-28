@@ -216,6 +216,29 @@ h1, h2, h3,
 }
 .cv-btn:hover { background: var(--accent); color: var(--accent-ink); transform: none; }
 
+/* When the system asks for less transparency, the glass turns into a solid tint of the
+   same weight and the blur goes away: the layout and the hierarchy stay, per-frame
+   compositing does not. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: #f5f6f3;
+    --glass-2: #fafbf8;
+    --glass-3: #ffffff;
+    --pane: #ffffff;
+    --well: rgba(22, 26, 30, .07);
+  }
+  [data-theme="dark"] {
+    --glass: #171a1e;
+    --glass-2: #1b1f23;
+    --glass-3: #21252a;
+    --pane: #1a1d21;
+  }
+  *, *::before, *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
 /* the theme switch: the icon shown is the mode you get, not the one you are in */
 .theme-btn {
   width: 38px; height: 38px;
