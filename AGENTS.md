@@ -6,7 +6,8 @@ A static portfolio: plain HTML, CSS and ES modules, no framework, no build step 
 
 ```bash
 python3 -m http.server 12000    # serve the site locally
-node scripts/check.mjs          # placeholders, asset and sitemap checks (CI runs this)
+node scripts/check.mjs          # placeholders, assets, sitemap, feed, share cards, weight (CI runs this)
+node scripts/check-links.mjs    # follows every outside link (needs network; monthly in CI)
 node scripts/build-pages.mjs    # cv.html, projects/*, notes/*, notes.html, feed.xml, sitemap.xml, data/pages.json, data/posts.json
 node scripts/pack-data.mjs      # data/catalog.json.gz
 node scripts/refresh-feed.mjs   # data/feed.json from the publishers' feeds (needs network)
@@ -65,3 +66,33 @@ node scripts/optimise-images.mjs # re-encode heavy pictures (needs sharp)
   that attribute.
 - The dark instrument panels (`--card`) carry canvas artwork; do not flatten them to light surfaces.
   The Radar "trending open models" strip is artwork too: it keeps its own hue gradient.
+
+
+## Publishing a change
+
+1. Edit, then `node scripts/version.mjs` if anything under `css/` or `js/` changed, then
+   `node scripts/build-pages.mjs` if `js/data.js` or `data/notes/` changed.
+2. `node scripts/check.mjs` and `node --test scripts/lib/*.test.mjs` must pass.
+3. Look at the change in a browser on `http://localhost:12000` — desktop and a narrow
+   window, light and dark, and the CV through the print dialog (it should be exactly two
+   A4 sheets).
+4. Commit to `site` and push: Pages publishes the branch as it stands, so `git push` is
+   the deploy. There is no build step on the server.
+5. Check the live copy: `curl -s https://antonocik.github.io/antono-portfolio/index.html | grep -o 'v=[0-9a-z-]*' | head`
+   should show the stamp you just built, and the page should render.
+
+
+## What the checks are for
+
+- `scripts/check.mjs` guards what has actually broken here: a placeholder address
+  shipping, a page pointing at a file that is not there, an unstamped asset, a share
+  card pointing at a missing picture, a film loaded before anyone asked for it.
+- `lighthouse.yml` holds the three page shapes (a view, a project page, the CV) to the
+  budgets in `lighthouserc.json`. Local desktop runs at the time of writing: the
+  dashboard scores 89 performance and 96 accessibility, the other two are 100 across the
+  board. The dashboard's remaining accessibility findings are inside the 3D tunnel
+  (touch-target boxes of transformed cards) and two names that include generated text;
+  both need a human eye, not a rule.
+- `check-links.mjs` is the network one. It found two dead links the local checks could
+  not see: a project repository that had gone away and a Streamlit demo that now asks
+  the visitor to log in.

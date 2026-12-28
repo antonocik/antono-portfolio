@@ -137,6 +137,38 @@ for (const file of htmlFiles) {
   if (!fs.existsSync(path.join(ROOT, target))) problems.push(`${file}: og:image ${url} is not on disk`);
 }
 
+/* ---------- 6c. weight: a big file must be one the visitor asks for ---------- */
+
+const WEIGHT_LIMIT = 4 * 1024 * 1024;         // over this, a file has to be on demand
+const MEDIA_BUDGET = 12 * 1024 * 1024;        // everything under media/ together
+const walk = (dir) =>
+  fs.existsSync(path.join(ROOT, dir))
+    ? fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((e) =>
+        e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)])
+    : [];
+
+// videos are declared in js/data.js and drawn from a template in js/main.js, so the
+// rule is checked on both: every declared film counts as on demand, and the template
+// that draws it must keep preload="none" and a poster frame.
+const lazyVideos = new Set(
+  [...read('js/data.js').matchAll(/video:\s*'([^']+)'/g)].map((m) => path.normalize(m[1].split('?')[0])),
+);
+const videoTemplate = (read('js/main.js').match(/<video[^>]*>/g) || []).join(' ');
+if (!/preload="none"/.test(videoTemplate)) problems.push('js/main.js: the video template lost preload="none"');
+if (!/poster="\$\{/.test(videoTemplate)) problems.push('js/main.js: the video template lost its poster frame');
+
+let media = 0;
+for (const file of walk('media')) {
+  const { size } = fs.statSync(path.join(ROOT, file));
+  media += size;
+  if (size > WEIGHT_LIMIT && !lazyVideos.has(path.normalize(file))) {
+    problems.push(`${file} is ${(size / 1024 / 1024).toFixed(1)} MB and is not held back until asked for`);
+  }
+}
+if (media > MEDIA_BUDGET) {
+  problems.push(`media/ carries ${(media / 1024 / 1024).toFixed(1)} MB; the budget is 12 MB`);
+}
+
 /* ---------- 7. the skin is stamped, and the offline shell carries it ---------- */
 
 const indexSrc = read('index.html');
