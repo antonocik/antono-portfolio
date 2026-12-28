@@ -98,7 +98,7 @@ function head({ title, description, canonical, image = `${SITE}img/og.png`, json
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e9edf5">
+  <meta name="theme-color" content="#f5f6f8">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="author" content="${esc(D.name)}">
@@ -122,7 +122,8 @@ function head({ title, description, canonical, image = `${SITE}img/og.png`, json
   <link rel="preload" href="${base}fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${base}fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${base}css/fonts.css">
-  <link rel="stylesheet" href="${base}css/page.css">${ld}
+  <link rel="stylesheet" href="${base}css/page.css">
+  <link rel="stylesheet" href="${base}css/theme.css">${ld}
 </head>`;
 }
 
