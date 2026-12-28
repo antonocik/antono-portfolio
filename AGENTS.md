@@ -49,5 +49,16 @@ node scripts/optimise-images.mjs # re-encode heavy pictures (needs sharp)
 - The dashboard, the library and the assistant scene size themselves with
   `calc(100dvh - var(--bar) - var(--gap))`, so `main`'s bottom padding must stay `var(--gap)`.
   Side gutters use `var(--pad)` and are free to change.
+- Two themes, one recipe: `[data-theme="dark"]` in `css/theme.css` only re-points the tokens (night canvas,
+  deep wash, 5-13% white glass, `--fill`/`--on-fill` inverting the ink pill, pine lifted for a dark ground).
+  A component that reads correctly in light should need no dark rule; if it does, it is because it hardcoded
+  a colour, so give it a token instead.
+- Three surface tokens, in order of how much they have to hide: `--glass*` (things you only glance at),
+  `--pane` (things that carry type over other content: the dialog, the drawer, the assistant panel, the
+  standalone pages' card; solid in the dark), and `--card` (the instrument panels that carry artwork).
+- The theme is decided before the first paint by an inline script in both `index.html` and the template in
+  `scripts/build-pages.mjs` (stored choice, else `prefers-color-scheme`); `js/theme.js` owns the switches
+  (`[data-theme-toggle]`) and keeps the `theme-color` meta in step. Add a switch anywhere by giving a button
+  that attribute.
 - The dark instrument panels (`--card`) carry canvas artwork; do not flatten them to light surfaces.
   The Radar "trending open models" strip is artwork too: it keeps its own hue gradient.

@@ -21,6 +21,8 @@
   --glass: rgba(255, 255, 255, .5);
   --glass-2: rgba(255, 255, 255, .72);
   --glass-3: rgba(255, 255, 255, .9);
+  /* panes carry type over other content, so they stay nearly solid */
+  --pane: rgba(255, 255, 255, .86);
   --surface: var(--glass-2);
   --surface-2: var(--glass);
   --well: rgba(22, 26, 30, .06);
@@ -33,6 +35,10 @@
   --ink: #16191d;
   --ink-2: #5f6468;
   --ink-3: #8d9291;
+
+  /* the ink pill: fill and the ink that sits on it (flips in the dark) */
+  --fill: #16191d;
+  --on-fill: #fbfcfa;
 
   /* the instrument panels stay dark: they carry the canvas artwork */
   --card: #191b1e;
@@ -70,6 +76,56 @@
   --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --ease: cubic-bezier(.2, .8, .2, 1);
 }
+
+/* ---- dark: the same recipe on a night ground ------------------------------
+   The canvas goes to near-black, the wash becomes three deep lights, glass
+   turns into a 5-12% white film, and the ink pill inverts (a light pill with
+   dark ink on it) so the active state still reads. The instrument panels lift
+   one step above the canvas instead of sinking below it. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #101214;
+  --mesh-a: #0d3a33;      /* aqua, deep */
+  --mesh-b: #3b2d14;      /* butter, deep */
+  --mesh-c: #0e2a42;      /* sky, deep */
+
+  --glass: rgba(255, 255, 255, .05);
+  --glass-2: rgba(255, 255, 255, .09);
+  --glass-3: rgba(255, 255, 255, .13);
+  --pane: #1a1d21;
+  --well: rgba(255, 255, 255, .07);
+  --rim: rgba(255, 255, 255, .09);
+
+  --line: rgba(255, 255, 255, .11);
+  --line-strong: rgba(255, 255, 255, .22);
+
+  --ink: #eef0ee;
+  --ink-2: #a6abaa;
+  --ink-3: #8a908f;
+
+  --fill: #eef0ee;
+  --on-fill: #101214;
+
+  --card: #191b1f;
+  --card-line: rgba(255, 255, 255, .1);
+
+  --accent: #74d6bb;      /* pine, lifted for a dark ground */
+  --accent-ink: #0d1512;
+  --accent-dark: #11745a;
+  --accent-2: #f2c76a;
+  --accent-2-ink: #16191d;
+  --butter: #f2c76a;
+
+  --shadow-sm: inset 0 1px 0 rgba(255, 255, 255, .06), 0 1px 2px rgba(0, 0, 0, .45);
+  --shadow-md: inset 0 1px 0 rgba(255, 255, 255, .07), 0 18px 38px -26px rgba(0, 0, 0, .9);
+  --shadow-lg: inset 0 1px 0 rgba(255, 255, 255, .06), 0 24px 60px -18px rgba(0, 0, 0, .8), 0 2px 6px rgba(0, 0, 0, .5);
+}
+
+/* the butter pill is the one place the second voice carries the fill: on ink it
+   can only be the type, on a night ground it takes over the pill */
+[data-theme="dark"] .tool-pick { background: var(--butter); color: var(--accent-2-ink); }
+[data-theme="dark"] .modal-link.alt { color: var(--accent-2-ink); }
 
 /* ---- base ---- */
 html { background: var(--bg); }
@@ -142,11 +198,11 @@ h1, h2, h3,
   transition: color .25s var(--ease);
 }
 .tabs a:hover:not(.active) { color: var(--ink); }
-.tabs a.active { color: var(--accent-ink); }
+.tabs a.active { color: var(--on-fill); }
 .tabs a.active::before { display: none; }
 .tabs-indicator {
   top: 4px; bottom: 4px;
-  background: var(--ink);
+  background: var(--fill);
   border-radius: 999px;
   box-shadow: none;
 }
@@ -154,11 +210,36 @@ h1, h2, h3,
 .cv-btn {
   height: 38px; padding: 0 18px;
   border-radius: 999px;
-  background: var(--ink);
+  background: var(--fill);
   font-family: var(--sans); font-size: 13.5px; font-weight: 600; letter-spacing: -.01em;
-  color: #fff;
+  color: var(--on-fill);
 }
-.cv-btn:hover { background: var(--accent); transform: none; }
+.cv-btn:hover { background: var(--accent); color: var(--accent-ink); transform: none; }
+
+/* the theme switch: the icon shown is the mode you get, not the one you are in */
+.theme-btn {
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  border-radius: 999px;
+  background: var(--glass-2);
+  border: 1px solid var(--rim);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink-2);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  transition: color .25s var(--ease), background .25s var(--ease);
+}
+.theme-btn:hover { color: var(--ink); background: var(--glass-3); }
+.theme-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.theme-btn .i-sun { display: none; }
+[data-theme="dark"] .theme-btn .i-sun { display: block; }
+[data-theme="dark"] .theme-btn .i-moon { display: none; }
+.theme-toggle {
+  border: 0; background: none; padding: 0; margin: 0;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink-2); cursor: pointer; text-align: left;
+}
+.theme-toggle:hover { color: var(--accent); }
 
 /* round glass buttons: the links cluster and the phone menu */
 .social-btn, .social-links, .nav-toggle {
@@ -170,14 +251,14 @@ h1, h2, h3,
 .social { height: 38px; }
 .social-btn { width: 44px; height: 38px; margin-right: 6px; color: var(--ink); }
 .social-btn:active { box-shadow: var(--shadow-sm); }
-.social.open .social-btn { background: var(--ink); color: #fff; box-shadow: none; }
+.social.open .social-btn { background: var(--fill); color: var(--on-fill); box-shadow: none; }
 .social-links { height: 38px; clip-path: inset(6px 6px 6px calc(100% - 52px) round 999px); }
 .social.open .social-links { clip-path: inset(-18px -40px -56px -40px round 22px); }
 .social-links a:hover { box-shadow: none; background: var(--glass-3); color: var(--ink); }
 .nav-toggle { width: 44px; height: 38px; }
 
 /* ---- mobile drawer ---- */
-.nav-drawer-inner { background: var(--glass-3); border-left: 1px solid var(--line); box-shadow: var(--shadow-lg); backdrop-filter: blur(24px) saturate(140%); }
+.nav-drawer-inner { background: var(--pane); border-left: 1px solid var(--line); box-shadow: var(--shadow-lg); backdrop-filter: blur(24px) saturate(140%); }
 .nav-drawer-links a { font-size: clamp(26px, 7vw, 32px); letter-spacing: -.03em; border-bottom-color: var(--line); padding: 14px 0; }
 .nav-drawer-links a:hover, .nav-drawer-links a:focus-visible, .nav-drawer-links a.active { color: var(--accent); }
 .nav-drawer-links a span { color: var(--ink-3); }
@@ -234,8 +315,8 @@ main { padding: 0 var(--pad) var(--gap); }
 }
 .chip:hover { background: var(--glass-3); border-color: var(--rim); color: var(--ink); transform: none; }
 .chip b { background: var(--well); color: var(--ink-2); font-size: 11px; padding: 1px 7px; border-radius: 999px; }
-.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: none; }
-.chip[aria-pressed="true"] b { background: rgba(255, 255, 255, .16); color: #fff; }
+.chip[aria-pressed="true"] { background: var(--fill); border-color: var(--fill); color: var(--on-fill); box-shadow: none; }
+.chip[aria-pressed="true"] b { background: color-mix(in srgb, var(--on-fill) 16%, transparent); color: var(--on-fill); }
 .viewby { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
 .viewby button[aria-pressed="true"] { background: var(--glass-3); box-shadow: 0 0 0 1px var(--line); }
 
@@ -259,7 +340,7 @@ main { padding: 0 var(--pad) var(--gap); }
 .pcard-top { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
 .pcard-bot h3 { font-size: 20px; letter-spacing: -.022em; }
 .discover {
-  background: var(--ink); color: #fff;
+  background: var(--fill); color: var(--on-fill);
   font-size: 13px; font-weight: 600;
   border-radius: 999px;
 }
@@ -296,14 +377,14 @@ main { padding: 0 var(--pad) var(--gap); }
 }
 .tl-search { border-radius: 999px; background: var(--glass-2); border: 1px solid var(--rim); box-shadow: var(--shadow-sm); }
 .tl-pill { border-radius: 999px; border-color: var(--rim); color: var(--ink-2); }
-.tl-pill:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.tl-pill:hover { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
 /* the model strip keeps its own hue wash: it is artwork, not chrome */
 .tl-model { border-radius: var(--r-tile); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
 .tl-model:hover, .tl-model:focus-visible { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), var(--shadow-md); }
 .tl-view-t { font-size: 16px; font-weight: 600; letter-spacing: -.022em; }
 .tl-views button { background: var(--glass-2); border: 1px solid var(--rim); border-radius: var(--radius-sm); box-shadow: none; }
 .tl-views button:hover { border-color: var(--line-strong); box-shadow: none; }
-.tl-views button[aria-selected="true"] { border-color: var(--ink); box-shadow: none; }
+.tl-views button[aria-selected="true"] { border-color: var(--ink-3); box-shadow: none; }
 .tl-views button[aria-selected="true"] .tl-view-t { color: var(--ink); }
 .tl-kicker, .tool-back-kicker { color: var(--accent); font-family: var(--sans); font-weight: 600; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
 .tool-pick { background: var(--ink); color: var(--butter); }
@@ -312,13 +393,14 @@ main { padding: 0 var(--pad) var(--gap); }
 .rai-panel {
   border-radius: var(--radius);
   border: 1px solid var(--rim);
-  background: var(--glass-3);
+  background: var(--pane);
   box-shadow: var(--shadow-lg);
   backdrop-filter: blur(22px) saturate(140%);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
 }
 .rai-wake { border-radius: 999px; box-shadow: var(--shadow-sm); }
-.modal-inner { border-radius: var(--radius); border: 1px solid var(--rim); box-shadow: var(--shadow-lg); }
+.modal, .modal.fly[open] .modal-inner { background: var(--pane); }
+.modal-inner { border-radius: var(--radius); border: 1px solid var(--rim); box-shadow: var(--shadow-lg); background: var(--pane); }
 .modal-close {
   top: 16px; right: 16px; width: 34px; height: 34px;
   border-radius: 999px;
@@ -332,11 +414,11 @@ main { padding: 0 var(--pad) var(--gap); }
   display: inline-flex; align-items: center; gap: 6px;
   height: 40px; padding: 0 18px;
   border-radius: 999px;
-  background: var(--ink); color: #fff;
+  background: var(--fill); color: var(--on-fill);
   font-size: 13.5px; font-weight: 600;
   box-shadow: none;
 }
-.modal-link:hover { background: color-mix(in srgb, var(--ink) 86%, #fff); text-decoration: none; }
+.modal-link:hover { background: color-mix(in srgb, var(--fill) 86%, var(--bg)); text-decoration: none; }
 .modal-link.alt { background: var(--butter); color: var(--accent-2-ink); }
 .modal-link + .modal-link { margin-top: 0; }
 .tags span { background: var(--well); color: var(--ink-2); font-size: 12px; border-radius: 999px; padding: 3px 10px; }
@@ -357,7 +439,24 @@ main { padding: 0 var(--pad) var(--gap); }
 .trait:hover .trait-icon { background: rgba(255, 255, 255, .1); }
 .trait:hover .trait-tags span { background: transparent; color: var(--on-card-2); box-shadow: 0 0 0 1px rgba(255, 255, 255, .18); }
 .persona-face.card, .card-map-profile { border: 1px solid var(--rim); }
+.persona-face { box-shadow: var(--shadow-sm); }
 .persona-back { box-shadow: var(--shadow-sm); }
+/* the persona card keeps its paper identity, so its ink stays dark in both themes */
+.id-card { background: #f5f6f3; color: #16191d; box-shadow: inset 0 0 0 1px rgba(22, 26, 30, .07); }
+.id-role { color: #5f6468; }
+
+.hl {
+  background: var(--glass-2);
+  border: 1px solid var(--rim);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+}
+.hl-shape { background: var(--well); box-shadow: none; }
+.hl-shape svg { fill: var(--ink); }
+.hl h3 { font-weight: 600; letter-spacing: -.018em; }
+.hl p:not(.hl-sub) { color: var(--ink-2); }
+.hl-sub { color: var(--ink-3); }
 .id-photo { border-radius: var(--r-tile); }
 .highlights li { border-color: var(--line); }
 
@@ -372,8 +471,7 @@ main { padding: 0 var(--pad) var(--gap); }
   border-radius: 999px;
   font-family: var(--sans); font-size: 13.5px; font-weight: 600; letter-spacing: -.01em; text-transform: none;
 }
-.bar .btn { background: var(--ink); }
-.actions .btn { background: var(--ink); }
+.bar .btn, .actions .btn { background: var(--fill); color: var(--on-fill); }
 .actions .btn.ghost { border: 1px solid var(--rim); background: var(--glass-2); box-shadow: var(--shadow-sm); color: var(--ink); }
 .actions .btn.ghost:hover { border-color: var(--line-strong); color: var(--ink); }
 
@@ -386,7 +484,7 @@ h3 { font-size: 16px; line-height: 1.4; letter-spacing: -.012em; }
 }
 .lede { font-size: 17px; line-height: 1.6; color: var(--ink-2); margin: 12px 0 0; }
 .card-panel {
-  background: var(--glass-2);
+  background: var(--pane);
   border: 1px solid var(--rim);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
@@ -444,7 +542,7 @@ footer.foot { border-top: 1px solid var(--line); color: var(--ink-3); }
 /* the standalone bar rides on the wash, so it blurs what passes under it */
 @media (min-width: 761px) {
   .wrap > .bar {
-    background: color-mix(in srgb, #fff 74%, transparent);
+    background: var(--pane);
     border: 1px solid var(--rim);
     border-bottom: 1px solid var(--rim);
     border-radius: 999px;
@@ -463,6 +561,10 @@ footer.foot { border-top: 1px solid var(--line); color: var(--ink-3); }
 }
 
 @media print {
+  html[data-theme="dark"] {
+    --ink: #16191d; --ink-2: #4a4f52; --ink-3: #6b7071;
+    --line: rgba(0, 0, 0, .15); --fill: #16191d; --on-fill: #fff;
+  }
   html, body { background: #fff; }
   body::before { display: none; }
   .card-panel { border: 0; box-shadow: none; padding: 0; background: #fff; backdrop-filter: none; }
