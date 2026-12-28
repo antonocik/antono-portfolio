@@ -36,8 +36,9 @@ main {
   .dash .card-hello { grid-column: span 4; }
   .dash .card-time { grid-column: span 3; }
   .dash .card-skills { grid-column: span 5; }
-  .dash .card-tunnel { grid-column: span 7; }
-  .dash .card-map { grid-column: span 5; }
+  .dash .card-tunnel { grid-column: span 5; }
+  .dash .card-jukebox { grid-column: span 3; }
+  .dash .card-map { grid-column: span 4; }
 }
 /* narrow laptops: three panels need more than a third each, so the skill matrix
    takes half the row and the other two share what is left */

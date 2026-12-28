@@ -43,6 +43,9 @@ node scripts/optimise-images.mjs # re-encode heavy pictures (needs sharp)
 - `css/theme.css` is the place for visual changes: it redefines the tokens (`--bg`, `--mesh-*`, `--glass*`,
   `--well`, `--rim`, `--line`, `--ink*`, `--card`, `--accent`, `--butter`, `--radius`, `--gap`, `--pad`,
   `--shadow-*`) and overrides component rules. Add a rule to `style.css` only for structure.
+- `a.card` in `css/refresh.css` sets `display: block` at one class more than a bare `.card-*` rule, and
+  loads after `style.css`, so a card that lays itself out another way (the jukebox card is a grid) has to
+  outrank it — `.dash .card-jukebox`, not `.card-jukebox`.
 - The skin is "calm glass", after the Murmura demo: a warm neutral canvas (`--bg`) with three soft lights
   behind it (`body::before`, `--mesh-a/b/c` - aqua, butter, sky), panels as white glass (`--glass*`, 1px lit
   rim `--rim`, one soft shadow), controls as pills (radius 999px, ink fill for the active one), and Urbanist

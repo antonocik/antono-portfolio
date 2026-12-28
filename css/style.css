@@ -257,6 +257,7 @@ main { padding: 0 var(--gap) var(--gap); }
 .dash .card:nth-child(3) { animation-delay: 100ms; }
 .dash .card:nth-child(4) { animation-delay: 150ms; }
 .dash .card:nth-child(5) { animation-delay: 200ms; }
+.dash .card:nth-child(6) { animation-delay: 250ms; }
 
 .card-label {
   position: absolute; top: 14px; left: 16px; z-index: 4;
@@ -513,6 +514,22 @@ main { padding: 0 var(--gap) var(--gap); }
 .map-info span:last-child { font-size: 12px; color: #a9a9a9; }
 .map-info.swap { animation: swap .5s var(--ease); }
 @keyframes swap { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---- Jukebox: a record already turning, and the door to the room it plays in ---- */
+/* (.dash here to outrank the `a.card` display in refresh.css) */
+.dash .card-jukebox { display: grid; grid-template-rows: minmax(0, 1fr) auto; text-decoration: none; color: inherit; }
+.jb { display: grid; place-items: center; min-height: 0; padding: 46px 22px 0; }
+.jb-disc { display: block; width: min(100%, 238px); max-height: 100%; aspect-ratio: 1; }
+.jb-turn { transform-origin: 100px 100px; animation: jb-turn 16s linear infinite; }
+@keyframes jb-turn { to { transform: rotate(1turn); } }
+.jb-foot { display: grid; justify-items: start; gap: 12px; padding: 14px 22px 20px; }
+.jb-copy { margin: 0; font-size: 12.5px; line-height: 1.5; }
+.jb-play {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 13px; border-radius: 999px;
+  font-size: 12px; font-weight: 500; transition: background .3s, color .3s;
+}
+.jb-play svg { width: 12px; height: 12px; transition: transform .35s var(--ease); }
+.card-jukebox:hover .jb-play svg, .card-jukebox:focus-visible .jb-play svg { transform: translate(2px, -2px); }
 
 /* ---- Cards that link to another page ---- */
 [data-link] { cursor: pointer; }
@@ -1486,11 +1503,19 @@ main { padding: 0 var(--gap) var(--gap); }
   .lib-col + .lib-col .lib-title { text-align: left; }   /* stacked: both titles on the left */
   .dash { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; height: auto; min-height: 0; }
   .dash .card-hello, .dash .card-time { grid-column: span 1; height: 380px; }
-  .dash .card-skills, .dash .card-tunnel, .dash .card-map { grid-column: 1 / -1; }
+  .dash .card-skills, .dash .card-tunnel, .dash .card-map, .dash .card-jukebox { grid-column: 1 / -1; }
   .dash .card-skills { min-height: 380px; }
   .dash .card-tunnel { height: 480px; }
   .dash .card-map { height: 460px; }
+  .dash .card-jukebox { min-height: 330px; }
 
+}
+/* the jukebox card is full width here, so the record takes one side and the way in the other */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .dash .card-jukebox { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: minmax(0, 1fr); min-height: 0; height: 300px; }
+  .dash .card-jukebox .jb { grid-column: 1; padding: 44px 0 16px 22px; }
+  .dash .card-jukebox .jb-foot { grid-column: 2; align-content: center; padding: 44px 30px 20px 8px; }
+  .dash .card-jukebox .jb-copy { max-width: 40ch; font-size: 14px; }
 }
 @media (max-width: 760px) {
   :root { --pad: 16px; }

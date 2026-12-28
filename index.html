@@ -37,7 +37,7 @@
   <link rel="preload" href="fonts/urbanist-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css?v=2026-12-29e">
+  <link rel="stylesheet" href="css/fonts.css?v=2026-12-28a">
 
   <script type="application/ld+json">
   {
@@ -102,10 +102,10 @@
         : choice;
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=2026-12-29e">
-  <link rel="stylesheet" href="css/refresh.css?v=2026-12-29e">
-  <link rel="stylesheet" href="css/theme.css?v=2026-12-29e">
-  <link rel="stylesheet" href="css/layout.css?v=2026-12-29e">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-28a">
+  <link rel="stylesheet" href="css/refresh.css?v=2026-12-28a">
+  <link rel="stylesheet" href="css/theme.css?v=2026-12-28a">
+  <link rel="stylesheet" href="css/layout.css?v=2026-12-28a">
   <script type="importmap">
     { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -251,6 +251,47 @@
           </div>
           <div class="tunnel-tag" id="tunnel-tag" aria-hidden="true"></div>
         </div>
+
+        <a class="card card-jukebox" id="card-jukebox" href="https://antonocik.github.io/jukebox/" target="_blank" rel="noopener">
+          <div class="card-label">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor"/><circle cx="8" cy="8" r="2.1" fill="none" stroke="currentColor"/><circle cx="8" cy="8" r=".8" fill="currentColor"/></svg>
+            <span>Jukebox</span>
+          </div>
+          <div class="jb" aria-hidden="true">
+            <svg class="jb-disc" viewBox="0 0 200 200">
+              <defs>
+                <radialGradient id="jb-wax" cx="50%" cy="42%" r="62%">
+                  <stop offset="0" stop-color="#25282e"/>
+                  <stop offset=".6" stop-color="#14161a"/>
+                  <stop offset="1" stop-color="#0b0c0e"/>
+                </radialGradient>
+                <linearGradient id="jb-light" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset=".16" stop-color="#fff" stop-opacity="0"/>
+                  <stop offset=".44" stop-color="#fff" stop-opacity=".12"/>
+                  <stop offset=".64" stop-color="#fff" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g class="jb-turn">
+                <circle cx="100" cy="100" r="98" fill="url(#jb-wax)"/>
+                <g fill="none" stroke="#fff" stroke-opacity=".04">
+                  <circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="86"/><circle cx="100" cy="100" r="80"/>
+                  <circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="68"/><circle cx="100" cy="100" r="62"/>
+                  <circle cx="100" cy="100" r="56"/><circle cx="100" cy="100" r="50"/><circle cx="100" cy="100" r="44"/>
+                </g>
+                <circle class="jb-label" cx="100" cy="100" r="34"/>
+                <path d="M100 100h33a33 33 0 0 0-8-19.8Z" fill="#14161a" opacity=".3"/>
+                <circle cx="100" cy="100" r="3.2" fill="#0b0c0e"/>
+              </g>
+              <circle cx="100" cy="100" r="98" fill="url(#jb-light)"/>
+            </svg>
+          </div>
+          <div class="jb-foot">
+            <p class="jb-copy">Pick a record: the needle drops, the platter turns, and a small city rises out of the groove.</p>
+            <span class="jb-play">Play the jukebox
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 10.4 10.4 5.6M6.4 5.6h4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </a>
 
         <div class="card card-map" id="card-map" data-link="#profile">
           <div class="card-label">
@@ -540,10 +581,10 @@
     </div>
   </dialog>
 
-  <script src="js/data.js?v=2026-12-29e"></script>
-  <script src="js/site.js?v=2026-12-29e" defer></script>
-  <script src="js/main.js?v=2026-12-29e" defer></script>
-  <script src="js/ui.js?v=2026-12-29e" defer></script>
-  <script src="js/theme.js?v=2026-12-29e" defer></script>
+  <script src="js/data.js?v=2026-12-28a"></script>
+  <script src="js/site.js?v=2026-12-28a" defer></script>
+  <script src="js/main.js?v=2026-12-28a" defer></script>
+  <script src="js/ui.js?v=2026-12-28a" defer></script>
+  <script src="js/theme.js?v=2026-12-28a" defer></script>
 </body>
 </html>
