@@ -1658,7 +1658,7 @@ const TOPIC_ICONS = [
   [/e-?mail|contact|reach (him|out)|get in touch/i, 'mail'], [/hire|hiring|job|recruit|career|work(s|ed|ing)? (at|for)|Sigma/i, 'briefcase'],
   [/MSc|degree|universit|studied|education|dissertation|graduat/i, 'cap'], [/YouTube|video|channel/i, 'play'],
   [/project|built|builds|app\b|GitHub|open.source|tool/i, 'code'], [/Purbalingga|Bekasi|Liverpool|based in|lives? in/i, 'pin'],
-  [/Bahasa|Indonesian|bilingual|languages?|speaks/i, 'speech'], [/certif|award|BNSP|Dicoding|trophy/i, 'trophy'],
+  [/Bahasa|Indonesian|bilingual|languages?|speaks/i, 'speech'], [/certif|award|Dicoding|DTS|Digital Talent|Kominfo|trophy/i, 'trophy'],
   [/%|accuracy|consisten|dashboard|Power BI|data/i, 'chart'], [/RAG|LLM|RLHF|model|neural|\bAI\b/i, 'chip'],
   [/don.t know|not sure|no idea/i, 'question'],
 ];
@@ -2496,7 +2496,7 @@ function moveFor(question, reply) {
   if (/\byou(.re| are)\b.*\b(cute|adorable|funny|hilarious|smart|great|cool|awesome|amazing|nice)\b/i.test(question)) return 'scratch';
   if (/don.t know|not sure|no information|don.t have/i.test(reply)) return 'shake';
   if (/project|built|builds|YouTube|ResRescue|TriviaFlux|Interdimensional/i.test(reply)) return 'present';
-  if (/certif|award|BNSP|Dicoding|\d+%/i.test(reply)) return 'flex';
+  if (/certif|award|Dicoding|DTS|Digital Talent|Kominfo|\d+%/i.test(reply)) return 'flex';
   return Math.random() < 0.5 ? 'nod' : null;
 }
 
