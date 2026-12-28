@@ -164,6 +164,9 @@ main { padding: 0 var(--pad) var(--gap); }
 .hello-title { font-size: clamp(38px, 3.6vw, 56px); line-height: .98; letter-spacing: -.035em; }
 .hello-title span { color: #838d9f; }
 .time-big, .dial-num { font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+/* the dial's two captions are the smallest type on the page; at 9px they read as grain */
+.time-end b { font-size: 16px; color: #f2f3f5; }
+.time-end span { font-size: 10px; line-height: 1.45; color: #9aa1ac; }
 
 /* ---- page heads (projects, library, radar) ---- */
 .page-head { padding: 30px 4px 20px; gap: 14px 20px; }

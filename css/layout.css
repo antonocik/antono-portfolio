@@ -58,7 +58,8 @@ main {
 @media (min-width: 1181px) {
   .dash {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: minmax(270px, 38fr) minmax(360px, 62fr);
+    /* the skill matrix needs ~360px before its lists clip, the scene and the map ~340 */
+    grid-template-rows: minmax(360px, 44fr) minmax(340px, 56fr);
   }
   .dash .card-hello { grid-column: span 4; }
   .dash .card-time { grid-column: span 3; }
@@ -66,6 +67,17 @@ main {
   .dash .card-tunnel { grid-column: span 7; }
   .dash .card-map { grid-column: span 5; }
 }
+/* narrow laptops: three panels need more than a third each, so the skill matrix
+   takes half the row and the other two share what is left */
+@media (min-width: 1181px) and (max-width: 1460px) {
+  .dash .card-hello { grid-column: span 3; }
+  .dash .card-time { grid-column: span 3; }
+  .dash .card-skills { grid-column: span 6; }
+}
+/* the two cities sit on the card's bottom edge: give the last line of
+   coordinates room to clear it */
+.dash .card-time { padding-bottom: 18px; }
+.dash .time-ends { margin-top: 10px; }
 
 /* ---- page band: the title on the left, what controls the page on the right ---- */
 @media (min-width: 761px) {
