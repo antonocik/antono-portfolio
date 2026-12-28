@@ -109,6 +109,8 @@ main {
 /* ---- projects: three to a row, and the last row closes instead of leaving a hole ---- */
 .pgrid .pcard { grid-column: span var(--span, 2); }
 .pgrid:has(> .pcard:last-child:nth-child(3n + 2)) > .pcard:nth-last-child(-n + 2) { grid-column: span 3; }
+/* the widened pair keeps the row's height: a wider frame, not a taller picture */
+.pgrid:has(> .pcard:last-child:nth-child(3n + 2)) > .pcard:nth-last-child(-n + 2) .pcard-media { aspect-ratio: 21 / 9; }
 .pgrid:has(> .pcard:last-child:nth-child(3n + 1)) > .pcard:last-child { grid-column: span 6; }
 .pgrid > .pcard:last-child:nth-child(3n + 1) .pcard-media { aspect-ratio: 21 / 8; }
 /* tablets get two to a row, an odd count closed by a full-width card */
@@ -141,12 +143,19 @@ main {
   }
   .lib-col + .lib-col .lib-title { text-align: left; }
   .lib-col:first-child .lib-card { height: clamp(340px, 48vh, 500px); }
-  .lib-col + .lib-col .lib-card { height: clamp(300px, 36vh, 400px); }
-  /* the certificates lie two rows deep, so they size for two, not three */
-  .lib .shelf-certs { --bw: min(clamp(96px, 15cqw, 190px), calc((100cqh - 44px) / 2.9)); }
+  /* five case studies across a full-width shelf: the books grow to carry the row */
+  .lib-col:first-child .shelf { --bw: min(clamp(140px, 20cqw, 300px), calc((100cqh - 80px) / 1.5)); }
+  .lib-col + .lib-col .lib-card { height: clamp(320px, 40vh, 440px); }
+  /* the certificates share the full-width shelf, so they stand in one line of eight */
+  .lib .shelf-certs {
+    --bw: min(clamp(110px, 13cqw, 190px), calc((100cqw - 90px) / 7));
+    flex-wrap: nowrap;
+    justify-content: center;
+    padding-inline: 36px;
+  }
+  .lib .shelf-certs .shelf-break { display: none; }
   /* the books stand from the left edge, in line with the label that names them */
   .lib .shelf { justify-content: flex-start; padding-inline: 36px; }
-  .lib .shelf-certs { justify-content: flex-start; }
 }
 
 /* ---- radar: the lead story takes the wider half ---- */
