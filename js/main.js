@@ -959,12 +959,11 @@
     const cats = [...new Set(P.map((p) => p.category).filter(Boolean))];
     const catColor = (c) => CAT_COLORS[Math.max(0, cats.indexOf(c)) % CAT_COLORS.length];
     const TOUCH_ONLY = matchMedia('(hover: none)');
-    // the card being looked at (hovered, focused or touched): it slows right down and gets its name tag
+    // the card being looked at (hovered or touched): it slows right down and gets its name tag
     // Which card that is is worked out every frame (see pick() in the frame loop): the one under the mouse — the cards
-    // glide under a resting pointer, which never fires a hover, so it's a hit test, not pointerenter — else the one
-    // focused from the keyboard, else, with no pointer on the card, a showcase: every few seconds one nearby card is
-    // picked out by itself
-    let held = 0, tagged = null, focused = null, shown = null, shownFor = 0, px = -1, py = -1;
+    // glide under a resting pointer, which never fires a hover, so it's a hit test, not pointerenter — else, with no
+    // pointer on the card, a showcase: every few seconds one nearby card is picked out by itself
+    let held = 0, tagged = null, shown = null, shownFor = 0, px = -1, py = -1;
     const tag = $('#tunnel-tag');
     const byEl = new Map();
     // The tag never slides from one card to another (it would cross the chat): the old one fades out, and the new one
@@ -1011,9 +1010,8 @@
       if (px >= 0) {
         shown = null; shownFor = 2600;                 // (the showcase comes back soon after the mouse leaves)
         const t = document.elementFromPoint(px, py)?.closest('.tcard');
-        return (t && byEl.get(t)) || focused;
+        return (t && byEl.get(t)) || null;
       }
-      if (focused) return focused;
       shownFor += dt;
       if (!shown || shownFor > 3800 || shown.d < 60) { shownFor = 0; shown = showcase(); }
       return shown;
@@ -1076,18 +1074,16 @@
     };
     // the tunnel's own pictures when a project has them (see tunnelImage in data.js)
     const tunnelPic = (p) => (p.tunnelImage ? { ...p, image: p.tunnelImage, imageMobile: p.tunnelImageMobile || p.tunnelImage } : p);
-    const seen = new Set();
     for (let i = 0; i < N; i++) {
       const p = P[i % P.length];
       const side = sides[i % 4];
-      const el = document.createElement('button');
-      el.type = 'button';
+      // the tunnel is a moving picture of the work: the cards shrink to a few pixels as they
+      // recede, so they are clickable for a mouse but are not controls to tab to or read out.
+      // The Projects view below lists the same projects as real links, and this card carries one.
+      const el = document.createElement('div');
       el.className = 'tcard';
       el.style.setProperty('--cat', catColor(p.category));
       el.innerHTML = `<div class="tcard-in">${thumb(tunnelPic(p))}</div><span class="tcard-shade"></span>`;
-      // each project floats by several times; only its first copy is a stop for the keyboard and screen readers
-      if (seen.has(p)) { el.tabIndex = -1; el.setAttribute('aria-hidden', 'true'); }
-      else { seen.add(p); el.setAttribute('aria-label', `Open ${p.title}`); }
       // its slot: the walls take turns, five cards to a wall, spread along it a few cells apart (each wall offset a
       // little from the others); which column / row it sits in is picked once
       const w = i % 4, j = Math.floor(i / 4), perWall = Math.ceil(N / 4);
@@ -1095,8 +1091,6 @@
       const it = { el, p, side, shade: el.lastChild, across: 0, along: 0, cells: 1, a: 0, pick: rnd(), cellD: slot * CELL };
       el.addEventListener('click', () => flyOpen(it));
       el.addEventListener('pointerdown', () => warmPic(p));
-      el.addEventListener('focus', () => { focused = it; });
-      el.addEventListener('blur', () => { if (focused === it) focused = null; });
       byEl.set(el, it);
       walls[side].appendChild(el);
       items.push(it);
@@ -1570,7 +1564,7 @@
     }
     const DOT_R = 1.1;
 
-    pinsEl.innerHTML = E.map((e, i) => `<button class="pin" type="button" data-i="${i}" style="--c:${colorOf(i)}" aria-label="${esc(e.org)}, ${esc(e.place)}"><i></i><span class="pin-label" aria-hidden="true"><span class="pin-row">${PIN_ICON}<span class="pin-coords">${coords(e.lat, e.lon)}</span></span><span class="pin-more"><b>${esc(e.place)}</b><em>${esc(e.years)}</em><span>${esc(e.org)}</span></span></span></button>`).join('');
+    pinsEl.innerHTML = E.map((e, i) => `<button class="pin" type="button" data-i="${i}" style="--c:${colorOf(i)}" aria-label="${esc(e.org)}, ${esc(e.place)}, ${esc(e.years)}, ${coords(e.lat, e.lon)}"><i></i><span class="pin-label" aria-hidden="true"><span class="pin-row">${PIN_ICON}<span class="pin-coords">${coords(e.lat, e.lon)}</span></span><span class="pin-more"><b>${esc(e.place)}</b><em>${esc(e.years)}</em><span>${esc(e.org)}</span></span></span></button>`).join('');
     const pins = $$('.pin', pinsEl);
     // ---- the journey: every stop in order, then home to the first stop, fade out, repeat
     const legs = E.map((_, i) => [i, (i + 1) % E.length]); // the last leg is the trip home

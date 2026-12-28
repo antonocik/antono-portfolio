@@ -88,11 +88,15 @@ node scripts/optimise-images.mjs # re-encode heavy pictures (needs sharp)
   shipping, a page pointing at a file that is not there, an unstamped asset, a share
   card pointing at a missing picture, a film loaded before anyone asked for it.
 - `lighthouse.yml` holds the three page shapes (a view, a project page, the CV) to the
-  budgets in `lighthouserc.json`. Local desktop runs at the time of writing: the
-  dashboard scores 89 performance and 96 accessibility, the other two are 100 across the
-  board. The dashboard's remaining accessibility findings are inside the 3D tunnel
-  (touch-target boxes of transformed cards) and two names that include generated text;
-  both need a human eye, not a rule.
+  budgets in `lighthouserc.json`. Local desktop runs at the time of writing: performance
+  89 on the dashboard and 100 elsewhere, accessibility, best practices and SEO 100 on all
+  three.
+- The tunnel is a picture, not a control. Its cards shrink to a few pixels as they
+  recede, so they were 7px touch targets and could not be named honestly; they are now
+  plain divs inside an `aria-hidden` stage, still clickable with a mouse, while the same
+  eleven projects are real buttons in the Projects view (nav → Projects, Enter opens the
+  same popup) and the card carries a "My projects" link. Do not put tab stops back inside
+  the tunnel without reading that first.
 - `check-links.mjs` is the network one. It found two dead links the local checks could
   not see: a project repository that had gone away and a Streamlit demo that now asks
   the visitor to log in.

@@ -362,7 +362,7 @@ main { padding: 0 var(--gap) var(--gap); }
 /* the tunnel box (and its walls) sits flat at the screen's surface, in front of everything floating behind it in 3D:
    it lets the pointer through, so the cards themselves are what the mouse finds */
 .tunnel, .wall { pointer-events: none; }
-.tcard { pointer-events: auto; }
+.tcard { pointer-events: auto; cursor: pointer; }
 .wall { position: absolute; }   /* (they carry the cards; the grid is drawn on .tunnel-grid) */
 .tunnel-grid { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .wall-floor { transform-origin: 50% 0; transform: rotateX(-90deg); }
@@ -377,9 +377,9 @@ main { padding: 0 var(--gap) var(--gap); }
 .tcard-in { position: absolute; inset: 0; transition: filter .3s; }
 .wall-floor .tcard-in, .wall-ceil .tcard-in { transform: scaleY(-1); }
 .wall-left .tcard-in, .wall-right .tcard-in { transform: scaleX(-1); }
-.tcard:hover .tcard-in, .tcard:focus-visible .tcard-in { filter: brightness(1.25); }
+.tcard:hover .tcard-in { filter: brightness(1.25); }
 .tcard { transition: box-shadow .35s var(--ease); }
-.tcard:hover, .tcard:focus-visible, .tcard.looked { outline: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .9), 0 0 0 5px rgba(255, 255, 255, .07); }
+.tcard:hover, .tcard.looked { outline: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .9), 0 0 0 5px rgba(255, 255, 255, .07); }
 .tcard.looked .tcard-in { filter: brightness(1.12); }
 .tcard-shade { position: absolute; inset: 0; background: #000; pointer-events: none; }   /* (js: dim far off, lit up close) */
 /* a project's name tag: a small frosted label beside the card being looked at, joined to it by a fine line */
