@@ -51,6 +51,15 @@ for (const file of htmlFiles) {
   }
 }
 
+/* ---------- 2b. every book cover in data.js, and the shelf copy the library loads ---------- */
+
+for (const m of read('js/data.js').matchAll(/img\/covers\/[A-Za-z0-9_@%./-]+\.(?:webp|png|jpe?g)/g)) {
+  const target = m[0];
+  const shelf = target.replace('img/covers/', 'img/covers/shelf/');
+  if (!fs.existsSync(path.join(ROOT, target))) problems.push(`js/data.js: missing ${target}`);
+  else if (!fs.existsSync(path.join(ROOT, shelf))) problems.push(`js/data.js: ${target} has no shelf copy (${shelf})`);
+}
+
 /* ---------- 3. sitemap entries exist ---------- */
 
 const SITE = 'https://antonocik.github.io/antono-portfolio/';
