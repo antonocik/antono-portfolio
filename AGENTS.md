@@ -11,7 +11,7 @@ node scripts/check-links.mjs    # follows every outside link (needs network; mon
 node scripts/build-pages.mjs    # cv.html, projects/*, notes/*, notes.html, feed.xml, sitemap.xml, data/pages.json, data/posts.json
 node scripts/pack-data.mjs      # data/catalog.json.gz
 node scripts/refresh-feed.mjs   # data/feed.json from the publishers' feeds (needs network)
-node scripts/version.mjs        # stamp index.html's css/js with the current commit
+node scripts/version.mjs        # stamp index.html and 404.html with the current commit
 node --test scripts/lib/*.test.mjs  # the Markdown renderer
 node scripts/optimise-images.mjs # re-encode heavy pictures (needs sharp)
 ```
@@ -97,6 +97,14 @@ node scripts/optimise-images.mjs # re-encode heavy pictures (needs sharp)
   eleven projects are real buttons in the Projects view (nav → Projects, Enter opens the
   same popup) and the card carries a "My projects" link. Do not put tab stops back inside
   the tunnel without reading that first.
+- Every page, including the 404, advertises `feed.xml` and decides the theme before the
+  first paint: a page that links `theme.css` without the inline script behind it flashes
+  light, and one without `js/theme.js` has a dead switch. `check.mjs` fails on both, which
+  is how the 404 was caught carrying a light-only skin long after the rest of the site
+  learned about dark.
+- `index.html` and `404.html` are the two pages written by hand, so they are the two that
+  carry a `?v=` stamp: `version.mjs` runs over both and `check.mjs` fails if they disagree
+  on the token. Generated pages are rebuilt whole and need no stamp.
 - `check-links.mjs` is the network one. It found two dead links the local checks could
   not see: a project repository that had gone away and a Streamlit demo that now asks
   the visitor to log in.

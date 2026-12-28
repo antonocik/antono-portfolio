@@ -122,6 +122,7 @@ function head({ title, description, canonical, image = `${SITE}img/og.png`, json
   <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
   <link rel="icon" href="${base}favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="${esc(D.name)} · Notes" href="${base}feed.xml">
   <link rel="preload" href="${base}fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${base}fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${base}css/fonts.css">

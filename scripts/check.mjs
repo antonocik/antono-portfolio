@@ -171,13 +171,21 @@ if (media > MEDIA_BUDGET) {
 
 /* ---------- 7. the skin is stamped, and the offline shell carries it ---------- */
 
-const indexSrc = read('index.html');
-const stamped = [...indexSrc.matchAll(/(?:href|src)="((?:css|js)\/[A-Za-z0-9._-]+\.(?:css|js))(\?[^"]*)?(")/g)]
-  .map((m) => ({ url: m[1], query: m[2] || '' }));
-
-for (const { url, query } of stamped) {
-  if (!/\?v=/.test(query)) problems.push(`index.html: ${url} has no ?v= stamp (run node scripts/version.mjs)`);
+// index.html and 404.html are written by hand, so they are the pages a deploy can leave behind in a cache:
+// both carry one stamp, and both are stamped by the same run of version.mjs
+const STAMPED_PAGES = ['index.html', '404.html'];
+const stamped = [];
+for (const page of STAMPED_PAGES) {
+  for (const m of read(page).matchAll(/(?:href|src)="((?:\.\/)?(?:css|js)\/[A-Za-z0-9._-]+\.(?:css|js))(\?[^"]*)?(")/g)) {
+    const url = m[1].replace(/^\.\//, '');
+    if (!/\?v=/.test(m[2] || '')) problems.push(`${page}: ${url} has no ?v= stamp (run node scripts/version.mjs)`);
+    if (page === 'index.html') stamped.push({ url, query: m[2] || '' });
+  }
 }
+const stamps = new Set(
+  STAMPED_PAGES.flatMap((page) => [...read(page).matchAll(/(?:css|js)\/[^"?]+\?v=([^"]+)/g)].map((m) => m[1])),
+);
+if (stamps.size > 1) problems.push(`the stamped pages disagree on the version: ${[...stamps].join(', ')} (run node scripts/version.mjs)`);
 
 const swSrc = read('sw.js');
 const shellBlock = swSrc.match(/const SHELL = \[([\s\S]*?)\];/);
@@ -192,6 +200,19 @@ for (const { url } of stamped.filter((s) => s.url.endsWith('.css'))) {
 }
 if (stamped.some((s) => s.url === 'js/theme.js') && !shell.includes('js/theme.js')) {
   problems.push('sw.js: js/theme.js is linked by index.html but not in the offline shell');
+}
+
+/* ---------- 8. the feed is advertised everywhere, and no page forgets the theme ---------- */
+
+for (const file of htmlFiles) {
+  const src = read(file);
+  if (!/<link rel="alternate" type="application\/rss\+xml"[^>]*href="[^"]*feed\.xml">/.test(src)) {
+    problems.push(`${file}: does not advertise feed.xml (rel="alternate" type="application/rss+xml")`);
+  }
+  // the skin is dark-aware, so the page has to know the theme before the first paint or it flashes light
+  if (!/css\/theme\.css/.test(src)) continue;
+  if (!/dataset\.theme =/.test(src)) problems.push(`${file}: links theme.css but decides the theme after the first paint`);
+  if (!/(?:src|href)="(?:\.{1,2}\/)*js\/theme\.js/.test(src)) problems.push(`${file}: links theme.css but never loads js/theme.js, so the switch is dead`);
 }
 
 /* ---------- report ---------- */
