@@ -553,7 +553,8 @@ function renderDirectory(T, catalogP, blocked = () => false) {
     return `<span class="tool-back-head">${icon(t)}<span class="tool-back-kicker">${kicker}</span></span>
       <p class="tool-back-what"><span class="tl-skel-line"></span><span class="tl-skel-line short"></span></p>
       <dl>${rows.map(([k, v, cls]) => `<div${cls ? ` class="${cls}"` : ''}><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${aff
-        ? `<span class="tool-back-go"><a class="tool-back-cta" href="${esc(aff.u)}" target="_blank" rel="sponsored noopener">${esc(aff.cta || `Try ${t.n}`)} <b>↗</b></a></span>` : ''}`;
+        ? `<span class="tool-back-go"><a class="tool-back-cta" href="${esc(aff.u)}" target="_blank" rel="sponsored noopener">${esc(aff.cta || `Try ${t.n}`)} <b>↗</b></a></span>` : ''}
+      <button type="button" class="tool-flip tool-flip-back" aria-expanded="true" aria-label="Turn ${esc(t.n)} back over"></button>`;
   };
   const card = (t, k) => {
     const isNew = t.added && Date.now() - Date.parse(t.added) < 30 * 864e5;
@@ -563,7 +564,8 @@ function renderDirectory(T, catalogP, blocked = () => false) {
       : t.src === 'hf' ? `<span class="tool-pop" title="${fmt(t.pop)} likes on Hugging Face">♥ ${short(t.pop)}</span>`
       : t.src === 'ph' ? `<span class="tool-pop" title="${fmt(t.pop)} upvotes on Product Hunt">▲ ${short(t.pop)}</span>` : '';
     return `<div class="tool-card" data-i="${t.i}" style="animation-delay:${Math.min(k % STEP, 16) * 30}ms"><div class="tool-inner">
-      <div class="tool tool-front${t.src === 'pick' ? '' : ' cat'}" role="button" tabindex="0" aria-label="${esc(t.n)} – turn over for details">
+      <div class="tool tool-front${t.src === 'pick' ? '' : ' cat'}">
+      <button type="button" class="tool-flip" aria-expanded="false" aria-label="${esc(t.n)}: turn over for details"></button>
       <span class="tool-top">
         ${icon(t)}
         <span class="tool-flags">${rank}${t.uses ? `<span class="tool-uses">${esc(t.uses)}</span>` : ''}${isNew ? '<span class="tool-new">New</span>' : ''}${t.pick ? '<span class="tool-pick" title="One of Antono\'s picks">★</span>' : ''}${rising.has(t.i) && S.sort !== 'rising' ? '<span class="tool-rise" title="Climbing fast right now">↑ Rising</span>' : ''}${pop}<button type="button" class="tool-save" aria-pressed="${saved.has(keyFor(t))}" aria-label="Save ${esc(t.n)}" title="Save">${HEART}</button><a class="tool-go" href="${esc(linkOf(t))}" target="_blank" rel="${affOf(t) ? 'sponsored noopener' : 'noopener'}" aria-label="Open ${esc(t.n)} (${esc(host(t.u))})" title="Open ${esc(host(t.u))}">↗</a></span>
@@ -573,7 +575,7 @@ function renderDirectory(T, catalogP, blocked = () => false) {
       <p>${esc(t.d)}</p>
       <span class="tool-bot"><span class="tool-cat">${esc(T.categories[t.c])}</span><span class="tool-price"><span class="tl-dot p-${t.p}"></span>${PRICES[t.p] || 'Price on site'}</span></span>
       </div>
-      <div class="tool tool-back" role="button" tabindex="-1" aria-label="Turn ${esc(t.n)} back over" inert></div>
+      <div class="tool tool-back" inert></div>
     </div></div>`;
   };
   // (the back is written as it turns, so its ranks and look-alikes are always the current ones; its plain-words line
@@ -595,8 +597,9 @@ function renderDirectory(T, catalogP, blocked = () => false) {
     c.classList.toggle('flipped', over);
     front.inert = over;
     rear.inert = !over;
-    rear.tabIndex = over ? 0 : -1;
-    (over ? rear : front).focus({ preventScroll: true });
+    front.querySelector('.tool-flip')?.setAttribute('aria-expanded', String(over));
+    rear.querySelector('.tool-flip')?.setAttribute('aria-expanded', String(!over));
+    (over ? rear.querySelector('.tool-flip') : front.querySelector('.tool-flip'))?.focus({ preventScroll: true });
   };
   grid.addEventListener('click', (e) => {
     const c = e.target.closest('.tool-card');
@@ -607,6 +610,7 @@ function renderDirectory(T, catalogP, blocked = () => false) {
       window.track?.('tool_open', t.n, null, { src: t.src, key: keyFor(t), href: out.href, aff: affOf(t) ? 1 : undefined, via: out.matches('.tool-back-cta') ? 'card' : undefined });
     }
     if (!c || out) return;   // (↗, and the button on the back, only open the page)
+    const flip = e.target.closest('.tool-flip');
     const sv = e.target.closest('.tool-save');
     if (sv) {   // (♥ saves it, or lets it go)
       const k = keyFor(byI.get(+c.dataset.i));
@@ -617,15 +621,12 @@ function renderDirectory(T, catalogP, blocked = () => false) {
       if (S.src === 'saved') draw();
       return;
     }
+    if (!flip) return;   // (only the card's own button turns it: the text inside is selectable again)
     turn(c, !c.classList.contains('flipped'));
   });
   grid.addEventListener('keydown', (e) => {
-    const side = e.target.closest('.tool-front, .tool-back');
-    if (!side || e.target.closest('.tool-go, .tool-save, .tool-back-cta')) return;
-    if (e.key === 'Enter' || e.key === ' ' || (e.key === 'Escape' && side.classList.contains('tool-back'))) {
-      e.preventDefault();
-      turn(side.closest('.tool-card'), side.classList.contains('tool-front'));
-    }
+    if (e.key !== 'Escape' || !e.target.closest('.tool-back .tool-flip')) return;
+    turn(e.target.closest('.tool-card'), false);
   });
   let items = [], shownN = 0, shownSig = '';
   // after Ask Radar answers, the grid holds the other likely tools for the question (the filters still apply)

@@ -1779,7 +1779,8 @@
       if (m === 'grid') {
         grid.innerHTML = items.map((p, i) => {
           const span = items.length === 1 ? 4 : spanFor(i, items.length);
-          return `<article class="pcard" style="--span:${span};animation-delay:${i * 50}ms"><button class="pcard-btn" type="button" data-i="${P.indexOf(p)}"><div class="pcard-top"><span>${esc(p.category)}</span><span>${esc(p.year)}</span></div><div class="pcard-media">${thumb(p)}</div><div class="pcard-bot"><h3>${esc(p.title)}</h3><span class="discover">Discover →</span></div></button></article>`;
+          // (the card is an article, its one control a button laid over it: a button may not hold headings)
+          return `<article class="pcard" style="--span:${span};animation-delay:${i * 50}ms"><button class="pcard-btn" type="button" data-i="${P.indexOf(p)}" aria-label="${esc(p.title)}: open the case study"></button><div class="pcard-top"><span>${esc(p.category)}</span><span>${esc(p.year)}</span></div><div class="pcard-media">${thumb(p)}</div><div class="pcard-bot"><h2>${esc(p.title)}</h2><span class="discover">Discover →</span></div></article>`;
         }).join('');
       } else {
         list.innerHTML = items.map((p, i) => `<li><button type="button" data-i="${P.indexOf(p)}" style="animation-delay:${i * 35}ms"><span class="idx">${String(i + 1).padStart(2, '0')}</span><span class="t">${esc(p.title)}</span><span class="c">${esc(p.category)}</span><span class="yr">${esc(p.year)}</span><span class="ar">↗</span></button></li>`).join('');
@@ -1835,10 +1836,12 @@
   function initCases() {
     const C = D.caseStudies;
     const el = $('#cases');
-    el.innerHTML = C.map((c, i) => `<button class="book" type="button" data-i="${i}" aria-label="${esc(c.title)}" style="--spine:${esc(c.spine)};--ink:${esc(c.ink)};animation-delay:${i * 90}ms">
+    // (the spine repeats the cover word for word, so it is the cover that names the book: the button's name
+    // is its own visible text, which is what a name has to be)
+    el.innerHTML = C.map((c, i) => `<button class="book" type="button" data-i="${i}" style="--spine:${esc(c.spine)};--ink:${esc(c.ink)};animation-delay:${i * 90}ms">
       <div class="book-3d">
         <div class="book-face book-front">${coverHTML(c, i)}</div>
-        <div class="book-face book-spine"><span class="spine-no">${String(i + 1).padStart(2, '0')}</span><span class="spine-title">${esc(c.title)}</span><span class="spine-year">${esc(c.year)}</span><span class="grain"></span></div>
+        <div class="book-face book-spine" aria-hidden="true"><span class="spine-no">${String(i + 1).padStart(2, '0')}</span><span class="spine-title">${esc(c.title)}</span><span class="spine-year">${esc(c.year)}</span><span class="grain"></span></div>
         <div class="book-face book-pages"></div>
         <div class="book-face book-back"><span class="grain"></span></div>
       </div>
@@ -1876,10 +1879,11 @@
     const C = D.certifications || [];
     const el = $('#certs');
     if (!el || !C.length) return;
-    el.innerHTML = C.map((c, i) => `<button class="book" type="button" data-i="${i}" aria-label="Certificate: ${esc(c.title)}" style="--spine:${esc(c.spine)};--ink:${esc(c.ink)};animation-delay:${i * 70}ms">
+    // (same as the case studies: the cover carries the words, the spine only repeats them)
+    el.innerHTML = C.map((c, i) => `<button class="book" type="button" data-i="${i}" style="--spine:${esc(c.spine)};--ink:${esc(c.ink)};animation-delay:${i * 70}ms">
       <div class="book-3d">
         <div class="book-face book-front">${certCoverHTML(c, i)}</div>
-        <div class="book-face book-spine"><span class="spine-no">${String(i + 1).padStart(2, '0')}</span><span class="spine-title">${esc(c.short || c.title)}</span><span class="spine-year">${esc(yearOf(c))}</span><span class="grain"></span></div>
+        <div class="book-face book-spine" aria-hidden="true"><span class="spine-no">${String(i + 1).padStart(2, '0')}</span><span class="spine-title">${esc(c.short || c.title)}</span><span class="spine-year">${esc(yearOf(c))}</span><span class="grain"></span></div>
         <div class="book-face book-pages"></div>
         <div class="book-face book-back"><span class="grain"></span></div>
       </div>

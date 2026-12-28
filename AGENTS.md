@@ -108,3 +108,21 @@ node scripts/optimise-images.mjs # re-encode heavy pictures (needs sharp)
 - `check-links.mjs` is the network one. It found two dead links the local checks could
   not see: a project repository that had gone away and a Streamlit demo that now asks
   the visitor to log in.
+- A card is content, with one button laid over the whole of it — never a button that
+  *contains* the card. A `<button>` may not hold headings or links, and a name given to
+  it (`aria-label`) then hides the text it covers: axe calls that the card was 24 nested
+  controls and 24 names that disagreed with what was on screen. So `.tool-front` /
+  `.tool-back` (radar), `.pcard` (projects) and the `.book` covers (library) keep their
+  words as ordinary content, and the control over them is an empty button with
+  `inset: 0` and its own name; the heart, the ↗ and the sponsored button sit above it on
+  `z-index: 2`. Text inside a card can be selected again, too.
+- Books name themselves from their cover; the spine repeats the cover word for word, so
+  the spine is `aria-hidden` instead of an `aria-label` that left half the visible text
+  out.
+- Meta text takes its colour from `--ink-3`, not from a hand-picked grey. `#9a9a9a` and
+  `#8a8a8a` on the light surfaces came to 2.7–3.3:1 — the Radar view carried 21 contrast
+  failures nothing had ever measured, and dark mode had a `#111` label on a dark pill.
+- Lighthouse only looks at three page shapes, and a view reached by `#hash` is not one of
+  them. Run axe over every view in both themes (`dashboard, projects, library, radar,
+  profile, assistant`); that is where the card, heading-order, name and contrast defects
+  above were found. All six are now clean in light and dark.

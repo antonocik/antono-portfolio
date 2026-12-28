@@ -167,19 +167,25 @@ body.nav-open { overflow: hidden; }
 .viewby button { box-shadow: none; }
 
 /* ---- project cards ---- */
-.pcard-btn {
+.pcard {
   background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
-  transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .3s;
 }
-.pcard-btn:hover, .pcard-btn:focus-visible {
-  transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--line-strong);
+.pcard:has(.pcard-btn:hover), .pcard:has(.pcard-btn:focus-visible) {
+  box-shadow: var(--shadow-md); border-color: var(--line-strong);
+}
+/* the lift rides the card's own inner box: the card keeps its entrance animation, so the whole card
+   does not fight it for the transform */
+.pcard-top, .pcard-media, .pcard-bot { transition: transform .4s var(--ease); }
+.pcard:has(.pcard-btn:hover) .pcard-top, .pcard:has(.pcard-btn:hover) .pcard-media, .pcard:has(.pcard-btn:hover) .pcard-bot,
+.pcard:has(.pcard-btn:focus-visible) .pcard-top, .pcard:has(.pcard-btn:focus-visible) .pcard-media, .pcard:has(.pcard-btn:focus-visible) .pcard-bot {
+  transform: translateY(-4px);
 }
 .pcard-media { margin: 0 10px; border-radius: 14px; }
 .pcard-top { color: var(--ink-2); font-family: var(--mono); font-size: 10.5px; }
 .pcard-bot { padding: 14px 16px 16px; }
-.pcard-bot h3 { font-size: 20px; letter-spacing: -.015em; }
+.pcard-bot h2 { font-size: 20px; letter-spacing: -.015em; }
 .discover { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
-.pcard-btn:hover .discover { box-shadow: 0 8px 18px -12px rgba(51, 85, 255, .85); }
+.pcard:has(.pcard-btn:hover) .discover { box-shadow: 0 8px 18px -12px rgba(51, 85, 255, .85); }
 .plist { border-bottom-color: var(--line); }
 .plist button { border-top-color: var(--line); }
 .plist button:hover { background: var(--surface); }
@@ -250,7 +256,7 @@ body.nav-open { overflow: hidden; }
   .page-title { font-size: clamp(40px, 12vw, 54px); }
   .page-sub { font-size: 13px; }
   .hello-title { font-size: clamp(44px, 13vw, 58px); }
-  .pcard-bot h3 { font-size: 19px; }
+  .pcard-bot h2 { font-size: 19px; }
   .nav-drawer-inner { width: min(90vw, 380px); }
 }
 

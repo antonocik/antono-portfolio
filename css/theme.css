@@ -348,7 +348,7 @@ main p a { text-decoration: underline; text-decoration-thickness: 1px; text-unde
 .viewby button[aria-pressed="true"] { background: var(--glass-3); box-shadow: 0 0 0 1px var(--line); }
 
 /* ---- project cards: a pane of glass over the wash ---- */
-.pcard-btn {
+.pcard {
   background: var(--glass-2);
   border: 1px solid var(--rim);
   border-radius: var(--radius);
@@ -357,21 +357,25 @@ main p a { text-decoration: underline; text-decoration-thickness: 1px; text-unde
   -webkit-backdrop-filter: blur(14px) saturate(135%);
   transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .25s;
 }
-.pcard-btn:hover, .pcard-btn:focus-visible {
-  transform: translateY(-3px);
+.pcard:has(.pcard-btn:hover), .pcard:has(.pcard-btn:focus-visible) {
   background: var(--glass-3);
   box-shadow: var(--shadow-md);
   border-color: var(--rim);
 }
+.pcard-top, .pcard-media, .pcard-bot { transition: transform .35s var(--ease); }
+.pcard:has(.pcard-btn:hover) .pcard-top, .pcard:has(.pcard-btn:hover) .pcard-media, .pcard:has(.pcard-btn:hover) .pcard-bot,
+.pcard:has(.pcard-btn:focus-visible) .pcard-top, .pcard:has(.pcard-btn:focus-visible) .pcard-media, .pcard:has(.pcard-btn:focus-visible) .pcard-bot {
+  transform: translateY(-3px);
+}
 .pcard-media { margin: 10px 10px 0; border-radius: var(--r-tile); }
 .pcard-top { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
-.pcard-bot h3 { font-size: 20px; letter-spacing: -.022em; }
+.pcard-bot h2 { font-size: 20px; letter-spacing: -.022em; }
 .discover {
   background: var(--fill); color: var(--on-fill);
   font-size: 13px; font-weight: 600;
   border-radius: 999px;
 }
-.pcard-btn:hover .discover { box-shadow: none; background: var(--accent); }
+.pcard:has(.pcard-btn:hover) .discover { box-shadow: none; background: var(--accent); }
 .plist { border-bottom-color: var(--line); }
 .plist button { border-top-color: var(--line); }
 .plist button:hover { background: var(--glass); }
@@ -461,7 +465,7 @@ main p a { text-decoration: underline; text-decoration-thickness: 1px; text-unde
 }
 .trait-icon { background: var(--well); box-shadow: none; border-radius: 12px; }
 .trait p { color: var(--ink-2); }
-.trait-tags span { background: var(--glass-3); box-shadow: 0 0 0 1px var(--line); color: var(--ink-2); }
+.trait-tags span { background: var(--glass-3); box-shadow: 0 0 0 1px var(--line); color: color-mix(in srgb, var(--ink-2) 62%, var(--ink)); }   /* (a step past ink-2: the tags sit on glass, not on the page) */
 .trait:hover { background: var(--card); border-color: var(--card-line); }
 .trait:hover .trait-icon { background: rgba(255, 255, 255, .1); }
 .trait:hover .trait-tags span { background: transparent; color: var(--on-card-2); box-shadow: 0 0 0 1px rgba(255, 255, 255, .18); }
