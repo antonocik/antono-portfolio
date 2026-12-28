@@ -1699,6 +1699,7 @@ html.js .tl-seo { display: none; }
 .tl-pill:active { box-shadow: var(--neu-in-sm); }
 .tl-pill[hidden] { display: none; }
 
+.tl { overflow-x: hidden; overflow-x: clip; }   /* (nothing in Radar may widen the page: a shut menu is still as wide as an open one) */
 .tl-models { margin-top: 24px; }
 .tl-models[hidden] { display: none; }
 .tl-sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 0 10px 12px; }

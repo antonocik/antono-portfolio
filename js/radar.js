@@ -274,6 +274,13 @@ function dropdown(host, { key, label, options, value, onPick }) {
   host.appendChild(box);
   const btn = box.firstChild, menu = box.lastChild;
   const opts = () => menu.querySelectorAll('[role="option"]:not(:disabled)');
+  // Kept inside the window: a menu with no room on its right opens leftwards. Decided while the
+  // menu is still shut, too, because a shut menu is invisible but still as wide as it will be,
+  // and one hanging over the right edge gives the whole page a horizontal scrollbar.
+  // (the observer catches the pill being laid out for the first time, when the view is shown)
+  const place = () => menu.classList.toggle('left', btn.getBoundingClientRect().left + 260 > innerWidth);
+  new ResizeObserver(place).observe(box);
+  addEventListener('resize', place);
   const close = (focus) => {
     if (!box.classList.contains('open')) return;
     box.classList.remove('open');
@@ -285,8 +292,7 @@ function dropdown(host, { key, label, options, value, onPick }) {
     menu.innerHTML = options().map(([v, text, n, pre = '']) => `<button type="button" role="option" data-v="${esc(v)}" aria-selected="${v === value()}"${n === 0 && v !== value() ? ' disabled' : ''}>${pre}<span class="t">${text}</span>${n == null ? '' : `<span class="n">${fmt(n)}</span>`}</button>`).join('');
     box.classList.add('open');
     btn.setAttribute('aria-expanded', 'true');
-    // (kept inside the window: it opens leftwards when there's no room on the right)
-    menu.classList.toggle('left', btn.getBoundingClientRect().left + 260 > innerWidth);
+    place();
     (menu.querySelector('[aria-selected="true"]') || opts()[0])?.focus({ preventScroll: true });
   };
   btn.addEventListener('click', () => (box.classList.contains('open') ? close() : open()));
