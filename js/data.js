@@ -240,6 +240,13 @@ window.PORTFOLIO = {
       demo: 'https://antonocik.github.io/lumora-studio/', demoText: 'Open the studio ↗',
       link: 'https://github.com/antonocik/lumora-studio', linkText: 'See the code on GitHub ↗',
     },
+    {
+      title: 'ChemScreen', aka: ['ChemScreen', 'chem screen'], category: 'Dashboard', year: 2026, image: 'img/projects/chemscreen.webp', imageMobile: 'img/projects/chemscreen-mobile.webp', tunnelImage: 'img/tunnel/chemscreen.webp', tunnelImageMobile: 'img/tunnel/chemscreen-mobile.webp', colors: ['#5fe0b8', '#0f766e'],
+      tags: ['TypeScript', 'React', 'FastAPI', 'RDKit', 'Python'],
+      description: 'A compound screening console: 1346 candidates, from 64 reference drugs to 1174 analogs and a 108-compound challenge set, filtered live as you drag. Presets cover Rule of Five, lead-like, fragment-like, CNS-penetrant, clean-ADMET and oral-exposure screens; physicochemical sliders carry their own histograms, so you can see how much of the library each cut keeps. The triage row tracks matched count, pass rate, median QED and logS, hERG-safe and PAINS-free share, and the property space scatters molecular weight against logP. Results sort by QED into a compound dossier, every run lands in a history you can reproduce, and the export is a CSV or SDF that matches the run. TypeScript and React in front, FastAPI and RDKit behind the data.',
+      demo: 'https://antonocik.github.io/chemscreen/', demoText: 'Open the console ↗',
+      link: 'https://github.com/antonocik/chemscreen', linkText: 'See the code on GitHub ↗',
+    },
   ],
 
   /* Library page, case studies — shown as standing 3D books. Built from the experience highlights
