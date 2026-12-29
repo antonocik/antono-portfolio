@@ -154,3 +154,14 @@ node scripts/optimise-images.mjs # re-encode heavy pictures (needs sharp)
   production site does it too, so it predates the current work). The same page stays alive under
   `--use-gl=angle --use-angle=swiftshader`, and with motion allowed under `--disable-gpu`. Reproduce
   with `node ab.mjs <url>`; do not assume it is fixed until that run says "alive".
+- Card art has to survive two frames: `.pcard-media` is 16:9 on a desktop and 4:3 under
+  760px (`css/style.css`), and the phone's copy comes from `imageMobile`. A portrait phone
+  composed to the edges of the 4:3 canvas looks complete in the file and cut in half in
+  the grid — keep the subject inside the middle of the canvas and let the margins carry
+  the glow. Fifteen projects is five rows of three, so the `:last-child:nth-child(3n + 2)`
+  widening never fires; any count that leaves a ragged row will take it.
+- The live copy cannot be screenshotted cold: the arrival screen waits on `requestAnimationFrame`,
+  which headless Chromium stalls, so `--screenshot` returns the intro every time. Save
+  `index.html` locally with `<base href="https://antonocik.github.io/antono-portfolio/">` and a
+  `sessionStorage.setItem('arrival','1')` before `</head>`; the rest of the page then loads
+  from the deploy and shows what is really published.
