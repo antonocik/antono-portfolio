@@ -181,6 +181,14 @@ window.PORTFOLIO = {
       link: 'https://github.com/antonocik/ANAv', linkText: 'See the code on GitHub ↗',
     },
     {
+      title: 'Sorai', aka: ['Sorai', 'Sorai social'], category: 'Website', year: 2026, image: 'img/projects/sorai.webp', imageMobile: 'img/projects/sorai-mobile.webp', tunnelImage: 'img/tunnel/sorai.webp', tunnelImageMobile: 'img/tunnel/sorai-mobile.webp',
+      colors: ['#ff6900', '#ff2d6f'],
+      tags: ['Next.js', 'Expo', 'Fastify', 'PostgreSQL', 'MediaMTX'],
+      description: 'A self-hosted social platform that refuses to pick a format: microblog, gallery, 16:9 video and 9:16 shorts, live streaming with OBS stream keys, tips, and a creator wallet that actually pays out, as one Next.js web app and one Expo app over one typed API. Underneath sits a Turborepo monorepo of Fastify, Prisma and PostgreSQL, with Redis-cached feed ranking, BullMQ transcodes to adaptive HLS through FFmpeg, MediaMTX turning RTMP into HLS, MinIO for the media, and Socket.IO carrying the DMs.',
+      demo: 'https://antonocik.github.io/sorai/', demoText: 'Open the live demo ↗',
+      link: 'https://github.com/antonocik/sorai', linkText: 'See the code on GitHub ↗',
+    },
+    {
       title: 'Zeul: Wallpaper App', aka: ['Zeul'], category: 'App', year: 2026, image: 'img/projects/zeul.webp', imageMobile: 'img/projects/zeul-mobile.webp', tunnelImage: 'img/tunnel/zeul.webp', tunnelImageMobile: 'img/tunnel/zeul-mobile.webp', colors: ['#eb6834', '#111111'],
       tags: ['Kotlin', 'Jetpack Compose', 'Supabase', 'Edge Functions', 'Android'],
       description: 'A free, open-source Android wallpaper app: hand-picked HD and AMOLED wallpapers, a For You feed that learns your style, search with colour filters, community uploads with built-in moderation, and an auto wallpaper changer, in a soft, tactile UI with a hamster mascot. Open source (GPL-3.0).',
