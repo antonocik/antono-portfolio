@@ -202,6 +202,13 @@ window.PORTFOLIO = {
       description: 'A nostalgic analog-TV simulator inspired by Rick and Morty, no algorithm, no grid, just a non-stop stream of curated rabbit holes behind a CSS CRT and a 60fps canvas static engine.',
       link: 'https://antonocik.github.io/InterdimentionalCable/',
     },
+    {
+      title: 'Jukebox', aka: ['Jukebox', 'the jukebox'], category: 'Website', year: 2026, image: 'img/projects/jukebox.webp', imageMobile: 'img/projects/jukebox-mobile.webp', tunnelImage: 'img/tunnel/jukebox.webp', tunnelImageMobile: 'img/tunnel/jukebox-mobile.webp', colors: ['#ffb257', '#ff4f8b'],
+      tags: ['three.js', 'WebGL', 'Web Audio API', 'Canvas', 'Vanilla JS'],
+      description: 'A room you can play: six records of mine on a turntable, and each one lights a small city that rises out of the groove. The room, the sleeve art and the music are all drawn and synthesised in the browser, three.js for the scene and Web Audio for the records, so nothing streams and nothing is sampled. Space plays and pauses, the arrows skip, and a code panel shows the track playing.',
+      demo: 'https://antonocik.github.io/jukebox/', demoText: 'Play the jukebox ↗',
+      link: 'https://github.com/antonocik/jukebox', linkText: 'See the code on GitHub ↗',
+    },
   ],
 
   /* Library page, case studies — shown as standing 3D books. Built from the experience highlights
