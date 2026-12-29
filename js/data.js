@@ -173,6 +173,14 @@ window.PORTFOLIO = {
       link: 'https://github.com/antonocik/MarbelAIv2', linkText: 'See the code on GitHub ↗',
     },
     {
+      title: 'An AV', aka: ['An AV', 'ANAv', 'An AV security suite'], category: 'App', year: 2026, image: 'img/projects/an-av.webp', imageMobile: 'img/projects/an-av-mobile.webp', tunnelImage: 'img/tunnel/an-av.webp', tunnelImageMobile: 'img/tunnel/an-av-mobile.webp',
+      colors: ['#22d3ee', '#0e7490'],
+      tags: ['Python', 'YARA', 'ClamAV', 'SQLite', 'CustomTkinter'],
+      description: 'An antivirus you can inspect: seven independently switchable shields over hash, YARA and PE analysis, from the real-time file and download guard to USB, ransomware canaries, startup persistence, hosts, privacy and the network, with a quarantine vault that is encrypted, HMAC-checked and hands a file back intact. A Python desktop agent on CustomTkinter and SQLite, plus a web console that shows the perimeter live: posture score, threats blocked, and the source IPs ranked by risk.',
+      demo: 'https://antonocik.github.io/ANAv/', demoText: 'Open the console ↗',
+      link: 'https://github.com/antonocik/ANAv', linkText: 'See the code on GitHub ↗',
+    },
+    {
       title: 'Zeul: Wallpaper App', aka: ['Zeul'], category: 'App', year: 2026, image: 'img/projects/zeul.webp', imageMobile: 'img/projects/zeul-mobile.webp', tunnelImage: 'img/tunnel/zeul.webp', tunnelImageMobile: 'img/tunnel/zeul-mobile.webp', colors: ['#eb6834', '#111111'],
       tags: ['Kotlin', 'Jetpack Compose', 'Supabase', 'Edge Functions', 'Android'],
       description: 'A free, open-source Android wallpaper app: hand-picked HD and AMOLED wallpapers, a For You feed that learns your style, search with colour filters, community uploads with built-in moderation, and an auto wallpaper changer, in a soft, tactile UI with a hamster mascot. Open source (GPL-3.0).',

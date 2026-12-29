@@ -46,6 +46,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://antonocik.github.io/antono-portfolio/projects/an-av.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://antonocik.github.io/antono-portfolio/projects/zeul-wallpaper-app.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
