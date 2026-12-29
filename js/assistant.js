@@ -33,6 +33,21 @@ const canvas = $('#rai-canvas');
 const sayEl = $('#rai-say');
 const actions = $('#rai-actions');
 const panel = $('#rai-panel');
+// The actions form is replaced on every step, and when the control that had focus goes with it the
+// browser drops focus on <body>: a reader working the conversation by keyboard then restarts at the
+// top of the page. Remember that it was them who moved us on, and land on the new step's first control.
+let restoreFocus = false;
+const firstAction = () => actions.querySelector('button:not([hidden]), input:not([hidden]), textarea:not([hidden])');
+function takeFocus() {
+  if (!restoreFocus) return;
+  restoreFocus = false;
+  setTimeout(() => {
+    const first = firstAction();
+    if (first) first.focus({ preventScroll: true });
+    // nothing to land on (a line with no controls, or one still animating in): the panel takes it
+    if (!first || document.activeElement === document.body) panel.focus({ preventScroll: true });
+  }, 0);
+}
 const backBtn = $('#rai-back');
 const bar = $('#rai-progress');
 const wakeBtn = $('#rai-wake');
@@ -2141,7 +2156,7 @@ function wake() {
   // (if his natural voice is still loading, he gives it up to 3 more seconds so his first line is spoken in it)
   setTimeout(async () => {
     if (soundOn) await Promise.race([loadKokoro(), new Promise((r) => setTimeout(r, 3000))]);
-    panel.hidden = false; go(A.start);
+    panel.hidden = false; restoreFocus = true; go(A.start);
   }, MOTION ? (LEAP_DELAY + LEAP_CROUCH + LEAP_AIR + 0.45) * 1000 : 0);
 }
 
@@ -2447,6 +2462,7 @@ function go(id, push = true) {
   bar.style.width = `${(step.progress || 0) * 100}%`;
   // no going back into (or out of) the 'sending' steps — it would open the email again
   backBtn.hidden = !canGoBack() || !!step.send || id.endsWith('-completion');
+  restoreFocus = restoreFocus || panel.contains(document.activeElement);
   actions.innerHTML = '';
   if (step.send) compose(step.send);
   clearTimeout(confusedTimer);
@@ -3568,7 +3584,7 @@ function endGame() {
 }
 
 function showActions(id, step) {
-  if (step.chat) return showChat(id, step);
+  if (step.chat) { showChat(id, step); takeFocus(); return; }
   actions.innerHTML = '';
   if (step.input) {
     const inp = step.input;
@@ -3609,11 +3625,13 @@ function showActions(id, step) {
       react();
       go(step.next);
     };
+    restoreFocus = false;
     setTimeout(() => el.focus({ preventScroll: true }), 50);
     return;
   }
   actions.onsubmit = (e) => e.preventDefault();
   if (step.choices) {
+    takeFocus();
     step.choices.forEach((c, i) => button(c.label, 'rai-choice', () => {
       react();
       if (c.set) Object.assign(answers, c.set);
@@ -3628,9 +3646,11 @@ function showActions(id, step) {
   if (step.story) {
     button('Next →', 'rai-choice rai-next', () => go(step.story), 0);
     if (step.story !== 'story-done') button('Skip the story', 'rai-skip', () => go('story-done'), 80);
+    takeFocus();
     return;
   }
   // lines that move on by themselves wait until he has finished saying them
+  restoreFocus = false;
   if (step.next) {
     const mine = typingToken;
     speechDone.then(() => { if (mine === typingToken) autoTimer = setTimeout(() => go(step.next), soundOn ? 450 : 1300); });

@@ -141,3 +141,16 @@ node scripts/optimise-images.mjs # re-encode heavy pictures (needs sharp)
   left the reader somewhere else. `html:has(dialog[open]) { overflow: hidden }` holds it
   still, and `scrollbar-gutter: stable` on `html` keeps the bar's width from jumping the
   layout every time a panel opens.
+- The conversation in the Assistant view rebuilds its `#rai-actions` form on every step, and a form
+  thrown away takes the focused control with it: the browser then leaves focus on `<body>`, so a
+  keyboard reader restarts at the top of the page each turn (and waking Ronie replaced the wake
+  button with the panel the same way). `js/assistant.js` remembers that it was the reader who moved
+  the conversation on (`restoreFocus`) and lands on the new step's first control, with the panel
+  itself (`tabindex="-1"`) as the fallback when a line has no controls. Test it with
+  `prefers-reduced-motion: reduce` — the typewriter is instant there, so a keyboard walk through
+  wake → name → chat takes seconds instead of minutes.
+- Known, not yet explained: in this container's headless Chromium **with software GL** (`--disable-gpu`)
+  and `prefers-reduced-motion: reduce`, `#assistant` stops answering CDP calls within ~3 s (the
+  production site does it too, so it predates the current work). The same page stays alive under
+  `--use-gl=angle --use-angle=swiftshader`, and with motion allowed under `--disable-gpu`. Reproduce
+  with `node ab.mjs <url>`; do not assume it is fixed until that run says "alive".

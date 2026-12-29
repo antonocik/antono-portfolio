@@ -970,6 +970,7 @@ main { padding: 0 var(--gap) var(--gap); }
   padding: 12px; margin-left: -12px; /* room for the bubble's shadow inside the scrolling panel */
 }
 .rai-panel::-webkit-scrollbar { display: none; }
+.rai-panel:focus { outline: none; }   /* (it only holds focus when a step has no control to land on) */
 .rai-panel.chatting { top: 24px; bottom: 24px; transform: none; max-height: none; display: flex; flex-direction: column; }
 .rai-panel.chatting .rai-actions { padding-top: 18px; }
 .rai-thread { display: flex; flex-direction: column; }
