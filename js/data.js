@@ -133,6 +133,13 @@ window.PORTFOLIO = {
       demo: '#assistant', demoText: 'Meet Ronie →',
     },
     {
+      title: 'Raka: Human AI Host', aka: ['Raka', 'Raka human AI host', 'Sagara Studio host'], category: 'AI Agents', year: 2026, image: 'img/projects/raka.webp', imageMobile: 'img/projects/raka-mobile.webp', tunnelImage: 'img/tunnel/raka.webp', tunnelImageMobile: 'img/tunnel/raka-mobile.webp', colors: ['#e8a33d', '#1a1208'],
+      tags: ['three.js', 'BM25', 'TTS + lip-sync', 'Ready Player Me', 'Vanilla JS', 'GitHub Pages'],
+      description: "A human 3D host who stands beside a website's own pitch and answers for it: a Ready Player Me character in three.js who turns toward the cursor with his neck, head and eye bones, speaks with a lip-sync timeline generated from phonemes, and emotes through smile and eyelid morphs. The answers come from the studio's documents only — BM25 over 44 signed chunks with section synonyms — and when the best score falls under a threshold he says he does not know instead of inventing a figure; every reply carries clickable sources, and inline directives let him scroll to a section, raise a project card or open mail. The brain is swappable between a deterministic local one that needs no API key and OpenAI, Gemini, Anthropic, DeepSeek or Ollama behind the same guardrails, with 101 node:test tests over the core and no runtime dependencies.",
+      link: 'https://github.com/antonocik/raka-human-ai-host', linkText: 'See the code on GitHub ↗',
+      demo: 'https://antonocik.github.io/raka-human-ai-host/', demoText: 'Meet Raka ↗',
+    },
+    {
       title: 'Smart Glasses AI Agent', aka: ['Smart Glasses AI Agent', 'smart glasses'], category: 'AI Agents', year: 2026, image: 'img/projects/smart-glasses.webp', imageMobile: 'img/projects/smart-glasses-mobile.webp', tunnelImage: 'img/tunnel/smart-glasses.webp', tunnelImageMobile: 'img/tunnel/smart-glasses-mobile.webp', video: 'media/smart-glasses-film.mp4?v=2', videoPoster: 'img/projects/smart-glasses-film.webp?v=2',
       colors: ['#e879f9', '#111111'],
       tags: ['Python', 'FastAPI', 'Kotlin', 'Gemini Live', 'Meta Wearables SDK', 'Android TV'],
