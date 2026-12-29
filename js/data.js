@@ -233,6 +233,13 @@ window.PORTFOLIO = {
       demo: 'https://antonocik.github.io/jukebox/', demoText: 'Play the jukebox ↗',
       link: 'https://github.com/antonocik/jukebox', linkText: 'See the code on GitHub ↗',
     },
+    {
+      title: 'Lumora: Film Studio', aka: ['Lumora', 'Lumora Studio', 'Lumora film studio'], category: 'Website', year: 2026, image: 'img/projects/lumora.webp', imageMobile: 'img/projects/lumora-mobile.webp', tunnelImage: 'img/tunnel/lumora.webp', tunnelImageMobile: 'img/tunnel/lumora-mobile.webp', colors: ['#ff5b2e', '#f0a53d'],
+      tags: ['TypeScript', 'React', 'Vite', 'Web Audio API', 'MediaRecorder'],
+      description: 'A film studio that runs in a browser tab: one brief becomes a six-scene storyboard with captions written for each scene, licence-clean archive visuals pulled from Wikimedia Commons, a generative score and a WebM master, all in one workspace. No login, no credits, no watermark, and a local director engine that keeps working without an API key. TypeScript and React over Vite, MediaRecorder for the export, Web Audio for the music, nine visual styles, from Pixar 3D to Noir.',
+      demo: 'https://antonocik.github.io/lumora-studio/', demoText: 'Open the studio ↗',
+      link: 'https://github.com/antonocik/lumora-studio', linkText: 'See the code on GitHub ↗',
+    },
   ],
 
   /* Library page, case studies — shown as standing 3D books. Built from the experience highlights

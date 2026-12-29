@@ -109,6 +109,9 @@ main {
   .pgrid .pcard,
   .pgrid:has(> .pcard:last-child:nth-child(3n + 2)) > .pcard:nth-last-child(-n + 2),
   .pgrid:has(> .pcard:last-child:nth-child(3n + 1)) > .pcard:last-child { grid-column: 1 / -1; }
+  /* one to a row: the closing cards keep the phone's 4:3 pictures instead of a wide frame */
+  .pgrid > .pcard:last-child:nth-child(3n + 1) .pcard-media,
+  .pgrid:has(> .pcard:last-child:nth-child(3n + 2)) > .pcard:nth-last-child(-n + 2) .pcard-media { aspect-ratio: 4 / 3; }
 }
 
 /* ---- library: two shelves, stacked, each with its label in a rail ---- */

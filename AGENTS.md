@@ -158,8 +158,11 @@ node scripts/optimise-images.mjs # re-encode heavy pictures (needs sharp)
   760px (`css/style.css`), and the phone's copy comes from `imageMobile`. A portrait phone
   composed to the edges of the 4:3 canvas looks complete in the file and cut in half in
   the grid — keep the subject inside the middle of the canvas and let the margins carry
-  the glow. Fifteen projects is five rows of three, so the `:last-child:nth-child(3n + 2)`
-  widening never fires; any count that leaves a ragged row will take it.
+  the glow. Counts that leave a ragged row take the closing rules in `css/layout.css`: the
+  last card spans the grid with a 21:8 frame (21:9 or 16:9 for a widened pair), so a
+  full-bleed art reads better than a floating window there. Sixteen projects is the
+  `3n + 1` case, and the phone block now keeps those closing cards at 4:3 so their
+  `imageMobile` is not cropped to a strip.
 - The live copy cannot be screenshotted cold: the arrival screen waits on `requestAnimationFrame`,
   which headless Chromium stalls, so `--screenshot` returns the intro every time. Save
   `index.html` locally with `<base href="https://antonocik.github.io/antono-portfolio/">` and a
