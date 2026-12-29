@@ -165,6 +165,14 @@ window.PORTFOLIO = {
       demo: '#radar', demoText: 'Open Radar →',
     },
     {
+      title: 'Marbel AI', aka: ['Marbel AI', 'MarbelAI', 'Marbel AI v2.1'], category: 'App', year: 2026, image: 'img/projects/marbel-ai.webp', imageMobile: 'img/projects/marbel-ai-mobile.webp', tunnelImage: 'img/tunnel/marbel-ai.webp', tunnelImageMobile: 'img/tunnel/marbel-ai-mobile.webp',
+      colors: ['#ff4d8d', '#7c5cff'],
+      tags: ['Vanilla JS', 'Node.js', 'AI Chat', 'Image Generation', 'a0.dev'],
+      description: 'A free AI workspace with no account and no key: chat across seven free models, the fastest picked for you and a failover across four upstreams when one is rate-limited, then flip the same box to image mode and it draws, or to video mode and it pans slowly across the drawing. Around the chat sit the panels a workspace needs, Files, Terminal, Browser and a sandboxed Canvas preview, served by a small Node process.',
+      demo: 'https://antonocik.github.io/MarbelAIv2/', demoText: 'Open Marbel AI ↗',
+      link: 'https://github.com/antonocik/MarbelAIv2', linkText: 'See the code on GitHub ↗',
+    },
+    {
       title: 'Zeul: Wallpaper App', aka: ['Zeul'], category: 'App', year: 2026, image: 'img/projects/zeul.webp', imageMobile: 'img/projects/zeul-mobile.webp', tunnelImage: 'img/tunnel/zeul.webp', tunnelImageMobile: 'img/tunnel/zeul-mobile.webp', colors: ['#eb6834', '#111111'],
       tags: ['Kotlin', 'Jetpack Compose', 'Supabase', 'Edge Functions', 'Android'],
       description: 'A free, open-source Android wallpaper app: hand-picked HD and AMOLED wallpapers, a For You feed that learns your style, search with colour filters, community uploads with built-in moderation, and an auto wallpaper changer, in a soft, tactile UI with a hamster mascot. Open source (GPL-3.0).',
