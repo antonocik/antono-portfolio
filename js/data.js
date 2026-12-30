@@ -172,12 +172,20 @@ window.PORTFOLIO = {
       demo: '#radar', demoText: 'Open Radar →',
     },
     {
-      title: 'Marbel AI', aka: ['Marbel AI', 'MarbelAI', 'Marbel AI v2.1'], category: 'App', year: 2026, image: 'img/projects/marbel-ai.webp', imageMobile: 'img/projects/marbel-ai-mobile.webp', tunnelImage: 'img/tunnel/marbel-ai.webp', tunnelImageMobile: 'img/tunnel/marbel-ai-mobile.webp',
+      title: 'Marbel AI', aka: ['Marbel AI v2', 'Marbel AI v2.1', 'MarbelAI v2'], category: 'App', year: 2026, image: 'img/projects/marbel-ai.webp', imageMobile: 'img/projects/marbel-ai-mobile.webp', tunnelImage: 'img/tunnel/marbel-ai.webp', tunnelImageMobile: 'img/tunnel/marbel-ai-mobile.webp',
       colors: ['#ff4d8d', '#7c5cff'],
       tags: ['Vanilla JS', 'Node.js', 'AI Chat', 'Image Generation', 'a0.dev'],
       description: 'A free AI workspace with no account and no key: chat across seven free models, the fastest picked for you and a failover across four upstreams when one is rate-limited, then flip the same box to image mode and it draws, or to video mode and it pans slowly across the drawing. Around the chat sit the panels a workspace needs, Files, Terminal, Browser and a sandboxed Canvas preview, served by a small Node process.',
       demo: 'https://antonocik.github.io/MarbelAIv2/', demoText: 'Open Marbel AI ↗',
       link: 'https://github.com/antonocik/MarbelAIv2', linkText: 'See the code on GitHub ↗',
+    },
+    {
+      title: 'Marbel AI v1', aka: ['Marbel AI v1', 'MarbelAI', 'Marbel AI web and Android'], category: 'App', year: 2026, image: 'img/projects/marbel-ai-v1.webp', imageMobile: 'img/projects/marbel-ai-v1-mobile.webp', tunnelImage: 'img/tunnel/marbel-ai-v1.webp', tunnelImageMobile: 'img/tunnel/marbel-ai-v1-mobile.webp',
+      colors: ['#7c5cff', '#00b8a9'],
+      tags: ['Vanilla JS', 'Node.js', 'Capacitor', 'Android', 'AI Chat', 'a0.dev'],
+      description: 'The earlier Marbel AI, built for the web and Android: a free multi-model chat that picks the fastest model for you and fails over across four upstreams when one is rate-limited, then flips to image generation or a slow Ken Burns video illustration. It runs without a backend on GitHub Pages and inside a Capacitor Android shell, keeps several conversation threads, follows the system light or dark theme, and stays comfortable on a phone. Vanilla JavaScript in front, a small Node proxy behind it, and an APK built from the same code.',
+      demo: 'https://antonocik.github.io/MarbelAI/', demoText: 'Open Marbel AI v1 ↗',
+      link: 'https://github.com/antonocik/MarbelAI', linkText: 'See the code on GitHub ↗',
     },
     {
       title: 'An AV', aka: ['An AV', 'ANAv', 'An AV security suite'], category: 'App', year: 2026, image: 'img/projects/an-av.webp', imageMobile: 'img/projects/an-av-mobile.webp', tunnelImage: 'img/tunnel/an-av.webp', tunnelImageMobile: 'img/tunnel/an-av-mobile.webp',
