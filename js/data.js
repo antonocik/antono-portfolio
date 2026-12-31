@@ -262,6 +262,34 @@ window.PORTFOLIO = {
       demo: 'https://antonocik.github.io/chemscreen/', demoText: 'Open the console ↗',
       link: 'https://github.com/antonocik/chemscreen', linkText: 'See the code on GitHub ↗',
     },
+    {
+      title: 'Lumina: Finance Analytics Dashboard', aka: ['Lumina', 'Lumina Dashboard', 'finance dashboard'], category: 'Dashboard', year: 2026, image: 'img/projects/lumina.webp', imageMobile: 'img/projects/lumina-mobile.webp', colors: ['#3a63f5', '#22d3ee'],
+      tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'SVG charts'],
+      description: 'A finance analytics dashboard in Bahasa Indonesia: revenue, customers, traffic and transactions across six views, custom SVG charts with hover tooltips, a command palette, and a light or dark theme that remembers the choice. Built with React, TypeScript, Vite and Tailwind, with every figure demo data and the interface as the product.',
+      demo: 'https://antonocik.github.io/lumina-dashboard/', demoText: 'Open the dashboard ↗',
+      link: 'https://github.com/antonocik/lumina-dashboard', linkText: 'See the code on GitHub ↗',
+    },
+    {
+      title: 'NUSA: Architecture Studio', aka: ['NUSA', 'NUSA studio', 'architecture studio'], category: 'Website', year: 2026, image: 'img/projects/nusa.webp', imageMobile: 'img/projects/nusa-mobile.webp', colors: ['#c4552e', '#1f4d3f'],
+      tags: ['HTML', 'CSS', 'JavaScript', 'Responsive', 'GitHub Pages'],
+      description: 'A fictional Jakarta architecture and interior studio, drawn and written from scratch: an editorial grid, a live WIB clock, a building illustration in the hero, project and studio pages, and a contact flow. No stock photos and no placeholder copy, just HTML, CSS and JavaScript on GitHub Pages.',
+      demo: 'https://antonocik.github.io/NUSA/', demoText: 'Visit the studio ↗',
+      link: 'https://github.com/antonocik/NUSA', linkText: 'See the code on GitHub ↗',
+    },
+    {
+      title: 'Nebula AI: Creative Studio', aka: ['Nebula AI', 'Nebula', 'Nebula studio'], category: 'App', year: 2026, image: 'img/projects/nebula-ai.webp', imageMobile: 'img/projects/nebula-ai-mobile.webp', colors: ['#7c5cff', '#22d3ee'],
+      tags: ['JavaScript', 'AI Chat', 'Image Generation', 'Video', 'Prompt Library'],
+      description: 'An AI workspace that stays in one tab: streaming chat, image generation, short video clips, a gallery of what you made, saved conversations and a prompt library. Pick a model, switch between talking, drawing and animating, and keep the thread.',
+      demo: 'https://antonocik.github.io/NebulaAI/', demoText: 'Open the studio ↗',
+      link: 'https://github.com/antonocik/NebulaAI', linkText: 'See the code on GitHub ↗',
+    },
+    {
+      title: 'Sahabat Belajar AI', aka: ['Sahabat Belajar AI', 'Sahabat AI'], category: 'App', year: 2026, image: 'img/projects/sahabat-belajar-ai.webp', imageMobile: 'img/projects/sahabat-belajar-ai-mobile.webp', colors: ['#38bdf8', '#fbbf24'],
+      tags: ['HTML', 'Gemini API', 'Text-to-Speech', 'Image Generation', 'Education'],
+      description: 'A friendly study companion for students: ask a question in plain Indonesian, get an answer, turn a prompt into a picture, or have the reply read aloud. One HTML file, a user-supplied Gemini key and no backend, built to make practice feel like a conversation.',
+      demo: 'https://antonocik.github.io/sahabat-belajar-ai/', demoText: 'Start learning ↗',
+      link: 'https://github.com/antonocik/sahabat-belajar-ai', linkText: 'See the code on GitHub ↗',
+    },
   ],
 
   /* Library page, case studies — shown as standing 3D books. Built from the experience highlights

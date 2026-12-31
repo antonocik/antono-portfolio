@@ -15,7 +15,7 @@ Every page is one `#hash` route inside a single `index.html`, shown and hidden b
 | Route | Page | What it is |
 | --- | --- | --- |
 | `#dashboard` | Dashboard | Five live cards: ASCII portrait, hours dial, skill matrix, 3D project tunnel, world map |
-| `#projects` | Projects | Filterable grid of 11 projects with detail popups |
+| `#projects` | Projects | Filterable grid of 23 projects with detail popups |
 | `#library` | Library | Case studies and certificates as 3D books on a shelf |
 | `#radar` | Radar | AI news, trending open models, and a searchable directory of ~6,800 AI tools |
 | `#profile` | Profile | Traits, a flip card with a self-assessment radar, and measured impact |
